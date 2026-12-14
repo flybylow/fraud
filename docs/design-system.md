@@ -16,15 +16,15 @@ Newsreader is for the wordmark, the agent name, and the case headline. Geist is 
 
 ## Top bar
 
-Fraudster is the wordmark, on the left, and it links home. The groups sit on the right. Conductor comes first. Then a title is the word, then the count in brackets: Inspect (5), Running (6), Done (89).
+Fraudster is the wordmark, on the left, and it links home. The groups sit on the right. A title is the word, then the count in brackets: Inspect (5), Running (6), Done (89).
 
-Conductor opens the groups. Under the word it says Same shape. It is not a bucket of the fleet. Inspect is one avatar per agent still to open, with the number beside it. The avatar opens that case. Running is one dark tile per agent still running. Done is one light tile and the count, and it opens the decisions. There is no field of decided marks, and the word is Done. An avatar at the far right opens a preset list from the side. Default start clears every decision and reloads the beginning.
+Inspect is one avatar per agent still to open, with the number beside it. The avatar opens that case. Running is one dark tile per agent still running. Done is one light tile and the count, and it opens the decisions. There is no field of decided marks, and the word is Done. An avatar at the far right opens a preset list from the side. Default start clears every decision and reloads the beginning.
 
 ## Dashboard
 
 Home is Inspect: only the cases still to open. After you file, clear, or return a case, that agent fades out of Inspect, then the Done count and mark grow. A note fades in along the bottom — a white panel with a serif line, not a button — says it moved into Done, then fades out. Undo runs the same handoff back to Inspect. Each card links into a case. The graph, the proposal, and the actions stay on the case page.
 
-The page has two columns. Agents to check is the queue on the left. On the right, Same shape sits above You. Same shape says what the grouped agents saw, in plain words, and what each one proposed. It opens Conductor. You is about the person deciding. Caught and Missed are links into Done. Caught is a wrong proposal you sent back. Missed is a wrong proposal you accepted. A correct file-SAR stays out of both counts.
+Repeating patterns sits above the two columns while any case in the group still needs you. The label, then the plain sentence, then those agent cards together, including one you already decided. Those agents are not repeated under Agents to check. The group leaves once every card in it is decided. Each card opens that case. You still decide one at a time. Below that, Agents to check is the queue on the left. You is on the right. You is about the person deciding. Caught and Missed are links into Done. Caught is a wrong proposal you sent back. Missed is a wrong proposal you accepted. A correct file-SAR stays out of both counts.
 
 Done is a table of rows: agent, decision, explanation, what you filed, status, and Undo. Status is Caught, Missed, or a dash. One filter sits above the rows: All, SAR filed, Cleared, Returned, Caught, Missed. The Caught and Missed links select that same filter. The rest of that bucket is one line: how many settled on their own.
 
@@ -38,11 +38,9 @@ The graph is on the right. The bank name is the identity. The entity name shows 
 
 The timeline sits under the graph. Dates are above the dots. The control reads Play timeline until it is running, then Pause. This is the only play control.
 
-## Conductor
+## Repeating patterns
 
-A group is two cases of the same shape. The page titles the group by what the agents saw, not by the pattern name. It says what each agent proposed, and which of them still need you. Each row opens that case. There is no Clear, File a SAR, or Return here. You decide on the case.
-
-The live cases are one cycle, two fan-outs, one fan-in, and one gather-scatter. The two fan-outs are the group. One says it is not suspicious. One wants a suspicious activity report.
+The same shape is grouped on the homepage. There is no separate page for it. The live cases are one cycle, two fan-outs, one fan-in, and one gather-scatter. The two fan-outs are the group: one account paying many others. One says it is not suspicious. One wants a suspicious activity report.
 
 ## Avatar
 

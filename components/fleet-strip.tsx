@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { PresetsDrawer } from "@/components/presets-drawer";
-import { conductorGroups } from "@/lib/cases";
 import { fleet, inspectable } from "@/lib/fleet";
 import { useSupervision, type AuditAction } from "@/components/supervision";
 
@@ -86,8 +85,6 @@ export function FleetStrip() {
     return () => window.removeEventListener("keydown", onKey);
   }, [acted, currentId, presets, ready, router]);
 
-  const groups = conductorGroups();
-  const conductorLabel = groups.length === 1 ? "Same shape" : String(groups.length);
   const ghost = ghostId ? inspectable.find((agent) => agent.id === ghostId) : undefined;
   const inspectRow = ghost ? [...waitingAgents, ghost].sort((a, b) => a.name.localeCompare(b.name)) : waitingAgents;
   const countClass = (role: "inspect" | "done") => {
@@ -102,14 +99,6 @@ export function FleetStrip() {
         Fraudster
       </Link>
       <div className="ml-auto flex shrink-0 items-start gap-6">
-        <Link
-          href="/conduct"
-          aria-current={pathname === "/conduct" ? "page" : undefined}
-          className={`rounded-md ${pathname === "/conduct" ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""}`}
-        >
-          <p className="text-xs text-stone-500">Conductor</p>
-          <div className="mt-2 flex min-h-7 items-center text-[11px] text-stone-700">{conductorLabel}</div>
-        </Link>
         <div>
           <p className="text-xs text-stone-500">
             Inspect{ready ? <span key={`inspect-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("inspect")}`}> ({waitingAgents.length})</span> : null}
