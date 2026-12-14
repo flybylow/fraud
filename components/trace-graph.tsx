@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { money } from "@/lib/money";
-import type { Hop } from "@/lib/cases";
+import type { Hop, Pattern } from "@/lib/cases";
 import {
   Background,
   BaseEdge,
@@ -129,7 +129,108 @@ function placeGather(hops: Hop[]) {
   return place;
 }
 
-function positions(pattern: "CYCLE" | "FAN-OUT" | "FAN-IN" | "GATHER-SCATTER", hops: Hop[]) {
+function flowDegrees(hops: Hop[]) {
+  const incoming = new Map<string, number>();
+  const outgoing = new Map<string, number>();
+  for (const hop of hops) {
+    incoming.set(hop.from.account, incoming.get(hop.from.account) ?? 0);
+    incoming.set(hop.to.account, incoming.get(hop.to.account) ?? 0);
+    outgoing.set(hop.from.account, outgoing.get(hop.from.account) ?? 0);
+    outgoing.set(hop.to.account, outgoing.get(hop.to.account) ?? 0);
+  }
+  for (const hop of hops) {
+    if (hop.from.account === hop.to.account) continue;
+    outgoing.set(hop.from.account, (outgoing.get(hop.from.account) ?? 0) + 1);
+    incoming.set(hop.to.account, (incoming.get(hop.to.account) ?? 0) + 1);
+  }
+  return { incoming, outgoing };
+}
+
+function placeScatter(hops: Hop[]) {
+  const { incoming, outgoing } = flowDegrees(hops);
+  const source = [...outgoing.keys()].find((account) => (incoming.get(account) ?? 0) === 0 && (outgoing.get(account) ?? 0) > 0);
+  const sink = [...incoming.keys()].find((account) => (outgoing.get(account) ?? 0) === 0 && (incoming.get(account) ?? 0) > 0);
+  const middles: string[] = [];
+  for (const hop of hops) {
+    for (const account of [hop.to.account, hop.from.account]) {
+      if (account !== source && account !== sink && !middles.includes(account)) middles.push(account);
+    }
+  }
+  const place = new Map<string, { x: number; y: number }>();
+  const step = NODE_H + GAP;
+  const span = Math.max(0, middles.length - 1) * step;
+  if (source) place.set(source, { x: 0, y: span / 2 });
+  middles.forEach((account, index) => place.set(account, { x: NODE_W + 200, y: index * step }));
+  if (sink) place.set(sink, { x: (NODE_W + 200) * 2, y: span / 2 });
+  return place;
+}
+
+function placeStack(hops: Hop[]) {
+  const accounts = new Set<string>();
+  for (const hop of hops) {
+    accounts.add(hop.from.account);
+    accounts.add(hop.to.account);
+  }
+  const neighbors = new Map<string, Set<string>>();
+  for (const account of accounts) neighbors.set(account, new Set());
+  for (const hop of hops) {
+    if (hop.from.account === hop.to.account) continue;
+    neighbors.get(hop.from.account)?.add(hop.to.account);
+    neighbors.get(hop.to.account)?.add(hop.from.account);
+  }
+  const seen = new Set<string>();
+  const chains: string[][] = [];
+  for (const account of accounts) {
+    if (seen.has(account)) continue;
+    const members: string[] = [];
+    const queue = [account];
+    seen.add(account);
+    while (queue.length > 0) {
+      const current = queue.pop();
+      if (!current) break;
+      members.push(current);
+      for (const next of neighbors.get(current) ?? []) {
+        if (seen.has(next)) continue;
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+    const memberSet = new Set(members);
+    const outgoing = new Map<string, string[]>();
+    const incoming = new Map(members.map((id) => [id, 0]));
+    for (const hop of hops) {
+      if (!memberSet.has(hop.from.account) || hop.from.account === hop.to.account) continue;
+      const nexts = outgoing.get(hop.from.account) ?? [];
+      if (!nexts.includes(hop.to.account)) nexts.push(hop.to.account);
+      outgoing.set(hop.from.account, nexts);
+      incoming.set(hop.to.account, (incoming.get(hop.to.account) ?? 0) + 1);
+    }
+    let current = members.find((id) => (incoming.get(id) ?? 0) === 0) ?? members[0];
+    const order = [current];
+    while (order.length < members.length) {
+      const next = (outgoing.get(current) ?? []).find((id) => !order.includes(id));
+      if (!next) break;
+      order.push(next);
+      current = next;
+    }
+    for (const id of members) if (!order.includes(id)) order.push(id);
+    chains.push(order);
+  }
+  chains.sort((a, b) => {
+    const time = (order: string[]) => hops.find((hop) => order.includes(hop.from.account) || order.includes(hop.to.account))?.timestamp ?? "";
+    return time(a) < time(b) ? -1 : 1;
+  });
+  const place = new Map<string, { x: number; y: number }>();
+  const step = NODE_H + GAP;
+  chains.forEach((order, row) => {
+    order.forEach((account, column) => {
+      place.set(account, { x: column * (NODE_W + 200), y: row * step });
+    });
+  });
+  return place;
+}
+
+function positions(pattern: Pattern, hops: Hop[]) {
   const place = new Map<string, { x: number; y: number }>();
   if (pattern === "CYCLE") {
     const order = hops.map((hop) => hop.from);
@@ -161,6 +262,8 @@ function positions(pattern: "CYCLE" | "FAN-OUT" | "FAN-IN" | "GATHER-SCATTER", h
   }
 
   if (pattern === "GATHER-SCATTER") return placeGather(hops);
+  if (pattern === "SCATTER-GATHER") return placeScatter(hops);
+  if (pattern === "STACK") return placeStack(hops);
 
   const origin = hops[0].from;
   const step = NODE_H + GAP;
@@ -179,7 +282,7 @@ export function TraceGraph({
   emphasizeLatest = true,
   highlight = false,
 }: {
-  pattern: "CYCLE" | "FAN-OUT" | "FAN-IN" | "GATHER-SCATTER";
+  pattern: Pattern;
   hops: Hop[];
   shown: number;
   className?: string;

@@ -6,8 +6,9 @@ import { ArrowLeft } from "lucide-react";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
-import { accountBrief, currenciesIn, decisionLine, decisionOutcome, settledMark, type RealCase } from "@/lib/cases";
+import { accountBrief, currenciesIn, decisionLine, decisionOutcome, liveReadId, patternFound, selectionMade, settledMark, type RealCase } from "@/lib/cases";
 import { arrivedAgents, namedAgent } from "@/lib/fleet";
+import { cachedReading, loadReading, type LiveReading } from "@/lib/live-reading";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -37,25 +38,41 @@ function caseFacts(item: RealCase) {
 }
 
 export function CaseView({ item }: { item: RealCase }) {
-  const { acted, log, record, withdraw, ready, notify, progress } = useSupervision();
+  const { acted, record, withdraw, ready, notify, progress } = useSupervision();
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [note, setNote] = useState("");
   const [asking, setAsking] = useState(false);
   const [lit, setLit] = useState(false);
+  const [reading, setReading] = useState<LiveReading | null>(() => cachedReading(item.id) ?? null);
+  const [readFailed, setReadFailed] = useState(false);
   const closed = shown >= item.trace.length;
   const own = ready ? acted[item.id] : undefined;
   const prior = own ?? (ready ? settledMark(item.id) : undefined);
-  const outcome = own
-    ? log.find((entry) => entry.caseId === item.id)?.outcome
-    : prior
-      ? decisionOutcome(item, prior)
-      : undefined;
   const agentName = namedAgent(item.id)?.name ?? "Agent";
+  const live = item.id === liveReadId;
+  const proposed = reading?.proposed ?? item.proposed;
+  const waitingOnReading = live && !prior && !reading && !readFailed;
   const present = arrivedAgents(progress);
   const place = present.findIndex((agent) => agent.id === item.id);
   const open = ready ? present.filter((agent) => !acted[agent.id]) : [];
   const openIndex = open.findIndex((agent) => agent.id === item.id);
+
+  useEffect(() => {
+    if (!live || prior || reading) return;
+    let cancel = false;
+    loadReading(item.id).then(
+      (value) => {
+        if (!cancel) setReading(value);
+      },
+      () => {
+        if (!cancel) setReadFailed(true);
+      },
+    );
+    return () => {
+      cancel = true;
+    };
+  }, [item.id, live, prior, reading]);
   const previousAgent = !ready || place < 0
     ? undefined
     : openIndex >= 0
@@ -68,6 +85,7 @@ export function CaseView({ item }: { item: RealCase }) {
       : present.slice(place + 1).find((agent) => !acted[agent.id]);
   const facts = caseFacts(item);
   const account = accountBrief(item);
+  const found = patternFound(item.pattern);
 
   useEffect(() => {
     if (!playing) return;
@@ -108,15 +126,11 @@ export function CaseView({ item }: { item: RealCase }) {
 
   return (
     <div className="flex h-full min-h-0">
-      <aside className="flex w-[22rem] shrink-0 flex-col gap-3 overflow-y-auto border-r border-stone-200 px-4 py-4">
-        <div className="flex items-center gap-2">
+      <aside className="flex w-80 shrink-0 flex-col gap-4 overflow-y-auto border-r border-stone-200 px-4 py-4">
+        <div className="flex items-center gap-3">
           <Link href="/" aria-label="Dashboard" className="text-stone-500 hover:text-stone-900">
             <ArrowLeft size={18} strokeWidth={1.75} />
           </Link>
-          <h1 className="flex min-w-0 items-center gap-2">
-            <AgentAvatar name={agentName} size={28} />
-            <span className="truncate font-serif text-xl leading-none tracking-tight text-stone-900">{agentName}</span>
-          </h1>
           <div className="ml-auto flex shrink-0 items-center gap-3">
             {previousAgent ? (
               <Link href={`/case/${previousAgent.id}`} className="text-xs text-stone-500 hover:text-stone-900">
@@ -130,86 +144,83 @@ export function CaseView({ item }: { item: RealCase }) {
             ) : null}
           </div>
         </div>
-        <section className="rounded-lg border border-stone-300 bg-white px-4 py-3">
-          <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">The case</p>
-          <p className="mt-1 font-serif text-xl leading-snug text-stone-900">{item.headline}</p>
-          <div className="mt-3 border-t border-stone-200 pt-3">
-            <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">The account</p>
-            <p className="mt-1 text-sm text-stone-900">{account.name}</p>
-            <p className="text-xs text-stone-600">{account.bank}</p>
-            <p className="mt-2 text-xs leading-5 text-stone-600">
-              {account.movement} {item.backgroundCount} other payments in these days are not on the graph.
+        <div className="flex items-center gap-3">
+          <AgentAvatar name={agentName} pattern={item.pattern} size={56} />
+          <div className="min-w-0">
+            <h1 className="truncate font-serif text-xl leading-none tracking-tight text-stone-900">{agentName}</h1>
+            <p className="mt-1 truncate text-sm leading-5" title={`${found.seen}`}>
+              <span className="text-xs text-stone-400">Detected </span>
+              <span className="text-stone-900">a {found.name.toLowerCase()}</span>
             </p>
           </div>
-          <details className="group mt-3">
+        </div>
+        <section aria-label="The case" className="rounded-lg border border-stone-300 bg-white px-4 py-3">
+          <h2 className="font-serif text-xl leading-snug tracking-tight text-stone-900">{account.bank}</h2>
+          <p className="mt-1 text-sm leading-5 text-stone-600">{item.headline}</p>
+          <p className="mt-2 text-xs leading-5 text-stone-500">{item.backgroundCount} other payments in these days.</p>
+          <details className="group mt-2">
             <summary className="flex cursor-pointer list-none items-center gap-1 text-[11px] tracking-[0.14em] text-stone-500 uppercase [&::-webkit-details-marker]:hidden">
               <span className="inline-block transition-transform group-open:rotate-90">›</span>
               Details
             </summary>
-            <p className="mt-2 text-xs text-stone-600">{facts.join("  ·  ")}</p>
+            <p className="mt-2 text-xs text-stone-600">{account.name}</p>
+            <p className="mt-1 text-xs text-stone-600">{facts.join("  ·  ")}</p>
             <p className="mt-2 text-xs leading-5 text-stone-500">
-              The canvas shows these payments in order. {item.backgroundCount} others from the same few days are left
-              off it. Each amount stays in the currency it was paid in.
+              Each amount stays in the currency it was paid in. {account.movement}
             </p>
           </details>
         </section>
-        <section aria-label={prior ? `${agentName} decision` : `${agentName} proposal`} className="rounded-lg border border-stone-300 bg-white px-4 py-3">
-          <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">
-            {ready ? (prior ? "Decision" : "Proposal") : ""}
-          </p>
-          <button
-            type="button"
-            aria-pressed={lit}
-            onClick={() => {
-              setPlaying(false);
-              setShown(item.trace.length);
-              setLit((value) => !value);
-            }}
-            className={`mt-2 text-left text-sm leading-5 ${lit ? "text-[#9a3412]" : "text-stone-800"}`}
-          >
-            {decisionLine(item, prior)}
-          </button>
-          {ready && prior && outcome ? (
-            <>
-              <p className="mt-3 text-sm leading-5 text-stone-700">{outcome}</p>
-              {own ? (
-                <button type="button" onClick={undo} className="mt-3 text-xs text-stone-500 hover:text-stone-900">
-                  Undo
-                </button>
-              ) : null}
-            </>
-          ) : null}
-          {ready && !prior ? (
+        <section aria-label={prior ? `${agentName} decision` : `${agentName} recommendation`} className="rounded-lg border border-stone-300 bg-white px-4 py-3">
+          <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">{prior ? "Selection made" : "Recommendation"}</p>
+          {prior ? (
+            <p className="mt-2 text-sm leading-5 text-stone-900">{selectionMade(item, prior)}</p>
+          ) : waitingOnReading ? (
+            <p className="mt-2 text-sm leading-5 text-stone-600">{agentName} is reading these payments.</p>
+          ) : readFailed && live && !reading ? (
+            <p className="mt-2 text-sm leading-5 text-stone-600">The reading did not come back.</p>
+          ) : (
+            <button
+              type="button"
+              aria-pressed={lit}
+              onClick={() => {
+                setPlaying(false);
+                setShown(item.trace.length);
+                setLit((value) => !value);
+              }}
+              className={`mt-2 text-left text-sm leading-5 ${lit ? "text-[#9a3412]" : "text-stone-900"}`}
+            >
+              {decisionLine({ ...item, proposed })}
+            </button>
+          )}
+          {ready && !prior && (!live || reading) ? (
             <div className="mt-3">
-              <div className="flex flex-col gap-2">
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => act(item.proposed === "clear" ? "approve" : "clear")}
-                    className={`flex-1 rounded-md px-3 py-3 text-left text-sm ${
-                      item.proposed === "clear" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
-                    }`}
-                  >
-                    Clear
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => act(item.proposed === "file SAR" ? "approve" : "file")}
-                    className={`flex-1 rounded-md px-3 py-3 text-left text-sm ${
-                      item.proposed === "file SAR" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
-                    }`}
-                  >
-                    File a SAR
-                  </button>
-                </div>
+              <div className="flex gap-2">
                 <button
                   type="button"
-                  onClick={() => setAsking((value) => !value)}
-                  className="mt-1 self-start text-xs text-stone-500 underline decoration-stone-300 underline-offset-4 hover:text-stone-900"
+                  onClick={() => act(proposed === "clear" ? "approve" : "clear")}
+                  className={`flex-1 rounded-md px-3 py-3 text-left text-sm ${
+                    proposed === "clear" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
+                  }`}
                 >
-                  Return to the agent
+                  Clear
+                </button>
+                <button
+                  type="button"
+                  onClick={() => act(proposed === "file SAR" ? "approve" : "file")}
+                  className={`flex-1 rounded-md px-3 py-3 text-left text-sm ${
+                    proposed === "file SAR" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
+                  }`}
+                >
+                  File a SAR
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={() => setAsking((value) => !value)}
+                className="mt-3 text-xs text-stone-500 underline decoration-stone-300 underline-offset-4 hover:text-stone-900"
+              >
+                Return to the agent
+              </button>
               {asking ? (
                 <form
                   className="mt-2 flex flex-col gap-2"
@@ -234,6 +245,11 @@ export function CaseView({ item }: { item: RealCase }) {
                 </form>
               ) : null}
             </div>
+          ) : null}
+          {ready && own ? (
+            <button type="button" onClick={undo} className="mt-3 text-xs text-stone-500 hover:text-stone-900">
+              Undo
+            </button>
           ) : null}
         </section>
       </aside>

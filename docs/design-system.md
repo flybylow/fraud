@@ -1,6 +1,6 @@
 # Design system
 
-How the Fraudster interface looks and behaves. Start small and add a few lines when a pattern shows up twice. The Notion PRD stays the product spec. If an older note in `docs/` disagrees with this file about the interface, this file wins.
+How the Fraudster interface looks and behaves. Start small and add a few lines when a pattern shows up twice. The Notion PRD stays the product spec. If an older note in `docs/` disagrees with this file about the interface, this file wins. The night-shift cast in `2026-12-14-night-shift.md` is the intended skin and is not applied here yet.
 
 ## Voice
 
@@ -12,7 +12,7 @@ The page is `#f6f3ee`. Body text is stone-900. Secondary copy is stone-500 or st
 
 Newsreader is for the wordmark, the agent name, and the case headline. Geist is for everything else.
 
-`#9a3412` is urgency: the amount on a node, the current step on the timeline, and the return action. The Running mark is stone-500. The Done mark is stone-300. The avatar circle is stone-800.
+`#9a3412` is urgency: the amount on a node, the current step on the timeline, the return action, and the small clay mark inside an avatar. The Running mark is stone-500. The Done mark is stone-300. An avatar is a cream disc with black ink.
 
 ## Top bar
 
@@ -24,15 +24,17 @@ Inspect is one avatar per agent still to open, with the number beside it. The av
 
 Home is Inspect: only the cases still to open. After you file, clear, or return a case, that agent fades out of Inspect, then the Done count and mark grow. A note fades in along the bottom — a white panel with a serif line, not a button — says it moved into Done, then fades out. Undo runs the same handoff back to Inspect. Each card links into a case. The graph, the proposal, and the actions stay on the case page.
 
-Agents to inspect is one list. When it is empty, the line is “Nothing to inspect. Finished work is in Done.” The word work opens Done. A card headline stays on one line and ends in an ellipsis when it does not fit. A repeating pattern is a different box in that list, in the place of the earlier agent, so the fan-out sits under Agent 01. A small tag, Repeating pattern, comes first, then the phrase with a capital. That phrase is smaller and lighter than the card headlines. The tag is a pill, not a section title. The two agent cards sit on one line under that, including one you already decided. They are not also listed on their own. The box leaves once every card in it is decided. Each card opens that case. You still decide one at a time. Your statistics is a heading on the right, outside the small block, the same way Agents to inspect sits above the list. Caught and Missed are small links into Done. Caught is a wrong proposal you sent back. Missed is a wrong proposal you accepted. A correct file-SAR stays out of both counts.
+Agents to inspect is one list. When it is empty, the line is “Nothing to inspect. Finished work is in Done.” The word work opens Done. A card headline stays on one line and ends in an ellipsis when it does not fit. A repeating pattern is a different box in that list, in the place of the earlier agent, so the fan-out sits under Agent 01. That box shows the pattern’s one drawing, then a small tag, Repeating pattern, then the phrase with a capital. That phrase is smaller and lighter than the card headlines. The tag is a pill, not a section title. The two agent cards sit on one line under that, including one you already decided. They are not also listed on their own. The box leaves once every card in it is decided. Each card opens that case. You still decide one at a time. Your statistics is a heading on the right, outside the small block, the same way Agents to inspect sits above the list. Caught and Missed are small links into Done. Caught is a wrong proposal you sent back. Missed is a wrong proposal you accepted. A correct file-SAR stays out of both counts.
 
 Done is a table of rows: agent, decision, explanation, what you filed, status, and Undo. Those six headers are left-aligned with the cells under them. About a dozen rows are attempts an agent already finished. They are not all the same: some are SAR filed, some cleared, some returned, and a few are caught or missed, so each filter has rows. The whole row opens the case. Those rows have no Undo. Status is Caught, Missed, or a dash, in the same quiet type as what was filed. Hover darkens the row border. One filter sits above the rows: All, SAR filed, Cleared, Returned, Caught, Missed. The Caught and Missed links select that same filter. Under the rows, one line says how many more settled on their own, and that the demo does not list them.
 
 ## Case
 
-A back arrow, then the same avatar, then the agent name as the title. Previous and Next sit on the right of that row and step through agents still to check. They stay hidden when that list is empty. The two cards sit below.
+A back arrow sits with Previous and Next. Those two step through agents still to check and stay hidden when that list is empty. Under them, the pattern drawing is larger, with the agent name beside it. The name is the focus. One lighter, smaller word, Detected, sits on the same line as the pattern, such as “a stack.” The agent number stays the title.
 
-The first card is The case: the headline, then the account. That is the company name, the bank, how the money moved, and how many other payments were left off the graph. Details stays collapsed. The payment and currency count sits inside Details, because the headline already says what happened. The second card is Proposal until you act, then Decision. The line is "Suspicious activity report." or "Not suspicious." Clicking it lights those payments on the graph. Clear and File a SAR sit side by side. The filled one is the proposal. The other changes it. Return to the agent is a link under them, not a third button. It opens a note, then sends the case back without you choosing Clear or File a SAR. The case stays open. A note and the top bar show where it went. Undo takes the decision back and the card is a proposal again.
+The case card leads with the bank as the title. The case sentence sits under it, then one short line for the other payments in those days. Details stays closed: the company, the payment and currency count, and how the money moved.
+
+The lower card is the recommendation, then the action. The label is Recommendation. The line is “Suspicious activity found.” or “Not suspicious.” Clicking it lights those payments on the graph. Clear and File a SAR sit under that line, then Return to the agent. The filled button is the recommendation. The other changes it. Return opens a note, then sends the case back without you choosing Clear or File a SAR. The case stays open. Agent 01 is the one case read live. Until that reading returns, the recommendation says the agent is reading these payments and the buttons stay hidden. That reading is kept, so the payments are sent once. The other cases keep the recommendation prepared ahead of time. After you decide, the label becomes Selection made and the line is one sentence: “Cleared, not suspicious.”, “Filed a SAR.”, or “Returned to the agent.” Undo sits under that line. A note and the top bar show where it went.
 
 The graph is on the right. The bank name is the identity. The entity name shows on hover. Each amount stays in the currency it was paid in. Arrows show which way the money moved. A payment that goes back leaves the top or the bottom of the box and comes in the same way, so it stays off the wires going in.
 
@@ -40,8 +42,8 @@ The timeline sits under the graph. Dates are above the dots. The control reads P
 
 ## Repeating patterns
 
-The same shape is a box inside Agents to inspect. There is no separate page for it. The live cases are one cycle, two fan-outs, one fan-in, and one gather-scatter. The two fan-outs are the group: one account paying many others. One says it is not suspicious. One wants a suspicious activity report.
+The same shape is a box inside Agents to inspect. There is no separate page for it. The live cases are one cycle, two fan-outs, one fan-in, one gather-scatter, one scatter-gather, and one stack. The two fan-outs are the group: one account paying many others. One says it is not suspicious. One wants a suspicious activity report. Scatter-gather and stack stay individual cards. Their titles stay an agent number and a plain sentence. A scatter-gather graph is one account, then the accounts it paid, then the account those payments meet in. A stack graph is separate pairs, one under the next.
 
 ## Avatar
 
-Every agent uses the same generic person mark: a Lucide UserRound in a stone-800 circle. No drawn faces. `data-agent` holds the name for a later portrait.
+You are the only person. An agent does not use a person mark. Each pattern has one ink drawing, and every agent of that pattern uses it. Fan-out is many arms handing something out. Fan-in is lines drawn into one bag. A cycle is a loop. Gather-scatter comes in, then sprays out. Scatter-gather splits, then meets. A stack is three coats. The repeating-pattern box uses that same drawing. The title stays the agent number. Presets is three ink lines, not an agent. `data-agent` holds the name. `data-pattern` holds the pattern.

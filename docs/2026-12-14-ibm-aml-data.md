@@ -57,7 +57,9 @@ Pick two attempts (a cycle and a fan-out are the clearest graphs). Extract those
 | --- | --- |
 | `cycle-20220902-2148.json` | 5 laundering hops, 2–6 Sep 2022, plus 35 ordinary payments on those accounts in the same window |
 | `fan-out-20220902-2258.json` | 9 laundering hops from one account, 2–6 Sep 2022, plus 86 ordinary payments |
-| `traces.ttl` | Those 14 hops only, as RDF. The background payments stay in the JSON. |
+| `scatter-gather-20220903-0047.json` | 4 hops: one account pays two, then both pay one, in riyals, 3–5 Sep 2022, plus 49 ordinary payments |
+| `stack-20220906-1323.json` | 6 hops in three separate pairs, 6–10 Sep 2022, plus 60 ordinary payments |
+| `traces.ttl` | The original cycle and fan-out hops only, as RDF. The background payments stay in the JSON. |
 
 The cycle leaves Corporation #31445 at India Bank #26 and returns to that same corporation on 6 Sep at 12:09, after Miami, Austria, the UK, and New York. Currencies along the way: dollar, euro, pound, dollar, rupee. The fan-out is Sole Proprietorship #38737 at India Bank #55 paying nine entities in seven currencies. One of those payees, Corporation #26213, also makes a separate small laundering payment to someone outside this attempt. Query the attempt, not every laundering row that touches an account.
 

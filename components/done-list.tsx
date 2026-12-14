@@ -105,7 +105,7 @@ export function DoneList() {
           >
             <Link href={`/case/${agent.id}`} className="absolute inset-0 rounded-md" aria-label={`${agent.name}. ${review.headline}`} />
             <span className="pointer-events-none flex min-w-0 items-center gap-2">
-              <AgentAvatar name={agent.name} size={22} />
+              <AgentAvatar name={agent.name} pattern={agent.pattern} size={22} />
               <span className="truncate text-[11px] tracking-[0.14em] text-stone-500 uppercase">{agent.name}</span>
             </span>
             <span className="pointer-events-none truncate text-sm text-stone-700">

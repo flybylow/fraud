@@ -122,7 +122,7 @@ export function FleetStrip() {
                   agent.id === currentId ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""
                 }`}
               >
-                <AgentAvatar name={agent.name} size={28} />
+                <AgentAvatar name={agent.name} pattern={agent.pattern} size={28} />
                 <span className="text-[11px] tabular-nums text-stone-700">{agent.name.replace("Agent ", "")}</span>
               </button>
             ))}

@@ -15,6 +15,7 @@
 - [2026-12-14-navigation-and-routing.md](2026-12-14-navigation-and-routing.md) — Dashboard and detail, the strip as spine, /case/[id] routing, left list dropped.
 - [2026-12-14-agent-identity.md](2026-12-14-agent-identity.md) — Identify by the case, not a persona (proposed).
 - [2026-12-14-naming.md](2026-12-14-naming.md) — Muster, after Sentinel was dropped for collisions.
+- [2026-12-14-night-shift.md](2026-12-14-night-shift.md) — Chief, squad, and crooks as the skin. Silhouettes encode the pattern. Not on the screen yet.
 - [2026-12-14-positioning.md](2026-12-14-positioning.md) — Lead with graph-as-explanation and catch rate; no novelty overclaim.
 - [2026-12-14-implementation-plan.md](2026-12-14-implementation-plan.md) — Build order: replay clock, then catch rate with the graph highlight; redirect later; batching deferred.
 - [2026-12-14-competitive-neo4j.md](2026-12-14-competitive-neo4j.md) — What to borrow from Neo4j's fraud story, filtered; data licensing.

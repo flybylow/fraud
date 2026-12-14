@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AgentAvatar } from "@/components/agent-avatar";
-import { conductorGroups, decisionGrade, realCase, realCases } from "@/lib/cases";
+import { conductorGroups, decisionGrade, realCase, realCases, type Pattern } from "@/lib/cases";
 import { arrivedAgents, FLEET_TOTAL, fleetSnapshot, formatCount, inspectable } from "@/lib/fleet";
 import { useSupervision, type AuditAction } from "@/components/supervision";
 
@@ -16,12 +16,14 @@ function decisionMark(item: { proposed: "file SAR" | "clear" }, action: AuditAct
 
 function CaseLink({
   name,
+  pattern,
   headline,
   href,
   mark,
   urgent,
 }: {
   name: string;
+  pattern: Pattern;
   headline: string;
   href: string;
   mark: string;
@@ -31,7 +33,7 @@ function CaseLink({
     <Link href={href} title={headline} className="block min-w-0 rounded-md border border-stone-800 bg-white px-3 py-2">
       <span className="flex items-center justify-between gap-3">
         <span className="flex min-w-0 items-center gap-2">
-          <AgentAvatar name={name} size={22} />
+          <AgentAvatar name={name} pattern={pattern} size={22} />
           <span className="truncate text-[11px] tracking-[0.14em] text-stone-500 uppercase">{name}</span>
         </span>
         <span className={`shrink-0 text-[11px] ${urgent ? "text-[#9a3412]" : "text-stone-500"}`}>{mark}</span>
@@ -72,7 +74,10 @@ export function Dashboard() {
     : [];
   const placed = new Set<string>();
   const rows = ready
-    ? arrivedAgents(progress).flatMap((agent) => {
+    ? arrivedAgents(progress).flatMap((agent): Array<
+        | { kind: "pattern"; group: (typeof groups)[number] }
+        | { kind: "agent"; agent: (typeof inspectable)[number] }
+      > => {
         if (placed.has(agent.id)) return [];
         const group = groups.find((item) => item.members.some((member) => member.agent.id === agent.id));
         if (group) {
@@ -130,6 +135,7 @@ export function Dashboard() {
             return (
               <li key={group.pattern} className="rounded-md border border-stone-300 bg-stone-100 px-3 py-2">
                 <div className="flex min-w-0 items-center gap-2">
+                  <AgentAvatar name="Repeating pattern" pattern={group.pattern} size={22} />
                   <span className="shrink-0 rounded-full border border-stone-300 bg-white px-2 py-0.5 text-[11px] text-stone-600">
                     Repeating pattern
                   </span>
@@ -144,6 +150,7 @@ export function Dashboard() {
                       <li key={agent.id} className="min-w-0">
                         <CaseLink
                           name={agent.name}
+                          pattern={agent.pattern}
                           headline={review.headline}
                           href={`/case/${agent.id}`}
                           mark={mark.label}
@@ -162,6 +169,7 @@ export function Dashboard() {
             <li key={row.agent.id} className="min-w-0">
               <CaseLink
                 name={row.agent.name}
+                pattern={row.agent.pattern}
                 headline={review.headline}
                 href={`/case/${row.agent.id}`}
                 mark="Needs inspection"

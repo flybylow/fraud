@@ -15,6 +15,8 @@ import settledCycleYuanJson from "@/data/ibm-aml/working/cases/cycle-20220901-13
 import settledCycleCanadaJson from "@/data/ibm-aml/working/cases/cycle-20220901-1815.json";
 import settledCycleSpainJson from "@/data/ibm-aml/working/cases/cycle-20220902-1258.json";
 import settledGatherJson from "@/data/ibm-aml/working/cases/gather-scatter-20220901-0004.json";
+import scatterJson from "@/data/ibm-aml/working/cases/scatter-gather-20220903-0047.json";
+import stackJson from "@/data/ibm-aml/working/cases/stack-20220906-1323.json";
 
 export type Party = {
   account: string;
@@ -32,9 +34,11 @@ export type Hop = {
   payment_format: string;
 };
 
+export type Pattern = "CYCLE" | "FAN-OUT" | "FAN-IN" | "GATHER-SCATTER" | "SCATTER-GATHER" | "STACK";
+
 export type RealCase = {
   id: string;
-  pattern: "CYCLE" | "FAN-OUT" | "FAN-IN" | "GATHER-SCATTER";
+  pattern: Pattern;
   live: true;
   window: { start: string; end: string };
   trace: Hop[];
@@ -69,6 +73,8 @@ const settledCycleYuan = settledCycleYuanJson as Raw;
 const settledCycleCanada = settledCycleCanadaJson as Raw;
 const settledCycleSpain = settledCycleSpainJson as Raw;
 const settledGather = settledGatherJson as Raw;
+const scatter = scatterJson as Raw;
+const stack = stackJson as Raw;
 
 const settledSpecs: {
   raw: Raw;
@@ -153,7 +159,34 @@ export const realCases: RealCase[] = [
     proposed: "file SAR",
     wrong: false,
   },
+  {
+    id: scatter.id,
+    pattern: "SCATTER-GATHER",
+    live: true,
+    window: scatter.window,
+    trace: scatter.trace,
+    backgroundCount: scatter.background_count,
+    headline: "One account paid two others, in riyals, then the money came back together.",
+    recommendation: "File a SAR.",
+    proposed: "file SAR",
+    wrong: false,
+  },
+  {
+    id: stack.id,
+    pattern: "STACK",
+    live: true,
+    window: stack.window,
+    trace: stack.trace,
+    backgroundCount: stack.background_count,
+    headline: "The money moved in three separate pairs.",
+    recommendation: "File a SAR.",
+    proposed: "file SAR",
+    wrong: false,
+  },
 ];
+
+/** Agent 01. The proposal is written when this case is opened. */
+export const liveReadId = realCases[0].id;
 
 export const settledCases: RealCase[] = settledSpecs.map(({ raw, pattern, headline, proposed, wrong }) => ({
   id: raw.id,
@@ -196,6 +229,22 @@ export function accountBrief(item: RealCase) {
     }
     account = [...incoming.keys()].find((id) => (outgoing.get(id) ?? 0) > 0) ?? account;
   }
+  if (item.pattern === "SCATTER-GATHER") {
+    const incoming = new Map<string, number>();
+    const outgoing = new Map<string, number>();
+    for (const hop of item.trace) {
+      incoming.set(hop.from.account, incoming.get(hop.from.account) ?? 0);
+      incoming.set(hop.to.account, incoming.get(hop.to.account) ?? 0);
+      outgoing.set(hop.from.account, outgoing.get(hop.from.account) ?? 0);
+      outgoing.set(hop.to.account, outgoing.get(hop.to.account) ?? 0);
+    }
+    for (const hop of item.trace) {
+      if (hop.from.account === hop.to.account) continue;
+      outgoing.set(hop.from.account, (outgoing.get(hop.from.account) ?? 0) + 1);
+      incoming.set(hop.to.account, (incoming.get(hop.to.account) ?? 0) + 1);
+    }
+    account = [...outgoing.keys()].find((id) => (incoming.get(id) ?? 0) === 0 && (outgoing.get(id) ?? 0) > 0) ?? account;
+  }
   const party = parties.get(account) ?? item.trace[0].from;
   const others = [...parties.keys()].filter((id) => id !== party.account).length;
   const movement =
@@ -205,7 +254,11 @@ export function accountBrief(item: RealCase) {
         ? `${others} other accounts paid it.`
         : item.pattern === "CYCLE"
           ? "The money left this account and came back."
-          : `Money came in from ${others} accounts, then went back out.`;
+          : item.pattern === "SCATTER-GATHER"
+            ? "It paid two other accounts, then those payments met in one account."
+            : item.pattern === "STACK"
+              ? "The money left this account and moved on."
+              : `Money came in from ${others} accounts, then went back out.`;
   return { name: party.entity_name, bank: party.bank_name, movement };
 }
 
@@ -214,6 +267,8 @@ const SHAPE_NAME: Record<RealCase["pattern"], string> = {
   "FAN-OUT": "Fan-out",
   "FAN-IN": "Fan-in",
   "GATHER-SCATTER": "Gather-scatter",
+  "SCATTER-GATHER": "Scatter-gather",
+  STACK: "Stack",
 };
 
 const SHAPE_SEEN: Record<RealCase["pattern"], string> = {
@@ -221,10 +276,17 @@ const SHAPE_SEEN: Record<RealCase["pattern"], string> = {
   "FAN-OUT": "one account paying many others",
   "FAN-IN": "many accounts paying one",
   "GATHER-SCATTER": "money that comes in, then goes back out",
+  "SCATTER-GATHER": "money that splits, then comes back together",
+  STACK: "payments that move in separate pairs",
 };
 
 export function shapeName(pattern: RealCase["pattern"]) {
   return SHAPE_NAME[pattern];
+}
+
+export function patternFound(pattern: RealCase["pattern"]) {
+  const seen = SHAPE_SEEN[pattern];
+  return { name: SHAPE_NAME[pattern], seen: seen.charAt(0).toUpperCase() + seen.slice(1) };
 }
 
 export function conductorGroups() {
@@ -247,10 +309,17 @@ type DecisionAction = "approve" | "redirect" | "dismiss" | "file" | "clear";
 
 export function decisionLine(item: RealCase, action?: DecisionAction) {
   if (action === "file" || (action === "approve" && item.proposed === "file SAR") || (!action && item.proposed === "file SAR")) {
-    return "Suspicious activity report.";
+    return "Suspicious activity found.";
   }
   if (action === "clear" || action === "approve" || action === "dismiss") return "Not suspicious.";
-  return item.proposed === "file SAR" ? "Suspicious activity report." : "Not suspicious.";
+  return item.proposed === "file SAR" ? "Suspicious activity found." : "Not suspicious.";
+}
+
+export function selectionMade(item: RealCase, action: DecisionAction) {
+  if (action === "redirect") return "Returned to the agent.";
+  if (action === "file" || (action === "approve" && item.proposed === "file SAR")) return "Filed a SAR.";
+  if (action === "clear" || action === "approve" || action === "dismiss") return "Cleared, not suspicious.";
+  return "Set aside.";
 }
 
 export function decisionGrade(item: RealCase, action: DecisionAction) {
@@ -286,6 +355,8 @@ export function decisionOutcome(item: RealCase, action: DecisionAction) {
     if (item.pattern === "FAN-OUT") return "SAR filed. One account did pay the others.";
     if (item.pattern === "FAN-IN") return "SAR filed. Other accounts did pay this one.";
     if (item.pattern === "GATHER-SCATTER") return "SAR filed. The money came in, then went back out.";
+    if (item.pattern === "SCATTER-GATHER") return "SAR filed. The money split, then came back together.";
+    if (item.pattern === "STACK") return "SAR filed. The payments moved in separate pairs.";
     return "SAR filed. The money does return to the account that sent it.";
   }
   return "Set aside. Nothing was filed.";

@@ -1,4 +1,4 @@
-import { realCases, settledCases, type RealCase } from "@/lib/cases";
+import { realCases, settledCases, type Pattern, type RealCase } from "@/lib/cases";
 
 export type AgentState = "needs-you" | "running" | "done";
 
@@ -6,7 +6,7 @@ export type Agent = {
   id: string;
   name: string;
   state: AgentState;
-  pattern: string;
+  pattern: Pattern;
   live: boolean;
   blurb: string;
 };
@@ -17,7 +17,7 @@ export const FLEET_TOTAL = 240_000;
 /** Still running once the fleet has settled. */
 export const STILL_RUNNING = 14_000;
 
-const ARRIVE_AT = [0.16, 0.32, 0.48, 0.64, 0.8];
+const ARRIVE_AT = [0.16, 0.32, 0.48, 0.64, 0.8, 0.88, 0.94];
 
 function liveAgent(item: RealCase, index: number): Agent {
   return {
@@ -30,19 +30,13 @@ function liveAgent(item: RealCase, index: number): Agent {
   };
 }
 
-export const fleet: Agent[] = [
-  liveAgent(realCases[0], 0),
-  liveAgent(realCases[1], 1),
-  liveAgent(realCases[2], 2),
-  liveAgent(realCases[3], 3),
-  liveAgent(realCases[4], 4),
-];
+export const fleet: Agent[] = realCases.map((item, index) => liveAgent(item, index));
 
 export const inspectable = fleet.filter((agent) => agent.live);
 
 export const settledAgents: Agent[] = settledCases.map((item, index) => ({
   id: item.id,
-  name: `Agent ${String(index + 6).padStart(2, "0")}`,
+  name: `Agent ${String(index + realCases.length + 1).padStart(2, "0")}`,
   state: "done",
   pattern: item.pattern,
   live: false,

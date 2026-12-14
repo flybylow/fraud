@@ -1,0 +1,108 @@
+{
+  "id": "scatter-gather-20220903-0047",
+  "pattern": "SCATTER-GATHER",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/03 00:47",
+    "end": "2022/09/05 17:18"
+  },
+  "background_count": 49,
+  "trace": [
+    {
+      "timestamp": "2022/09/03 00:47",
+      "from": {
+        "account": "812D22980",
+        "bank_name": "Saudi Arabia Bank #68",
+        "bank_id": "150240",
+        "entity_id": "800F52090",
+        "entity_name": "Corporation #5724"
+      },
+      "to": {
+        "account": "811C597B0",
+        "bank_name": "Israel Bank #6",
+        "bank_id": "119",
+        "entity_id": "800F224C0",
+        "entity_name": "Partnership #3715"
+      },
+      "amount_received": "14052.22",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "14052.22",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 16:22",
+      "from": {
+        "account": "812D22980",
+        "bank_name": "Saudi Arabia Bank #68",
+        "bank_id": "150240",
+        "entity_id": "800F52090",
+        "entity_name": "Corporation #5724"
+      },
+      "to": {
+        "account": "811B83280",
+        "bank_name": "Saudi Arabia Bank #5",
+        "bank_id": "222",
+        "entity_id": "800F128A0",
+        "entity_name": "Corporation #36630"
+      },
+      "amount_received": "45292.05",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "45292.05",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 17:39",
+      "from": {
+        "account": "811C597B0",
+        "bank_name": "Israel Bank #6",
+        "bank_id": "119",
+        "entity_id": "800F224C0",
+        "entity_name": "Partnership #3715"
+      },
+      "to": {
+        "account": "811C599A0",
+        "bank_name": "Saudi Arabia Bank #24",
+        "bank_id": "48309",
+        "entity_id": "800F2F200",
+        "entity_name": "Sole Proprietorship #979"
+      },
+      "amount_received": "15604.38",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "15604.38",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/05 17:18",
+      "from": {
+        "account": "811B83280",
+        "bank_name": "Saudi Arabia Bank #5",
+        "bank_id": "222",
+        "entity_id": "800F128A0",
+        "entity_name": "Corporation #36630"
+      },
+      "to": {
+        "account": "811C599A0",
+        "bank_name": "Saudi Arabia Bank #24",
+        "bank_id": "48309",
+        "entity_id": "800F2F200",
+        "entity_name": "Sole Proprietorship #979"
+      },
+      "amount_received": "50662.36",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "50662.36",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

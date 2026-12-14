@@ -1,0 +1,156 @@
+{
+  "id": "stack-20220906-1323",
+  "pattern": "STACK",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/06 13:23",
+    "end": "2022/09/10 06:42"
+  },
+  "background_count": 60,
+  "trace": [
+    {
+      "timestamp": "2022/09/06 13:23",
+      "from": {
+        "account": "8069C3920",
+        "bank_name": "Germany Bank #719",
+        "bank_id": "218267",
+        "entity_id": "8008ADAF0",
+        "entity_name": "Partnership #27579"
+      },
+      "to": {
+        "account": "80FBC0EE0",
+        "bank_name": "France Bank #520",
+        "bank_id": "221032",
+        "entity_id": "8006B5B20",
+        "entity_name": "Partnership #42726"
+      },
+      "amount_received": "11358.77",
+      "receiving_currency": "Euro",
+      "amount_paid": "11358.77",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/07 09:16",
+      "from": {
+        "account": "80F3ACA20",
+        "bank_name": "The Pine Federal Bank",
+        "bank_id": "36121",
+        "entity_id": "800CB6EC0",
+        "entity_name": "Corporation #2053"
+      },
+      "to": {
+        "account": "8095D1790",
+        "bank_name": "Canada Bank #44",
+        "bank_id": "225454",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164"
+      },
+      "amount_received": "15432.70",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "15432.70",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/07 22:00",
+      "from": {
+        "account": "8063DFCD0",
+        "bank_name": "Arbor Savings Bank",
+        "bank_id": "3229",
+        "entity_id": "800901EF0",
+        "entity_name": "Sole Proprietorship #4553"
+      },
+      "to": {
+        "account": "80982E450",
+        "bank_name": "Canada Bank #42",
+        "bank_id": "125575",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270"
+      },
+      "amount_received": "2440.70",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "2440.70",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/08 13:03",
+      "from": {
+        "account": "80FBC0EE0",
+        "bank_name": "France Bank #520",
+        "bank_id": "221032",
+        "entity_id": "8006B5B20",
+        "entity_name": "Partnership #42726"
+      },
+      "to": {
+        "account": "804BDD750",
+        "bank_name": "India Bank #30",
+        "bank_id": "212818",
+        "entity_id": "800B3DEF0",
+        "entity_name": "Corporation #47082"
+      },
+      "amount_received": "977541.16",
+      "receiving_currency": "Rupee",
+      "amount_paid": "977541.16",
+      "payment_currency": "Rupee",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/09 06:43",
+      "from": {
+        "account": "80982E450",
+        "bank_name": "Canada Bank #42",
+        "bank_id": "125575",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270"
+      },
+      "to": {
+        "account": "804E82A60",
+        "bank_name": "Spain Bank #37",
+        "bank_id": "12561",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352"
+      },
+      "amount_received": "1534.26",
+      "receiving_currency": "Euro",
+      "amount_paid": "1534.26",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/10 06:42",
+      "from": {
+        "account": "8095D1790",
+        "bank_name": "Canada Bank #44",
+        "bank_id": "225454",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164"
+      },
+      "to": {
+        "account": "80B46B3D0",
+        "bank_name": "Capital Bancorp",
+        "bank_id": "113798",
+        "entity_id": "80084A3B0",
+        "entity_name": "Partnership #15600"
+      },
+      "amount_received": "11526.27",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "11526.27",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}
