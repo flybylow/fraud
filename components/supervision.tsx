@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
-export type AuditAction = "approve" | "redirect" | "dismiss";
+export type AuditAction = "approve" | "redirect" | "dismiss" | "file" | "clear";
 
 export type AuditEntry = {
   id: string;

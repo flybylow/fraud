@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { useSupervision, type AuditAction } from "@/components/supervision";
-import { decisionGrade, realCase, type RealCase } from "@/lib/cases";
+import { decisionGrade, decisionLine, realCase, type RealCase } from "@/lib/cases";
 import { fleet, inspectable } from "@/lib/fleet";
 
 const FILTERS = ["All", "SAR filed", "Cleared", "Returned", "Caught", "Missed"] as const;
@@ -19,13 +19,11 @@ function filterFromParam(value: string | null): Filter {
   return "All";
 }
 
-function proposalLine(item: RealCase) {
-  return item.proposed === "file SAR" ? "Suspicious activity report." : "Not suspicious.";
-}
-
 function filedLabel(item: RealCase, action: AuditAction) {
   if (action === "redirect") return "Returned";
   if (action === "dismiss") return "Set aside";
+  if (action === "clear") return "Cleared";
+  if (action === "file") return "SAR filed";
   return item.proposed === "file SAR" ? "SAR filed" : "Cleared";
 }
 
@@ -51,7 +49,7 @@ export function DoneList() {
     const status = statusLabel(review, action);
     const graded = filter === "Caught" || filter === "Missed";
     if (filter !== "All" && (graded ? status !== filter : filed !== filter)) return [];
-    return [{ agent, review, filed, status }];
+    return [{ agent, review, action, filed, status }];
   });
 
   return (
@@ -88,7 +86,7 @@ export function DoneList() {
         <p className="mt-3 text-sm text-stone-500">Nothing in this filter.</p>
       ) : null}
       <ul className="mt-2 flex flex-col gap-2">
-        {rows.map(({ agent, review, filed, status }) => (
+        {rows.map(({ agent, review, action, filed, status }) => (
           <li
             key={agent.id}
             className="grid grid-cols-[8.5rem_10rem_minmax(14rem,1fr)_5.5rem_4.5rem_auto] items-center gap-x-4 rounded-md border border-stone-200 px-3 py-2"
@@ -97,7 +95,7 @@ export function DoneList() {
               <AgentAvatar name={agent.name} size={22} />
               <span className="truncate text-[11px] tracking-[0.14em] text-stone-500 uppercase">{agent.name}</span>
             </Link>
-            <span className="truncate text-sm text-stone-700">{proposalLine(review)}</span>
+            <span className="truncate text-sm text-stone-700">{decisionLine(review, action)}</span>
             <Link href={`/case/${agent.id}`} className="truncate text-sm text-stone-900">
               {review.headline}
             </Link>

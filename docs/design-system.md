@@ -16,7 +16,7 @@ Newsreader is for the wordmark, the agent name, and the case headline. Geist is 
 
 ## Top bar
 
-Fraudster is the wordmark, on the left, and it links home. The groups sit on the right. A title is the word, then the count in brackets: Inspect (2), Running (6), Done (92).
+Fraudster is the wordmark, on the left, and it links home. The groups sit on the right. A title is the word, then the count in brackets: Inspect (4), Running (6), Done (90).
 
 Inspect is one avatar per agent still to open, with the number beside it. The avatar opens that case. Running is one dark tile per agent still running. Done is one light tile and the count, and it opens the decisions. There is no field of decided marks, and the word is Done. An avatar at the far right opens a preset list from the side. Default start clears every decision and reloads the beginning.
 
@@ -30,11 +30,11 @@ Done is a table of rows: agent, decision, explanation, what you filed, status, a
 
 ## Case
 
-A back arrow, then the same avatar, then the agent name as the title, above two cards.
+A back arrow, then the same avatar, then the agent name as the title. Previous and Next sit on the right of that row and step through agents still to check. They stay hidden when that list is empty. The two cards sit below.
 
-The first card is The case: the headline, the few facts, and details collapsed. The second card is Proposal until you act, then Decision. The line is "Suspicious activity report." or "Not suspicious." Clicking it lights those payments on the graph. The actions sit in one row: the proposal button, and Return to the agent. Undo takes the decision back and the card is a proposal again.
+The first card is The case: the headline, then Details collapsed. The payment and currency count sits inside Details, because the headline already says what happened. The second card is Proposal until you act, then Decision. The line is "Suspicious activity report." or "Not suspicious." Clicking it lights those payments on the graph. The actions are always Clear, File a SAR, and Return to the agent. The filled button is the one the agent proposed. The other decision changes that proposal. Return to the agent opens a note, then sends the case back without you choosing Clear or File a SAR. The case stays open. A note and the top bar show where it went. Undo takes the decision back and the card is a proposal again.
 
-The graph is on the right. The bank name is the identity. The entity name shows on hover. Each amount stays in the currency it was paid in.
+The graph is on the right. The bank name is the identity. The entity name shows on hover. Each amount stays in the currency it was paid in. Arrows show which way the money moved. A payment that goes back leaves the top or the bottom of the box and comes in the same way, so it stays off the wires going in.
 
 The timeline sits under the graph. Dates are above the dots. The control reads Play timeline until it is running, then Pause. This is the only play control.
 
@@ -46,6 +46,6 @@ Every agent uses the same generic person mark: a Lucide UserRound in a stone-800
 
 The commander is a link in the top bar, immediately before Inspect. The word Inspect opens this dashboard. Avatars stay shortcuts into a case.
 
-Add another case of a shape we already show before building commander groups. Two cases of one shape are what make a group real.
+The live cases are one cycle, one fan-out, one fan-in, and one gather-scatter. Two cases of one shape are what make a group real. The conductor explains what the agents in a group did, and it is how you conduct them. It does not decide for you.
 
 A fleet-wide play control waits until a demo needs it. It does not sit next to Play timeline.

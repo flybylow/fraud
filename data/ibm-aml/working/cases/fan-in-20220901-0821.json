@@ -1,0 +1,252 @@
+{
+  "id": "fan-in-20220901-0821",
+  "pattern": "FAN-IN",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/01 08:21",
+    "end": "2022/09/04 17:08"
+  },
+  "trace": [
+    {
+      "timestamp": "2022/09/01 08:21",
+      "from": {
+        "account": "8001027C0",
+        "entity_id": "8006174E0",
+        "entity_name": "Corporation #39343",
+        "bank_id": "11",
+        "bank_name": "Finland Bank #0"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "8340.74",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "8340.74",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 11:34",
+      "from": {
+        "account": "800246FC0",
+        "entity_id": "800603A90",
+        "entity_name": "Corporation #20162",
+        "bank_id": "20",
+        "bank_name": "China Bank #6"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "15524.16",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "15524.16",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 12:19",
+      "from": {
+        "account": "800060420",
+        "entity_id": "800602320",
+        "entity_name": "Sole Proprietorship #28683",
+        "bank_id": "20",
+        "bank_name": "China Bank #6"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "16367.46",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "16367.46",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 04:06",
+      "from": {
+        "account": "800283B60",
+        "entity_id": "800603E50",
+        "entity_name": "Partnership #39985",
+        "bank_id": "20",
+        "bank_name": "China Bank #6"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "1869.72",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "1869.72",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 12:55",
+      "from": {
+        "account": "800137450",
+        "entity_id": "8000604A0",
+        "entity_name": "Partnership #86",
+        "bank_id": "12",
+        "bank_name": "National Bank of the East"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "5073.01",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "5073.01",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 14:13",
+      "from": {
+        "account": "800117590",
+        "entity_id": "80090C8D0",
+        "entity_name": "Corporation #39",
+        "bank_id": "12",
+        "bank_name": "National Bank of the East"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "16050.64",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "16050.64",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 14:57",
+      "from": {
+        "account": "800A180A0",
+        "entity_id": "800656D60",
+        "entity_name": "Sole Proprietorship #26660",
+        "bank_id": "1490",
+        "bank_name": "Italy Bank #95"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "161.35",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "161.35",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 09:59",
+      "from": {
+        "account": "800056160",
+        "entity_id": "800075BF0",
+        "entity_name": "Corporation #16",
+        "bank_id": "1",
+        "bank_name": "Arbor Savings Bank"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "4383.81",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "4383.81",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 14:46",
+      "from": {
+        "account": "8001D7610",
+        "entity_id": "800855AD0",
+        "entity_name": "Partnership #23243",
+        "bank_id": "23",
+        "bank_name": "Germany Bank #18"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "3757.42",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "3757.42",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 17:08",
+      "from": {
+        "account": "800205030",
+        "entity_id": "800622B80",
+        "entity_name": "Corporation #20140",
+        "bank_id": "12",
+        "bank_name": "National Bank of the East"
+      },
+      "to": {
+        "account": "8001ECD70",
+        "entity_id": "800095EA0",
+        "entity_name": "Sole Proprietorship #198",
+        "bank_id": "1362",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "11896790.65",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "11896790.65",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ],
+  "background_count": 298
+}

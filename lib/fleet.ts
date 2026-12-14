@@ -36,22 +36,8 @@ function liveAgent(item: RealCase, index: number): Agent {
 const preset: Agent[] = [
   liveAgent(realCases[0], 0),
   liveAgent(realCases[1], 1),
-  {
-    id: "pre-03",
-    name: "Agent 03",
-    state: "done",
-    pattern: "STACK",
-    live: false,
-    blurb: "Already decided.",
-  },
-  {
-    id: "pre-04",
-    name: "Agent 04",
-    state: "done",
-    pattern: "GATHER-SCATTER",
-    live: false,
-    blurb: "Already decided.",
-  },
+  liveAgent(realCases[2], 2),
+  liveAgent(realCases[3], 3),
   {
     id: "pre-05",
     name: "Agent 05",

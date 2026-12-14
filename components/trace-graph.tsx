@@ -5,11 +5,14 @@ import { money } from "@/lib/money";
 import type { Hop } from "@/lib/cases";
 import {
   Background,
+  BaseEdge,
   Handle,
+  MarkerType,
   Position,
   ReactFlow,
   useReactFlow,
   type Edge,
+  type EdgeProps,
   type Node,
   type NodeProps,
 } from "@xyflow/react";
@@ -34,16 +37,43 @@ function PartyNode({ data }: NodeProps<Node<PartyData>>) {
             : "border-stone-300 bg-stone-100 text-stone-400"
       }`}
     >
-      <Handle type="target" position={Position.Left} className="opacity-0" />
+      <Handle id="in-top" type="target" position={Position.Top} className="opacity-0" />
+      <Handle id="out-top" type="source" position={Position.Top} className="opacity-0" />
+      <Handle id="in" type="target" position={Position.Left} className="opacity-0" />
       <div className="truncate text-[13px] leading-tight font-medium">{data.bank}</div>
       {data.amount ? <div className="mt-1 truncate text-[12px] leading-tight text-[#9a3412]">{data.amount}</div> : null}
       <div className="mt-1 truncate text-[11px] leading-tight opacity-0 group-hover:opacity-100">{data.entity}</div>
-      <Handle type="source" position={Position.Right} className="opacity-0" />
+      <Handle id="out" type="source" position={Position.Right} className="opacity-0" />
+      <Handle id="in-bottom" type="target" position={Position.Bottom} className="opacity-0" />
+      <Handle id="out-bottom" type="source" position={Position.Bottom} className="opacity-0" />
     </div>
   );
 }
 
-const nodeTypes = { party: PartyNode };
+const nodeTypes = { party: PartyNode, pad: function PadNode() { return null; } };
+
+function returnPath(sx: number, sy: number, tx: number, ty: number, above: boolean, lane: number) {
+  const lift = 28 + lane * 18;
+  const radius = 12;
+  const rail = above ? Math.min(sy, ty) - lift : Math.max(sy, ty) + lift;
+  const signX = tx < sx ? -1 : 1;
+  const leave = above ? -1 : 1;
+  return [
+    `M ${sx} ${sy}`,
+    `L ${sx} ${rail - leave * radius}`,
+    `Q ${sx} ${rail} ${sx + signX * radius} ${rail}`,
+    `L ${tx - signX * radius} ${rail}`,
+    `Q ${tx} ${rail} ${tx} ${rail - leave * radius}`,
+    `L ${tx} ${ty}`,
+  ].join(" ");
+}
+
+function ReturnEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, data }: EdgeProps<Edge<{ above: boolean; lane: number }>>) {
+  const path = returnPath(sourceX, sourceY, targetX, targetY, Boolean(data?.above), data?.lane ?? 0);
+  return <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />;
+}
+
+const edgeTypes = { return: ReturnEdge };
 
 function KeepFitted({
   container,
@@ -77,7 +107,29 @@ function boxesClear(a: { x: number; y: number }, b: { x: number; y: number }) {
   return Math.abs(a.x - b.x) >= NODE_W + GAP || Math.abs(a.y - b.y) >= NODE_H + GAP;
 }
 
-function positions(pattern: "CYCLE" | "FAN-OUT", hops: Hop[]) {
+function placeGather(hops: Hop[]) {
+  const incoming = new Map<string, number>();
+  const outgoing = new Map<string, number>();
+  for (const hop of hops) {
+    if (hop.from.account === hop.to.account) continue;
+    outgoing.set(hop.from.account, (outgoing.get(hop.from.account) ?? 0) + 1);
+    incoming.set(hop.to.account, (incoming.get(hop.to.account) ?? 0) + 1);
+  }
+  const hub = [...incoming.keys()].find((account) => (outgoing.get(account) ?? 0) > 0);
+  const others: string[] = [];
+  for (const hop of hops) {
+    for (const account of [hop.from.account, hop.to.account]) {
+      if (account !== hub && !others.includes(account)) others.push(account);
+    }
+  }
+  const place = new Map<string, { x: number; y: number }>();
+  const step = NODE_H + GAP;
+  others.forEach((account, index) => place.set(account, { x: 0, y: index * step }));
+  if (hub) place.set(hub, { x: NODE_W + 280, y: (Math.max(0, others.length - 1) * step) / 2 });
+  return place;
+}
+
+function positions(pattern: "CYCLE" | "FAN-OUT" | "FAN-IN" | "GATHER-SCATTER", hops: Hop[]) {
   const place = new Map<string, { x: number; y: number }>();
   if (pattern === "CYCLE") {
     const order = hops.map((hop) => hop.from);
@@ -98,6 +150,18 @@ function positions(pattern: "CYCLE" | "FAN-OUT", hops: Hop[]) {
     return place;
   }
 
+  if (pattern === "FAN-IN") {
+    const target = hops[0].to;
+    const step = NODE_H + GAP;
+    place.set(target.account, { x: NODE_W + 200, y: ((hops.length - 1) * step) / 2 });
+    hops.forEach((hop, index) => {
+      place.set(hop.from.account, { x: 0, y: index * step });
+    });
+    return place;
+  }
+
+  if (pattern === "GATHER-SCATTER") return placeGather(hops);
+
   const origin = hops[0].from;
   const step = NODE_H + GAP;
   place.set(origin.account, { x: 0, y: ((hops.length - 1) * step) / 2 });
@@ -115,7 +179,7 @@ export function TraceGraph({
   emphasizeLatest = true,
   highlight = false,
 }: {
-  pattern: "CYCLE" | "FAN-OUT";
+  pattern: "CYCLE" | "FAN-OUT" | "FAN-IN" | "GATHER-SCATTER";
   hops: Hop[];
   shown: number;
   className?: string;
@@ -135,7 +199,8 @@ export function TraceGraph({
   hops.slice(0, shown).forEach((hop) => {
     seen.add(hop.from.account);
     seen.add(hop.to.account);
-    arrived.set(hop.to.account, money(hop.amount_paid, hop.payment_currency));
+    const paid = money(hop.amount_paid, hop.payment_currency);
+    arrived.set(pattern === "FAN-IN" ? hop.from.account : hop.to.account, paid);
   });
 
   const nodes: Node<PartyData>[] = [...parties.entries()].map(([account, party]) => ({
@@ -153,22 +218,67 @@ export function TraceGraph({
     connectable: false,
     width: NODE_W,
     height: NODE_H,
-    style: { zIndex: 2 },
   }));
 
+  if (pattern === "GATHER-SCATTER" && place.size > 0) {
+    const points = [...place.values()];
+    const minY = Math.min(...points.map((point) => point.y));
+    const maxY = Math.max(...points.map((point) => point.y));
+    const minX = Math.min(...points.map((point) => point.x));
+    const pad = { bank: "", entity: "", seen: false, marked: false };
+    nodes.push(
+      {
+        id: "pad-top",
+        type: "pad",
+        position: { x: minX, y: minY - 56 },
+        data: pad,
+        width: 1,
+        height: 1,
+        draggable: false,
+        selectable: false,
+        connectable: false,
+      },
+      {
+        id: "pad-bottom",
+        type: "pad",
+        position: { x: minX, y: maxY + NODE_H + 56 },
+        data: pad,
+        width: 1,
+        height: 1,
+        draggable: false,
+        selectable: false,
+        connectable: false,
+      },
+    );
+  }
+
+  let topLane = 0;
+  let bottomLane = 0;
   const edges: Edge[] = hops.map((hop, index) => {
     const visible = index < shown;
     const latest = emphasizeLatest && !highlight && index === shown - 1;
     const marked = highlight && visible;
+    const from = place.get(hop.from.account);
+    const to = place.get(hop.to.account);
+    const back = pattern === "GATHER-SCATTER" && Boolean(from && to && to.x < from.x);
+    const above = Boolean(from && to && to.y <= from.y);
+    const lane = back ? (above ? topLane++ : bottomLane++) : 0;
+    const stroke = marked || latest ? "#9a3412" : visible ? "#44403c" : "#d6d3d1";
     return {
       id: `${hop.from.account}-${hop.to.account}-${index}`,
       source: hop.from.account,
       target: hop.to.account,
+      sourceHandle: back ? (above ? "out-top" : "out-bottom") : "out",
+      targetHandle: back ? (above ? "in-top" : "in-bottom") : "in",
+      type: back ? "return" : "default",
+      data: back ? { above, lane } : undefined,
+      markerEnd: { type: MarkerType.ArrowClosed, color: stroke, width: 16, height: 16 },
       animated: latest,
       style: {
-        stroke: marked || latest ? "#9a3412" : visible ? "#44403c" : "#d6d3d1",
+        stroke,
         strokeWidth: marked || latest ? 2.5 : 1.5,
       },
+      zIndex: 1,
     };
   });
 
@@ -181,6 +291,7 @@ export function TraceGraph({
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         fitView
         fitViewOptions={{ padding: "8%" }}
         minZoom={0.2}
