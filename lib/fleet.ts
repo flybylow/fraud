@@ -38,9 +38,10 @@ const preset: Agent[] = [
   liveAgent(realCases[1], 1),
   liveAgent(realCases[2], 2),
   liveAgent(realCases[3], 3),
+  liveAgent(realCases[4], 4),
   {
-    id: "pre-05",
-    name: "Agent 05",
+    id: "pre-06",
+    name: "Agent 06",
     state: "running",
     pattern: "FAN-IN",
     live: false,
@@ -48,8 +49,8 @@ const preset: Agent[] = [
   },
 ];
 
-const rest: Agent[] = Array.from({ length: 95 }, (_, index) => {
-  const n = index + 6;
+const rest: Agent[] = Array.from({ length: 94 }, (_, index) => {
+  const n = index + 7;
   const pattern = PATTERNS[n % PATTERNS.length];
   const running = n % 17 === 0;
   return {

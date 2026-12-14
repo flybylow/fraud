@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
-import { currenciesIn, decisionLine, decisionOutcome, type RealCase } from "@/lib/cases";
+import { accountBrief, currenciesIn, decisionLine, decisionOutcome, type RealCase } from "@/lib/cases";
 import { inspectable } from "@/lib/fleet";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -61,6 +61,7 @@ export function CaseView({ item }: { item: RealCase }) {
       ? open[openIndex + 1]
       : inspectable.slice(agentIndex + 1).find((agent) => !acted[agent.id]);
   const facts = caseFacts(item);
+  const account = accountBrief(item);
 
   useEffect(() => {
     if (!playing) return;
@@ -126,6 +127,14 @@ export function CaseView({ item }: { item: RealCase }) {
         <section className="rounded-lg border border-stone-300 bg-white px-4 py-3">
           <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">The case</p>
           <p className="mt-1 font-serif text-xl leading-snug text-stone-900">{item.headline}</p>
+          <div className="mt-3 border-t border-stone-200 pt-3">
+            <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">The account</p>
+            <p className="mt-1 text-sm text-stone-900">{account.name}</p>
+            <p className="text-xs text-stone-600">{account.bank}</p>
+            <p className="mt-2 text-xs leading-5 text-stone-600">
+              {account.movement} {item.backgroundCount} other payments in these days are not on the graph.
+            </p>
+          </div>
           <details className="group mt-3">
             <summary className="flex cursor-pointer list-none items-center gap-1 text-[11px] tracking-[0.14em] text-stone-500 uppercase [&::-webkit-details-marker]:hidden">
               <span className="inline-block transition-transform group-open:rotate-90">›</span>
@@ -165,28 +174,30 @@ export function CaseView({ item }: { item: RealCase }) {
           {ready && !prior ? (
             <div className="mt-3">
               <div className="flex flex-col gap-2">
-                <button
-                  type="button"
-                  onClick={() => act(item.proposed === "clear" ? "approve" : "clear")}
-                  className={`rounded-md px-3 py-2 text-left text-xs ${
-                    item.proposed === "clear" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
-                  }`}
-                >
-                  Clear
-                </button>
-                <button
-                  type="button"
-                  onClick={() => act(item.proposed === "file SAR" ? "approve" : "file")}
-                  className={`rounded-md px-3 py-2 text-left text-xs ${
-                    item.proposed === "file SAR" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
-                  }`}
-                >
-                  File a SAR
-                </button>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => act(item.proposed === "clear" ? "approve" : "clear")}
+                    className={`flex-1 rounded-md px-3 py-3 text-left text-sm ${
+                      item.proposed === "clear" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
+                    }`}
+                  >
+                    Clear
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => act(item.proposed === "file SAR" ? "approve" : "file")}
+                    className={`flex-1 rounded-md px-3 py-3 text-left text-sm ${
+                      item.proposed === "file SAR" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
+                    }`}
+                  >
+                    File a SAR
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={() => setAsking((value) => !value)}
-                  className="rounded-md border border-stone-400 px-3 py-2 text-left text-xs"
+                  className="mt-1 self-start text-xs text-stone-500 underline decoration-stone-300 underline-offset-4 hover:text-stone-900"
                 >
                   Return to the agent
                 </button>

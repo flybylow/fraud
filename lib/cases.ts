@@ -1,5 +1,6 @@
 import cycleJson from "@/data/ibm-aml/working/cases/cycle-20220902-2148.json";
 import fanJson from "@/data/ibm-aml/working/cases/fan-out-20220902-2258.json";
+import fanWideJson from "@/data/ibm-aml/working/cases/fan-out-20220901-0006.json";
 import fanInJson from "@/data/ibm-aml/working/cases/fan-in-20220901-0821.json";
 import gatherJson from "@/data/ibm-aml/working/cases/gather-scatter-20220901-0353.json";
 
@@ -41,6 +42,7 @@ type Raw = {
 
 const cycle = cycleJson as Raw;
 const fan = fanJson as Raw;
+const fanWide = fanWideJson as Raw;
 const fanIn = fanInJson as Raw;
 const gather = gatherJson as Raw;
 
@@ -93,10 +95,83 @@ export const realCases: RealCase[] = [
     proposed: "file SAR",
     wrong: false,
   },
+  {
+    id: fanWide.id,
+    pattern: "FAN-OUT",
+    live: true,
+    window: fanWide.window,
+    trace: fanWide.trace,
+    backgroundCount: fanWide.background_count,
+    headline: "One account paid sixteen others, in euros, yuan, and dollars.",
+    recommendation: "File a SAR.",
+    proposed: "file SAR",
+    wrong: false,
+  },
 ];
 
 export function realCase(id: string) {
   return realCases.find((item) => item.id === id);
+}
+
+export function accountBrief(item: RealCase) {
+  const parties = new Map<string, Party>();
+  for (const hop of item.trace) {
+    parties.set(hop.from.account, hop.from);
+    parties.set(hop.to.account, hop.to);
+  }
+  let account = item.trace[0].from.account;
+  if (item.pattern === "FAN-IN") account = item.trace[0].to.account;
+  if (item.pattern === "GATHER-SCATTER") {
+    const incoming = new Map<string, number>();
+    const outgoing = new Map<string, number>();
+    for (const hop of item.trace) {
+      if (hop.from.account === hop.to.account) continue;
+      outgoing.set(hop.from.account, (outgoing.get(hop.from.account) ?? 0) + 1);
+      incoming.set(hop.to.account, (incoming.get(hop.to.account) ?? 0) + 1);
+    }
+    account = [...incoming.keys()].find((id) => (outgoing.get(id) ?? 0) > 0) ?? account;
+  }
+  const party = parties.get(account) ?? item.trace[0].from;
+  const others = [...parties.keys()].filter((id) => id !== party.account).length;
+  const movement =
+    item.pattern === "FAN-OUT"
+      ? `Paid ${others} other accounts.`
+      : item.pattern === "FAN-IN"
+        ? `${others} other accounts paid it.`
+        : item.pattern === "CYCLE"
+          ? "The money left this account and came back."
+          : `Money came in from ${others} accounts, then went back out.`;
+  return { name: party.entity_name, bank: party.bank_name, movement };
+}
+
+const SHAPE_NAME: Record<RealCase["pattern"], string> = {
+  CYCLE: "Cycle",
+  "FAN-OUT": "Fan-out",
+  "FAN-IN": "Fan-in",
+  "GATHER-SCATTER": "Gather-scatter",
+};
+
+const SHAPE_SEEN: Record<RealCase["pattern"], string> = {
+  CYCLE: "money that comes back to the account that sent it",
+  "FAN-OUT": "one account paying many others",
+  "FAN-IN": "many accounts paying one",
+  "GATHER-SCATTER": "money that comes in, then goes back out",
+};
+
+export function shapeName(pattern: RealCase["pattern"]) {
+  return SHAPE_NAME[pattern];
+}
+
+export function conductorGroups() {
+  const by = new Map<RealCase["pattern"], RealCase[]>();
+  for (const item of realCases) {
+    const list = by.get(item.pattern) ?? [];
+    list.push(item);
+    by.set(item.pattern, list);
+  }
+  return [...by.entries()]
+    .filter(([, items]) => items.length >= 2)
+    .map(([pattern, items]) => ({ pattern, items, name: SHAPE_NAME[pattern], seen: SHAPE_SEEN[pattern] }));
 }
 
 export function currenciesIn(trace: Hop[]) {

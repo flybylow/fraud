@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { PresetsDrawer } from "@/components/presets-drawer";
+import { conductorGroups } from "@/lib/cases";
 import { fleet, inspectable } from "@/lib/fleet";
 import { useSupervision, type AuditAction } from "@/components/supervision";
 
@@ -85,6 +86,8 @@ export function FleetStrip() {
     return () => window.removeEventListener("keydown", onKey);
   }, [acted, currentId, presets, ready, router]);
 
+  const groups = conductorGroups();
+  const conductorLabel = groups.length === 1 ? "Same shape" : String(groups.length);
   const ghost = ghostId ? inspectable.find((agent) => agent.id === ghostId) : undefined;
   const inspectRow = ghost ? [...waitingAgents, ghost].sort((a, b) => a.name.localeCompare(b.name)) : waitingAgents;
   const countClass = (role: "inspect" | "done") => {
@@ -94,11 +97,19 @@ export function FleetStrip() {
   };
 
   return (
-    <header className="flex shrink-0 items-center gap-8 border-b border-stone-200/80 px-5 py-3">
-      <Link href="/" className="shrink-0 font-serif text-xl leading-none tracking-tight text-stone-900">
+    <header className="flex shrink-0 items-center gap-6 overflow-x-auto border-b border-stone-200/80 px-5 py-3">
+      <Link href="/" className="sticky left-0 shrink-0 bg-[#f6f3ee] pr-2 font-serif text-xl leading-none tracking-tight text-stone-900">
         Fraudster
       </Link>
-      <div className="flex min-w-0 flex-1 items-start justify-end gap-8">
+      <div className="ml-auto flex shrink-0 items-start gap-6">
+        <Link
+          href="/conduct"
+          aria-current={pathname === "/conduct" ? "page" : undefined}
+          className={`rounded-md ${pathname === "/conduct" ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""}`}
+        >
+          <p className="text-xs text-stone-500">Conductor</p>
+          <div className="mt-2 flex min-h-7 items-center text-[11px] text-stone-700">{conductorLabel}</div>
+        </Link>
         <div>
           <p className="text-xs text-stone-500">
             Inspect{ready ? <span key={`inspect-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("inspect")}`}> ({waitingAgents.length})</span> : null}

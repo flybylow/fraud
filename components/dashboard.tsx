@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AgentAvatar } from "@/components/agent-avatar";
-import { decisionGrade, realCase, realCases } from "@/lib/cases";
+import { conductorGroups, decisionGrade, realCase, realCases } from "@/lib/cases";
 import { inspectable } from "@/lib/fleet";
 import { useSupervision, type AuditAction } from "@/components/supervision";
 
@@ -26,11 +26,13 @@ export function Dashboard() {
 
   return (
     <div className="h-full overflow-auto px-5 py-6">
+      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)]">
+      <div>
       <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Agents to check</h2>
       {open === null ? null : open.length === 0 ? (
         <p className="mt-3 text-sm text-stone-500">Nothing to check.</p>
       ) : (
-      <ul className="mt-3 flex max-w-xl flex-col gap-2">
+      <ul className="mt-3 flex flex-col gap-2">
         {open.map((agent) => {
           const review = realCase(agent.id);
           if (!review) return null;
@@ -54,7 +56,36 @@ export function Dashboard() {
         })}
       </ul>
       )}
-      <section className="mt-10 max-w-xl border border-stone-300 bg-white px-4 py-3">
+      </div>
+      <div className="flex flex-col gap-6">
+      {conductorGroups().map((group) => {
+        const members = group.items.flatMap((review) => {
+          const agent = inspectable.find((item) => item.id === review.id);
+          return agent ? [{ agent, review }] : [];
+        });
+        const calls = members.map(({ agent, review }) =>
+          review.proposed === "file SAR"
+            ? `${agent.name} wants a suspicious activity report`
+            : `${agent.name} says it is not suspicious`,
+        );
+        const waiting = ready ? members.filter(({ agent }) => !acted[agent.id]).length : null;
+        const still =
+          waiting === null ? "" : waiting === 0 ? " None still need you." : waiting === 1 ? " One still needs you." : ` ${waiting} still need you.`;
+        return (
+          <section key={group.pattern} className="border border-stone-300 bg-white px-4 py-3">
+            <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Same shape</h2>
+            <Link href="/conduct" className="mt-2 block">
+              <span className="block font-serif text-lg leading-snug text-stone-900">
+                {group.seen.charAt(0).toUpperCase() + group.seen.slice(1)}.
+              </span>
+              <span className="mt-1 block text-sm leading-5 text-stone-700">
+                {members.length === 2 ? "Two" : members.length} agents each saw this. {calls.join(". ")}.{still}
+              </span>
+            </Link>
+          </section>
+        );
+      })}
+      <section className="border border-stone-300 bg-white px-4 py-3">
         <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">You</h2>
         <div className="mt-3 grid grid-cols-2 gap-6">
           <div>
@@ -71,6 +102,8 @@ export function Dashboard() {
           </div>
         </div>
       </section>
+      </div>
+      </div>
     </div>
   );
 }

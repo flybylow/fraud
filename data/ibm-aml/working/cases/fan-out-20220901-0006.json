@@ -1,0 +1,396 @@
+{
+  "id": "fan-out-20220901-0006",
+  "pattern": "FAN-OUT",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/01 00:06",
+    "end": "2022/09/04 15:48"
+  },
+  "trace": [
+    {
+      "timestamp": "2022/09/01 00:06",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "80011F990",
+        "entity_id": "800621E60",
+        "entity_name": "Corporation #20103",
+        "bank_id": "12",
+        "bank_name": "National Bank of the East"
+      },
+      "amount_received": "2848.96",
+      "receiving_currency": "Euro",
+      "amount_paid": "2848.96",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 04:33",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "80020C5B0",
+        "entity_id": "800912E30",
+        "entity_name": "Sole Proprietorship #22187",
+        "bank_id": "20",
+        "bank_name": "China Bank #6"
+      },
+      "amount_received": "8630.40",
+      "receiving_currency": "Euro",
+      "amount_paid": "8630.40",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 09:14",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "80006A5E0",
+        "entity_id": "80099E290",
+        "entity_name": "Corporation #21780",
+        "bank_id": "20",
+        "bank_name": "China Bank #6"
+      },
+      "amount_received": "35642.49",
+      "receiving_currency": "Yuan",
+      "amount_paid": "35642.49",
+      "payment_currency": "Yuan",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 09:56",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "8007A5B70",
+        "entity_id": "800EAAFE0",
+        "entity_name": "Sole Proprietorship #17263",
+        "bank_id": "220",
+        "bank_name": "National Bank of Pittsburgh"
+      },
+      "amount_received": "5738987.96",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "5738987.96",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 11:28",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "80093C0D0",
+        "entity_id": "800B07FB0",
+        "entity_name": "Corporation #3438",
+        "bank_id": "1244",
+        "bank_name": "Bank of Arkadelphia"
+      },
+      "amount_received": "7254.53",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "7254.53",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 13:13",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "80078E200",
+        "entity_id": "800C91940",
+        "entity_name": "Partnership #1318",
+        "bank_id": "513",
+        "bank_name": "National Bank of New Orleans"
+      },
+      "amount_received": "6990.87",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "6990.87",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/01 14:11",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "80066B990",
+        "entity_id": "8006053B0",
+        "entity_name": "Partnership #24807",
+        "bank_id": "20",
+        "bank_name": "China Bank #6"
+      },
+      "amount_received": "12536.92",
+      "receiving_currency": "Euro",
+      "amount_paid": "12536.92",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 15:40",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "8002CC310",
+        "entity_id": "800636C60",
+        "entity_name": "Corporation #20201",
+        "bank_id": "410",
+        "bank_name": "Germany Bank #126"
+      },
+      "amount_received": "3511.82",
+      "receiving_currency": "Euro",
+      "amount_paid": "3511.82",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 21:23",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "8004030A0",
+        "entity_id": "80008D3C0",
+        "entity_name": "Partnership #538",
+        "bank_id": "1292",
+        "bank_name": "Savings Bank of Seattle"
+      },
+      "amount_received": "16135.09",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "16135.09",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 23:10",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "800578800",
+        "entity_id": "8000C3DE0",
+        "entity_name": "Sole Proprietorship #792",
+        "bank_id": "1601",
+        "bank_name": "Acme Cooperative Bank"
+      },
+      "amount_received": "12183.28",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "12183.28",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 09:29",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "800AAF0B0",
+        "entity_id": "800A88540",
+        "entity_name": "Sole Proprietorship #14551",
+        "bank_id": "1",
+        "bank_name": "Arbor Savings Bank"
+      },
+      "amount_received": "15197.45",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "15197.45",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 14:22",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "8006FB970",
+        "entity_id": "800FBCC20",
+        "entity_name": "Partnership #1223",
+        "bank_id": "1420",
+        "bank_name": "Golden Bancorp"
+      },
+      "amount_received": "4717.76",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "4717.76",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 07:35",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "800449990",
+        "entity_id": "80004B6A0",
+        "entity_name": "Sole Proprietorship #555",
+        "bank_id": "10",
+        "bank_name": "National Bank of Laramie"
+      },
+      "amount_received": "19332.59",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "19332.59",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 09:10",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "800AEBA90",
+        "entity_id": "8006D9F10",
+        "entity_name": "Sole Proprietorship #21628",
+        "bank_id": "11852",
+        "bank_name": "Netherlands Bank #4"
+      },
+      "amount_received": "300.93",
+      "receiving_currency": "Euro",
+      "amount_paid": "300.93",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 12:03",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "800692550",
+        "entity_id": "800E8B090",
+        "entity_name": "Sole Proprietorship #982",
+        "bank_id": "10",
+        "bank_name": "National Bank of Laramie"
+      },
+      "amount_received": "2724.99",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "2724.99",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 15:48",
+      "from": {
+        "account": "800737690",
+        "entity_id": "800D7B030",
+        "entity_name": "Sole Proprietorship #18950",
+        "bank_id": "21174",
+        "bank_name": "Bank of the West"
+      },
+      "to": {
+        "account": "8007486D0",
+        "entity_id": "8008D3CD0",
+        "entity_name": "Sole Proprietorship #5797",
+        "bank_id": "11056",
+        "bank_name": "Germany Bank #214"
+      },
+      "amount_received": "15224.53",
+      "receiving_currency": "Euro",
+      "amount_paid": "15224.53",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ],
+  "background_count": 308
+}
