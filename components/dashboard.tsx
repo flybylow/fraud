@@ -88,17 +88,28 @@ export function Dashboard() {
         return [{ kind: "agent" as const, agent }];
       })
     : null;
-  const waitingToStart = ready && progress === 0 && !playing;
+  const opening = ready && progress < 0.15;
+  const openingFade = progress <= 0.04 ? 1 : Math.max(0, 1 - (progress - 0.04) / 0.1);
 
-  if (waitingToStart) {
+  if (opening) {
     return (
-      <div className="h-full overflow-auto px-5 py-6">
-        <p className="max-w-md text-sm leading-5 text-stone-600">
-          {formatCount(FLEET_TOTAL)} agents have not started. They read the payment records on their own. The ones that need your attention will be marked.
-        </p>
-        <button type="button" onClick={start} className="mt-4 rounded-md bg-stone-900 px-3 py-3 text-sm text-stone-50">
-          Start analyzing
-        </button>
+      <div className={`flex h-full items-center justify-center px-6 ${playing ? "pointer-events-none" : ""}`} style={{ opacity: openingFade }}>
+        <div className="flex max-w-sm flex-col items-center text-center">
+          <AgentAvatar name="Guide" guide size={64} />
+          <h1 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-stone-900">Agents are ready to analyze.</h1>
+          <p className="mt-4 font-serif text-2xl tracking-tight text-stone-900 tabular-nums">{formatCount(FLEET_TOTAL)} records.</p>
+          <p className="mt-3 text-sm leading-5 text-stone-500">Potential fraudsters will be shown here.</p>
+          <button
+            type="button"
+            onClick={(event) => {
+              const box = event.currentTarget.getBoundingClientRect();
+              start({ x: box.left, y: box.top, w: box.width, h: box.height });
+            }}
+            className={`mt-8 rounded-md bg-stone-900 px-3 py-3 text-sm text-stone-50 ${playing ? "opacity-0" : ""}`}
+          >
+            Start analyzing
+          </button>
+        </div>
       </div>
     );
   }
@@ -108,7 +119,7 @@ export function Dashboard() {
       {ready && progress < 1 ? (
         <button
           type="button"
-          onClick={playing ? pause : start}
+          onClick={() => (playing ? pause() : start())}
           className="mb-6 text-xs text-stone-500 hover:text-stone-900"
         >
           {playing ? "Pause" : "Start analyzing"}
@@ -116,10 +127,11 @@ export function Dashboard() {
       ) : null}
       <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_12rem]">
       <div>
-      {rows === null || rows.length > 0 || open?.length === 0 ? (
+      {rows === null || (rows.length === 0 && progress < 1) ? null : rows.length > 0 || open?.length === 0 ? (
         <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Agents to inspect</h2>
       ) : null}
       {rows === null ? null : rows.length === 0 ? (
+        progress < 1 ? null : (
         <p className="mt-3 text-sm text-stone-500">
           Nothing to inspect. Finished{" "}
           <Link href="/done" className="text-stone-900 underline decoration-stone-300 underline-offset-4">
@@ -127,6 +139,7 @@ export function Dashboard() {
           </Link>{" "}
           is in Done.
         </p>
+        )
       ) : (
       <ul className="mt-3 flex flex-col gap-2">
         {rows.map((row) => {
@@ -135,7 +148,6 @@ export function Dashboard() {
             return (
               <li key={group.pattern} className="rounded-md border border-stone-300 bg-stone-100 px-3 py-2">
                 <div className="flex min-w-0 items-center gap-2">
-                  <AgentAvatar name="Repeating pattern" pattern={group.pattern} size={22} />
                   <span className="shrink-0 rounded-full border border-stone-300 bg-white px-2 py-0.5 text-[11px] text-stone-600">
                     Repeating pattern
                   </span>

@@ -1,12 +1,12 @@
 # The Night Shift
 
-Concept, 2026-12-14, from [Concept — The Night Shift](https://app.notion.com/p/4369229a2a2381cda34bee300a1208c2). Craft and a little humor, without making fraud a joke. The drawings are on the agents. The ink-swarm animation is not.
+Concept, 2026-12-14, from [Concept — The Night Shift](https://app.notion.com/p/4369229a2a2381cda34bee300a1208c2). Craft and a little humor, without making fraud a joke. The drawings are on the agents. Beginning sends Start analyzing out across the page, then most of that ink gathers into Done, with a few into Running and Inspect. Default start is the settled desk, with no replay.
 
 ## Cast
 
 The agents are the detective squad. You are the chief on the night shift. Every flagged case walks in as a crook.
 
-- The chief is the only person. The screen does not put a person mark on an agent. Book them, let them go, or send one back still map to File a SAR, Clear, and Return to the agent. The buttons stay in those plain words.
+- The chief is the only person. The screen does not put a person mark on an agent. Book them, let them go, or send one back still map to Report it, Clear, and Return to the agent. The buttons stay in those plain words.
 - A pattern group is one agent. We do not call it the conductor. The cases under it are sub-agents. The group has one drawing, and every sub-agent in it uses that same drawing. Fan-out is one Octopus, not a new face per agent.
 - The squad is about 100 detectives in the concept. The screen's fleet is a count of 240,000. Each sub-agent works one case and brings back one plain finding.
 
@@ -34,7 +34,7 @@ Tone: jokes are about the crooks, never about the decision. Buttons, evidence, a
 
 ## What to add, and what to leave
 
-Fan-in, scatter-gather, and stack are open cases, with cycle, fan-out, and gather-scatter. The cards keep the titles they already have: Agent 01 and the plain sentence. The crook names are not titles. Each of those six patterns has one shared drawing on its agents. Bipartite and random wait. The ink animation waits until the drawings are settled.
+Fan-in, scatter-gather, and stack are open cases, with cycle, fan-out, and gather-scatter. The cards keep the titles they already have: Agent 01 and the plain sentence. The crook names are not titles. Each of those six patterns has one shared drawing on its agents. Bipartite and random stay closed. These six already change the decision. The ink plays only while Beginning is running, and it leaves the desk as it is.
 
 Spread planted wrong answers across patterns. Do not put them all on one shape.
 

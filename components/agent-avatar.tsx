@@ -1,6 +1,21 @@
 import type { Pattern } from "@/lib/cases";
 
-function Mark({ pattern }: { pattern?: Pattern }) {
+function GuideMark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M7.5 13.2h17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M12 13.2V11a4 4 0 0 1 8 0v2.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M9 22.2c2.4-3 4.6-4.4 7-4.4s4.6 1.4 7 4.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M13.2 22.2 16 26.4l2.8-4.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="23.4" cy="19.2" r="3.15" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <path d="M21 17.2 18.2 14.6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <circle cx="23.4" cy="19.2" r="1.15" fill="#9a3412" />
+    </svg>
+  );
+}
+
+function Mark({ pattern, guide }: { pattern?: Pattern; guide?: boolean }) {
+  if (guide) return <GuideMark />;
   if (pattern === "FAN-OUT") {
     return (
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -80,7 +95,17 @@ function Mark({ pattern }: { pattern?: Pattern }) {
   );
 }
 
-export function AgentAvatar({ name, pattern, size = 32 }: { name: string; pattern?: Pattern; size?: number }) {
+export function AgentAvatar({
+  name,
+  pattern,
+  guide = false,
+  size = 32,
+}: {
+  name: string;
+  pattern?: Pattern;
+  guide?: boolean;
+  size?: number;
+}) {
   return (
     <span
       data-agent={name}
@@ -88,7 +113,7 @@ export function AgentAvatar({ name, pattern, size = 32 }: { name: string; patter
       style={{ width: size, height: size }}
       className="grid shrink-0 place-items-center overflow-hidden rounded-full border border-stone-800 bg-[#f6f3ee] p-0.5 text-stone-900"
     >
-      <Mark pattern={pattern} />
+      <Mark pattern={pattern} guide={guide} />
     </span>
   );
 }

@@ -8,8 +8,19 @@ import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
 import { accountBrief, currenciesIn, decisionLine, decisionOutcome, liveReadId, patternFound, selectionMade, settledMark, type RealCase } from "@/lib/cases";
 import { arrivedAgents, namedAgent } from "@/lib/fleet";
-import { cachedReading, loadReading, type LiveReading } from "@/lib/live-reading";
+import { loadReading, type LiveReading } from "@/lib/live-reading";
 
+function ClaudeMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden>
+      <path
+        fill="#D97757"
+        d="M4.714 15.956l4.718-2.648.079-.23-.08-.128h-.23l-.79-.048-2.695-.073-2.337-.097-2.265-.122-.57-.121-.535-.704.055-.353.48-.321.685.06 1.518.104 2.277.157 1.651.098 2.447.255h.389l.054-.158-.133-.097-.103-.098-2.356-1.596-2.55-1.688-1.336-.972-.722-.491L2 6.223l-.158-1.008.656-.722.88.06.224.061.893.686 1.906 1.476 2.49 1.833.364.304.146-.104.018-.072-.164-.274-1.354-2.446-1.445-2.49-.644-1.032-.17-.619a3 3 0 0 1-.103-.729L6.287.133 6.7 0l.995.134.42.364.619 1.415L9.735 4.14l1.555 3.03.455.898.243.832.09.255h.159V9.01l.127-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.583.28.48.685-.067.444-.286 1.851-.558 2.903-.365 1.942h.213l.243-.242.983-1.306 1.652-2.064.728-.82.85-.904.547-.431h1.032l.759 1.129-.34 1.166-1.063 1.347-.88 1.142-1.263 1.7-.79 1.36.074.11.188-.02 2.853-.606 1.542-.28 1.84-.315.832.388.09.395-.327.807-1.967.486-2.307.462-3.436.813-.043.03.049.061 1.548.146.662.036h1.62l3.018.225.79.522.473.638-.08.485-1.213.62-1.64-.389-3.825-.91-1.31-.329h-.183v.11l1.093 1.068 2.003 1.81 2.508 2.33.127.578-.321.455-.34-.049-2.204-1.657-.85-.747-1.925-1.62h-.127v.17l.443.649 2.343 3.521.122 1.08-.17.353-.607.213-.668-.122-1.372-1.924-1.415-2.168-1.141-1.943-.14.08-.674 7.254-.316.37-.728.28-.607-.461-.322-.747.322-1.476.388-1.924.316-1.53.285-1.9.17-.632-.012-.042-.14.018-1.432 1.967-2.18 2.945-1.724 1.845-.413.164-.716-.37.066-.662.401-.589 2.386-3.036 1.439-1.882.929-1.086-.006-.158h-.055L4.138 18.56l-1.13.146-.485-.456.06-.746.231-.243 1.907-1.312Z"
+      />
+    </svg>
+  );
+}
+const READ_HOLD_MS = 2000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function stamp(timestamp: string) {
@@ -38,13 +49,13 @@ function caseFacts(item: RealCase) {
 }
 
 export function CaseView({ item }: { item: RealCase }) {
-  const { acted, record, withdraw, ready, notify, progress } = useSupervision();
+  const { acted, log, record, withdraw, ready, notify, progress } = useSupervision();
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [note, setNote] = useState("");
   const [asking, setAsking] = useState(false);
   const [lit, setLit] = useState(false);
-  const [reading, setReading] = useState<LiveReading | null>(() => cachedReading(item.id) ?? null);
+  const [reading, setReading] = useState<LiveReading | null>(null);
   const [readFailed, setReadFailed] = useState(false);
   const closed = shown >= item.trace.length;
   const own = ready ? acted[item.id] : undefined;
@@ -53,6 +64,7 @@ export function CaseView({ item }: { item: RealCase }) {
   const live = item.id === liveReadId;
   const proposed = reading?.proposed ?? item.proposed;
   const waitingOnReading = live && !prior && !reading && !readFailed;
+  const returnNote = log.find((entry) => entry.caseId === item.id)?.note;
   const present = arrivedAgents(progress);
   const place = present.findIndex((agent) => agent.id === item.id);
   const open = ready ? present.filter((agent) => !acted[agent.id]) : [];
@@ -60,17 +72,22 @@ export function CaseView({ item }: { item: RealCase }) {
 
   useEffect(() => {
     if (!live || prior || reading) return;
+    const startedAt = performance.now();
     let cancel = false;
+    let timer = 0;
+    const reveal = (run: () => void) => {
+      const wait = Math.max(0, READ_HOLD_MS - (performance.now() - startedAt));
+      timer = window.setTimeout(() => {
+        if (!cancel) run();
+      }, wait);
+    };
     loadReading(item.id).then(
-      (value) => {
-        if (!cancel) setReading(value);
-      },
-      () => {
-        if (!cancel) setReadFailed(true);
-      },
+      (value) => reveal(() => setReading(value)),
+      () => reveal(() => setReadFailed(true)),
     );
     return () => {
       cancel = true;
+      window.clearTimeout(timer);
     };
   }, [item.id, live, prior, reading]);
   const previousAgent = !ready || place < 0
@@ -171,26 +188,45 @@ export function CaseView({ item }: { item: RealCase }) {
           </details>
         </section>
         <section aria-label={prior ? `${agentName} decision` : `${agentName} recommendation`} className="rounded-lg border border-stone-300 bg-white px-4 py-3">
-          <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">{prior ? "Selection made" : "Recommendation"}</p>
+          {waitingOnReading ? (
+            <p className="inline-flex items-center gap-1 text-[11px] tracking-normal text-stone-400">
+              <ClaudeMark />
+              Claude API
+            </p>
+          ) : (
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-stone-500 uppercase">
+              <span>{prior ? "Selection made" : "Recommendation"}</span>
+              {live && !prior && !readFailed ? (
+                <span className="inline-flex items-center gap-1 text-[11px] tracking-normal text-stone-400 normal-case">
+                  <ClaudeMark />
+                  Claude API
+                </span>
+              ) : null}
+            </p>
+          )}
           {prior ? (
-            <p className="mt-2 text-sm leading-5 text-stone-900">{selectionMade(item, prior)}</p>
-          ) : waitingOnReading ? (
-            <p className="mt-2 text-sm leading-5 text-stone-600">{agentName} is reading these payments.</p>
-          ) : readFailed && live && !reading ? (
+            <>
+              <p className="mt-2 text-sm leading-5 text-stone-900">{selectionMade(item, prior)}</p>
+              {returnNote ? <p className="mt-2 text-sm leading-5 text-stone-600">{returnNote}</p> : null}
+            </>
+          ) : waitingOnReading ? null : readFailed && live && !reading ? (
             <p className="mt-2 text-sm leading-5 text-stone-600">The reading did not come back.</p>
           ) : (
-            <button
-              type="button"
-              aria-pressed={lit}
-              onClick={() => {
-                setPlaying(false);
-                setShown(item.trace.length);
-                setLit((value) => !value);
-              }}
-              className={`mt-2 text-left text-sm leading-5 ${lit ? "text-[#9a3412]" : "text-stone-900"}`}
-            >
-              {decisionLine({ ...item, proposed })}
-            </button>
+            <>
+              <button
+                type="button"
+                aria-pressed={lit}
+                onClick={() => {
+                  setPlaying(false);
+                  setShown(item.trace.length);
+                  setLit((value) => !value);
+                }}
+                className={`mt-2 text-left text-sm leading-5 ${lit ? "text-[#9a3412]" : "text-stone-900"}`}
+              >
+                {decisionLine({ ...item, proposed })}
+              </button>
+              {reading?.reason ? <p className="mt-2 text-sm leading-5 text-stone-600">{reading.reason}</p> : null}
+            </>
           )}
           {ready && !prior && (!live || reading) ? (
             <div className="mt-3">
@@ -211,7 +247,7 @@ export function CaseView({ item }: { item: RealCase }) {
                     proposed === "file SAR" ? "bg-stone-900 text-stone-50" : "border border-stone-800"
                   }`}
                 >
-                  File a SAR
+                  Report it
                 </button>
               </div>
               <button

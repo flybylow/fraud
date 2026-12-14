@@ -35,7 +35,7 @@ function statusLabel(item: RealCase, action: AuditAction) {
 }
 
 export function DoneList() {
-  const { acted, ready, progress, withdraw, notify } = useSupervision();
+  const { acted, log, ready, progress, withdraw, notify } = useSupervision();
   const router = useRouter();
   const params = useSearchParams();
   const filter = filterFromParam(params.get("filter"));
@@ -111,7 +111,9 @@ export function DoneList() {
             <span className="pointer-events-none truncate text-sm text-stone-700">
               {decisionLine(review, own ? acted[agent.id] : settledMark(agent.id))}
             </span>
-            <span className="pointer-events-none min-w-0 truncate text-sm text-stone-900">{review.headline}</span>
+            <span className="pointer-events-none min-w-0 truncate text-sm text-stone-900">
+              {(own ? log.find((entry) => entry.caseId === agent.id)?.note : undefined) || review.headline}
+            </span>
             <span className="pointer-events-none text-sm text-stone-600">{filed}</span>
             <span className="pointer-events-none text-sm text-stone-600">{status ?? "—"}</span>
             {own ? (

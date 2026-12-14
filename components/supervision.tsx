@@ -41,14 +41,29 @@ type Store = Audit & {
   record: (entry: Omit<AuditEntry, "id" | "at">) => void;
   withdraw: (caseId: string) => void;
   notify: (message: string) => void;
-  start: () => void;
+  start: (origin?: InkOrigin) => void;
   pause: () => void;
+  finish: () => void;
 };
 
 const EMPTY: Audit = { acted: {}, log: [] };
 const DESK: Run = { progress: 1, playing: false };
-const RUN_MS = 14_000;
-const TICK_MS = 150;
+export const RUN_MS = 14_000;
+export const TICK_MS = 150;
+
+export type InkOrigin = { x: number; y: number; w: number; h: number };
+
+let inkOrigin: InkOrigin | null = null;
+
+export function readInkOrigin() {
+  return inkOrigin;
+}
+
+function isInkOrigin(value: unknown): value is InkOrigin {
+  if (!value || typeof value !== "object") return false;
+  const box = value as InkOrigin;
+  return [box.x, box.y, box.w, box.h].every((part) => typeof part === "number");
+}
 
 const SupervisionContext = createContext<Store | null>(null);
 const STORAGE_KEY = "muster-audit";
@@ -133,7 +148,8 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
       progress: run?.progress ?? 1,
       playing: run?.playing ?? false,
       notice,
-      start: () => {
+      start: (origin?: InkOrigin) => {
+        if (isInkOrigin(origin)) inkOrigin = origin;
         setRun((previous) => {
           const currentRun = previous ?? DESK;
           if (currentRun.progress >= 1) return currentRun;
@@ -142,6 +158,9 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
       },
       pause: () => {
         setRun((previous) => (previous ? { ...previous, playing: false } : previous));
+      },
+      finish: () => {
+        setRun({ progress: 1, playing: false });
       },
       notify: (message: string) => setNotice({ id: Date.now(), message }),
       record: (entry) => {

@@ -17,7 +17,7 @@ export const FLEET_TOTAL = 240_000;
 /** Still running once the fleet has settled. */
 export const STILL_RUNNING = 14_000;
 
-const ARRIVE_AT = [0.16, 0.32, 0.48, 0.64, 0.8, 0.88, 0.94];
+export const ARRIVE_AT = [0.16, 0.32, 0.48, 0.64, 0.8, 0.88, 0.94];
 
 function liveAgent(item: RealCase, index: number): Agent {
   return {

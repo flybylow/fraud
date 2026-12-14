@@ -40,10 +40,12 @@ function PartyNode({ data }: NodeProps<Node<PartyData>>) {
       <Handle id="in-top" type="target" position={Position.Top} className="opacity-0" />
       <Handle id="out-top" type="source" position={Position.Top} className="opacity-0" />
       <Handle id="in" type="target" position={Position.Left} className="opacity-0" />
+      <Handle id="out-left" type="source" position={Position.Left} className="opacity-0" />
       <div className="truncate text-[13px] leading-tight font-medium">{data.bank}</div>
       {data.amount ? <div className="mt-1 truncate text-[12px] leading-tight text-[#9a3412]">{data.amount}</div> : null}
       <div className="mt-1 truncate text-[11px] leading-tight opacity-0 group-hover:opacity-100">{data.entity}</div>
       <Handle id="out" type="source" position={Position.Right} className="opacity-0" />
+      <Handle id="in-right" type="target" position={Position.Right} className="opacity-0" />
       <Handle id="in-bottom" type="target" position={Position.Bottom} className="opacity-0" />
       <Handle id="out-bottom" type="source" position={Position.Bottom} className="opacity-0" />
     </div>
@@ -73,7 +75,49 @@ function ReturnEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, 
   return <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />;
 }
 
-const edgeTypes = { return: ReturnEdge };
+const edgeTypes = { return: ReturnEdge, ring: RingEdge };
+
+type Side = "left" | "right" | "top" | "bottom";
+
+function sideFacing(node: { x: number; y: number }, other: { x: number; y: number }, cx: number, cy: number): Side {
+  const ncx = node.x + NODE_W / 2;
+  const ncy = node.y + NODE_H / 2;
+  const ocx = other.x + NODE_W / 2;
+  const ocy = other.y + NODE_H / 2;
+  const mx = (ncx + ocx) / 2;
+  const my = (ncy + ocy) / 2;
+  const dx = ocx - ncx + (mx - cx) * 0.9;
+  const dy = ocy - ncy + (my - cy) * 0.9;
+  if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? "right" : "left";
+  return dy > 0 ? "bottom" : "top";
+}
+
+function sourceHandle(side: Side) {
+  if (side === "left") return "out-left";
+  if (side === "top") return "out-top";
+  if (side === "bottom") return "out-bottom";
+  return "out";
+}
+
+function targetHandle(side: Side) {
+  if (side === "right") return "in-right";
+  if (side === "top") return "in-top";
+  if (side === "bottom") return "in-bottom";
+  return "in";
+}
+
+function RingEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, data }: EdgeProps<Edge<{ cx: number; cy: number }>>) {
+  const cx = data?.cx ?? (sourceX + targetX) / 2;
+  const cy = data?.cy ?? (sourceY + targetY) / 2;
+  const mx = (sourceX + targetX) / 2;
+  const my = (sourceY + targetY) / 2;
+  const ox = mx - cx;
+  const oy = my - cy;
+  const len = Math.hypot(ox, oy) || 1;
+  const bow = 64;
+  const path = `M ${sourceX} ${sourceY} Q ${mx + (ox / len) * bow} ${my + (oy / len) * bow} ${targetX} ${targetY}`;
+  return <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />;
+}
 
 function KeepFitted({
   container,
@@ -357,24 +401,34 @@ export function TraceGraph({
 
   let topLane = 0;
   let bottomLane = 0;
+  const cyclePoints = pattern === "CYCLE" ? [...place.values()] : [];
+  const cycleCenter = cyclePoints.length
+    ? {
+        cx: cyclePoints.reduce((sum, point) => sum + point.x, 0) / cyclePoints.length + NODE_W / 2,
+        cy: cyclePoints.reduce((sum, point) => sum + point.y, 0) / cyclePoints.length + NODE_H / 2,
+      }
+    : null;
   const edges: Edge[] = hops.map((hop, index) => {
     const visible = index < shown;
     const latest = emphasizeLatest && !highlight && index === shown - 1;
     const marked = highlight && visible;
     const from = place.get(hop.from.account);
     const to = place.get(hop.to.account);
-    const back = pattern === "GATHER-SCATTER" && Boolean(from && to && to.x < from.x);
+    const ring = Boolean(cycleCenter && from && to);
+    const back = !ring && pattern === "GATHER-SCATTER" && Boolean(from && to && to.x < from.x);
     const above = Boolean(from && to && to.y <= from.y);
     const lane = back ? (above ? topLane++ : bottomLane++) : 0;
+    const exit = cycleCenter && from && to ? sideFacing(from, to, cycleCenter.cx, cycleCenter.cy) : null;
+    const entry = cycleCenter && from && to ? sideFacing(to, from, cycleCenter.cx, cycleCenter.cy) : null;
     const stroke = marked || latest ? "#9a3412" : visible ? "#44403c" : "#d6d3d1";
     return {
       id: `${hop.from.account}-${hop.to.account}-${index}`,
       source: hop.from.account,
       target: hop.to.account,
-      sourceHandle: back ? (above ? "out-top" : "out-bottom") : "out",
-      targetHandle: back ? (above ? "in-top" : "in-bottom") : "in",
-      type: back ? "return" : "default",
-      data: back ? { above, lane } : undefined,
+      sourceHandle: exit ? sourceHandle(exit) : back ? (above ? "out-top" : "out-bottom") : "out",
+      targetHandle: entry ? targetHandle(entry) : back ? (above ? "in-top" : "in-bottom") : "in",
+      type: ring ? "ring" : back ? "return" : "default",
+      data: ring && cycleCenter ? cycleCenter : back ? { above, lane } : undefined,
       markerEnd: { type: MarkerType.ArrowClosed, color: stroke, width: 16, height: 16 },
       animated: latest,
       style: {

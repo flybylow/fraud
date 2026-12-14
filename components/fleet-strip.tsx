@@ -28,7 +28,7 @@ export function FleetStrip() {
   const decided = ready ? snapshot.done : null;
   const currentId = pathname.startsWith("/case/") ? decodeURIComponent(pathname.slice("/case/".length)) : null;
   const [presets, setPresets] = useState(false);
-  const [move, setMove] = useState<"to-done" | "to-inspect" | null>(null);
+  const [move, setMove] = useState<"to-done" | "to-inspect" | "arrival" | null>(null);
   const [tick, setTick] = useState(0);
   const [ghostId, setGhostId] = useState<string | null>(null);
   const [arrivedId, setArrivedId] = useState<string | null>(null);
@@ -57,8 +57,15 @@ export function FleetStrip() {
       return;
     }
     const added = next.ids.find((id) => !prior.ids.includes(id));
-    if (added) setArrivedId(added);
-  }, [ready, waitingKey, decided]);
+    if (added) {
+      setArrivedId(added);
+      if (playing) {
+        setGhostId(null);
+        setMove("arrival");
+        setTick((value) => value + 1);
+      }
+    }
+  }, [playing, ready, waitingKey, decided]);
 
   useEffect(() => {
     if (playing && pathname !== "/") pause();
@@ -93,6 +100,7 @@ export function FleetStrip() {
   const countClass = (role: "inspect" | "done") => {
     if (move === "to-done") return role === "inspect" ? "handoff-first" : "handoff-second";
     if (move === "to-inspect") return role === "done" ? "handoff-first" : "handoff-second";
+    if (move === "arrival" && role === "inspect") return "count-bump";
     return "";
   };
 
@@ -106,7 +114,7 @@ export function FleetStrip() {
           <p className="text-xs text-stone-500">
             Inspect{ready ? <span key={`inspect-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("inspect")}`}> ({formatCount(waitingAgents.length)})</span> : null}
           </p>
-          <div className="mt-2 flex min-h-7 items-center gap-2">
+          <div data-intro-target="inspect" className="mt-2 flex min-h-7 items-center gap-2">
             {inspectRow.map((agent) => (
               <button
                 key={agent.id}
@@ -118,7 +126,7 @@ export function FleetStrip() {
                 }}
                 className={`flex cursor-pointer items-center gap-1.5 rounded-full bg-white py-0.5 pr-2 pl-0.5 ${
                   agent.id === ghostId ? "chip-leave" : ""
-                } ${agent.id === arrivedId ? "chip-arrive" : ""} ${
+                } ${agent.id === arrivedId ? (move === "arrival" ? "chip-arrive-fast" : "chip-arrive") : ""} ${
                   agent.id === currentId ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""
                 }`}
               >
@@ -128,25 +136,16 @@ export function FleetStrip() {
             ))}
           </div>
         </div>
-        <div>
-          <p className="text-xs text-stone-500">
-            Running{running !== null ? <span className="tabular-nums"> ({formatCount(running)})</span> : null}
-          </p>
-          <div className="mt-2 flex min-h-7 items-center">
-            <span className="inline-block h-3.5 w-3.5 rounded-[3px] bg-stone-500" />
-          </div>
-        </div>
+        <p data-intro-target="running" className="text-xs text-stone-500">
+          Running{running !== null ? <span className="tabular-nums"> ({formatCount(running)})</span> : null}
+        </p>
         <Link
           href="/done"
+          data-intro-target="done"
           aria-current={pathname === "/done" ? "page" : undefined}
-          className={`rounded-md ${pathname === "/done" ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""}`}
+          className={`rounded-md text-xs text-stone-500 ${pathname === "/done" ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""}`}
         >
-          <p className="text-xs text-stone-500">
-            Done{decided !== null ? <span key={`done-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("done")}`}> ({formatCount(decided)})</span> : null}
-          </p>
-          <div className="mt-2 flex min-h-7 items-center">
-            <span key={`tile-${tick}`} className={`inline-block h-3.5 w-3.5 origin-center rounded-[3px] bg-stone-300 ${move === "to-done" ? "tile-second" : move === "to-inspect" ? "tile-first" : ""}`} />
-          </div>
+          Done{decided !== null ? <span key={`done-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("done")}`}> ({formatCount(decided)})</span> : null}
         </Link>
         <button
           type="button"
