@@ -5,15 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { PresetsDrawer } from "@/components/presets-drawer";
-import { fleet, inspectable } from "@/lib/fleet";
-import { useSupervision, type AuditAction } from "@/components/supervision";
+import { fleetSnapshot, formatCount, inspectable } from "@/lib/fleet";
+import { useSupervision } from "@/components/supervision";
 
-function stepTarget(
-  acted: Record<string, AuditAction>,
-  currentId: string | null,
-  direction: -1 | 1,
-) {
-  const open = inspectable.filter((agent) => !acted[agent.id] || agent.id === currentId);
+function stepTarget(open: { id: string }[], currentId: string | null, direction: -1 | 1) {
   if (open.length === 0) return null;
   const index = open.findIndex((agent) => agent.id === currentId);
   const from = index === -1 ? (direction === 1 ? -1 : 0) : index;
@@ -23,14 +18,15 @@ function stepTarget(
 }
 
 export function FleetStrip() {
-  const { acted, ready } = useSupervision();
+  const { acted, ready, progress, playing, pause } = useSupervision();
   const pathname = usePathname();
   const router = useRouter();
-  const waitingAgents = ready ? inspectable.filter((agent) => !acted[agent.id]) : [];
-  const working = ready ? fleet.filter((agent) => agent.state === "running" && !acted[agent.id]) : [];
-  const decided = ready ? fleet.length - waitingAgents.length - working.length : null;
+  const started = playing || progress > 0;
+  const snapshot = started ? fleetSnapshot(progress, acted) : { running: 0, done: 0, waiting: [] };
+  const waitingAgents = ready ? snapshot.waiting : [];
+  const running = ready ? snapshot.running : null;
+  const decided = ready ? snapshot.done : null;
   const currentId = pathname.startsWith("/case/") ? decodeURIComponent(pathname.slice("/case/".length)) : null;
-  const workId = pathname.startsWith("/work/") ? decodeURIComponent(pathname.slice("/work/".length)) : null;
   const [presets, setPresets] = useState(false);
   const [move, setMove] = useState<"to-done" | "to-inspect" | null>(null);
   const [tick, setTick] = useState(0);
@@ -58,8 +54,15 @@ export function FleetStrip() {
       setArrivedId(ids.find((id) => !prior.ids.includes(id)) ?? null);
       setMove("to-inspect");
       setTick((value) => value + 1);
+      return;
     }
+    const added = next.ids.find((id) => !prior.ids.includes(id));
+    if (added) setArrivedId(added);
   }, [ready, waitingKey, decided]);
+
+  useEffect(() => {
+    if (playing && pathname !== "/") pause();
+  }, [pathname, pause, playing]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -78,12 +81,12 @@ export function FleetStrip() {
       }
       if (!ready || typing || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
       event.preventDefault();
-      const nextId = stepTarget(acted, currentId, event.key === "ArrowRight" ? 1 : -1);
+      const nextId = stepTarget(waitingAgents, currentId, event.key === "ArrowRight" ? 1 : -1);
       if (nextId) router.push(`/case/${nextId}`);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [acted, currentId, presets, ready, router]);
+  }, [currentId, presets, ready, router, waitingAgents]);
 
   const ghost = ghostId ? inspectable.find((agent) => agent.id === ghostId) : undefined;
   const inspectRow = ghost ? [...waitingAgents, ghost].sort((a, b) => a.name.localeCompare(b.name)) : waitingAgents;
@@ -101,7 +104,7 @@ export function FleetStrip() {
       <div className="ml-auto flex shrink-0 items-start gap-6">
         <div>
           <p className="text-xs text-stone-500">
-            Inspect{ready ? <span key={`inspect-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("inspect")}`}> ({waitingAgents.length})</span> : null}
+            Inspect{ready ? <span key={`inspect-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("inspect")}`}> ({formatCount(waitingAgents.length)})</span> : null}
           </p>
           <div className="mt-2 flex min-h-7 items-center gap-2">
             {inspectRow.map((agent) => (
@@ -127,21 +130,10 @@ export function FleetStrip() {
         </div>
         <div>
           <p className="text-xs text-stone-500">
-            Running{ready ? <span className="tabular-nums"> ({working.length})</span> : null}
+            Running{running !== null ? <span className="tabular-nums"> ({formatCount(running)})</span> : null}
           </p>
-          <div className="mt-2 flex min-h-7 items-center gap-1">
-            {working.map((agent) => (
-              <button
-                key={agent.id}
-                type="button"
-                aria-label={`${agent.name}, still running`}
-                aria-current={agent.id === workId ? "page" : undefined}
-                onClick={() => router.push(`/work/${agent.id}`)}
-                className={`h-3.5 w-3.5 cursor-pointer rounded-[3px] bg-stone-500 hover:bg-stone-700 ${
-                  agent.id === workId ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""
-                }`}
-              />
-            ))}
+          <div className="mt-2 flex min-h-7 items-center">
+            <span className="inline-block h-3.5 w-3.5 rounded-[3px] bg-stone-500" />
           </div>
         </div>
         <Link
@@ -150,7 +142,7 @@ export function FleetStrip() {
           className={`rounded-md ${pathname === "/done" ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""}`}
         >
           <p className="text-xs text-stone-500">
-            Done{decided !== null ? <span key={`done-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("done")}`}> ({decided})</span> : null}
+            Done{decided !== null ? <span key={`done-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("done")}`}> ({formatCount(decided)})</span> : null}
           </p>
           <div className="mt-2 flex min-h-7 items-center">
             <span key={`tile-${tick}`} className={`inline-block h-3.5 w-3.5 origin-center rounded-[3px] bg-stone-300 ${move === "to-done" ? "tile-second" : move === "to-inspect" ? "tile-first" : ""}`} />

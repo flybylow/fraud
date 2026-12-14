@@ -1,7 +1,7 @@
 "use client";
 
 import { AgentAvatar } from "@/components/agent-avatar";
-import { restartDefault } from "@/components/supervision";
+import { restartBeginning, restartDefault } from "@/components/supervision";
 
 export function PresetsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
@@ -27,7 +27,17 @@ export function PresetsDrawer({ open, onClose }: { open: boolean; onClose: () =>
         >
           <span className="block text-sm text-stone-900">Default start</span>
           <span className="mt-1 block text-xs leading-5 text-stone-500">
-            Restart. Back to the beginning, before any clicks.
+            The desk, before any clicks.
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => restartBeginning()}
+          className="mt-2 rounded-md border border-stone-300 bg-white px-3 py-3 text-left"
+        >
+          <span className="block text-sm text-stone-900">Beginning</span>
+          <span className="mt-1 block text-xs leading-5 text-stone-500">
+            Nothing has started.
           </span>
         </button>
       </aside>

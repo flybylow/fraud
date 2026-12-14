@@ -1,0 +1,60 @@
+{
+  "id": "fan-in-20220901-0447",
+  "pattern": "FAN-IN",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/01 04:47",
+    "end": "2022/09/04 16:56"
+  },
+  "background_count": 88,
+  "trace": [
+    {
+      "timestamp": "2022/09/01 04:47",
+      "from": {
+        "account": "811B83280",
+        "entity_id": "800F128A0",
+        "entity_name": "Corporation #36630",
+        "bank_id": "222",
+        "bank_name": "Saudi Arabia Bank #5"
+      },
+      "to": {
+        "account": "811C597B0",
+        "entity_id": "800F224C0",
+        "entity_name": "Partnership #3715",
+        "bank_id": "119",
+        "bank_name": "Israel Bank #6"
+      },
+      "amount_received": "13148.66",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "13148.66",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 16:56",
+      "from": {
+        "account": "811C599A0",
+        "entity_id": "800F2F200",
+        "entity_name": "Sole Proprietorship #979",
+        "bank_id": "48309",
+        "bank_name": "Saudi Arabia Bank #24"
+      },
+      "to": {
+        "account": "811C597B0",
+        "entity_id": "800F224C0",
+        "entity_name": "Partnership #3715",
+        "bank_id": "119",
+        "bank_name": "Israel Bank #6"
+      },
+      "amount_received": "24189.19",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "24189.19",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

@@ -6,8 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
-import { accountBrief, currenciesIn, decisionLine, decisionOutcome, type RealCase } from "@/lib/cases";
-import { inspectable } from "@/lib/fleet";
+import { accountBrief, currenciesIn, decisionLine, decisionOutcome, settledMark, type RealCase } from "@/lib/cases";
+import { arrivedAgents, namedAgent } from "@/lib/fleet";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -37,29 +37,35 @@ function caseFacts(item: RealCase) {
 }
 
 export function CaseView({ item }: { item: RealCase }) {
-  const { acted, log, record, withdraw, ready, notify } = useSupervision();
+  const { acted, log, record, withdraw, ready, notify, progress } = useSupervision();
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [note, setNote] = useState("");
   const [asking, setAsking] = useState(false);
   const [lit, setLit] = useState(false);
   const closed = shown >= item.trace.length;
-  const prior = ready ? acted[item.id] : undefined;
-  const outcome = ready ? log.find((entry) => entry.caseId === item.id)?.outcome : undefined;
-  const agentIndex = inspectable.findIndex((agent) => agent.id === item.id);
-  const agentName = inspectable[agentIndex]?.name ?? "Agent";
-  const open = ready ? inspectable.filter((agent) => !acted[agent.id]) : [];
+  const own = ready ? acted[item.id] : undefined;
+  const prior = own ?? (ready ? settledMark(item.id) : undefined);
+  const outcome = own
+    ? log.find((entry) => entry.caseId === item.id)?.outcome
+    : prior
+      ? decisionOutcome(item, prior)
+      : undefined;
+  const agentName = namedAgent(item.id)?.name ?? "Agent";
+  const present = arrivedAgents(progress);
+  const place = present.findIndex((agent) => agent.id === item.id);
+  const open = ready ? present.filter((agent) => !acted[agent.id]) : [];
   const openIndex = open.findIndex((agent) => agent.id === item.id);
-  const previousAgent = !ready
+  const previousAgent = !ready || place < 0
     ? undefined
     : openIndex >= 0
       ? open[openIndex - 1]
-      : [...inspectable.slice(0, agentIndex)].reverse().find((agent) => !acted[agent.id]);
-  const nextAgent = !ready
+      : [...present.slice(0, place)].reverse().find((agent) => !acted[agent.id]);
+  const nextAgent = !ready || place < 0
     ? undefined
     : openIndex >= 0
       ? open[openIndex + 1]
-      : inspectable.slice(agentIndex + 1).find((agent) => !acted[agent.id]);
+      : present.slice(place + 1).find((agent) => !acted[agent.id]);
   const facts = caseFacts(item);
   const account = accountBrief(item);
 
@@ -166,9 +172,11 @@ export function CaseView({ item }: { item: RealCase }) {
           {ready && prior && outcome ? (
             <>
               <p className="mt-3 text-sm leading-5 text-stone-700">{outcome}</p>
-              <button type="button" onClick={undo} className="mt-3 text-xs text-stone-500 hover:text-stone-900">
-                Undo
-              </button>
+              {own ? (
+                <button type="button" onClick={undo} className="mt-3 text-xs text-stone-500 hover:text-stone-900">
+                  Undo
+                </button>
+              ) : null}
             </>
           ) : null}
           {ready && !prior ? (

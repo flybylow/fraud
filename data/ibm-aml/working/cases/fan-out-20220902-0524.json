@@ -1,0 +1,108 @@
+{
+  "id": "fan-out-20220902-0524",
+  "pattern": "FAN-OUT",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/02 05:24",
+    "end": "2022/09/05 07:19"
+  },
+  "background_count": 20,
+  "trace": [
+    {
+      "timestamp": "2022/09/02 05:24",
+      "from": {
+        "account": "80769F1A0",
+        "entity_id": "800C0A740",
+        "entity_name": "Corporation #32962",
+        "bank_id": "5",
+        "bank_name": "UK Bank #0"
+      },
+      "to": {
+        "account": "804529040",
+        "entity_id": "80035A100",
+        "entity_name": "Sole Proprietorship #39670",
+        "bank_id": "18511",
+        "bank_name": "Bank of Denver"
+      },
+      "amount_received": "11735.69",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "11735.69",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 16:13",
+      "from": {
+        "account": "80769F1A0",
+        "entity_id": "800C0A740",
+        "entity_name": "Corporation #32962",
+        "bank_id": "5",
+        "bank_name": "UK Bank #0"
+      },
+      "to": {
+        "account": "811A9BD50",
+        "entity_id": "800C5CC30",
+        "entity_name": "Sole Proprietorship #20043",
+        "bank_id": "132306",
+        "bank_name": "First Bank of Portland"
+      },
+      "amount_received": "16324.35",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "16324.35",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 16:59",
+      "from": {
+        "account": "80769F1A0",
+        "entity_id": "800C0A740",
+        "entity_name": "Corporation #32962",
+        "bank_id": "5",
+        "bank_name": "UK Bank #0"
+      },
+      "to": {
+        "account": "800BFCD30",
+        "entity_id": "800F5E400",
+        "entity_name": "Sole Proprietorship #1819",
+        "bank_id": "11474",
+        "bank_name": "First Bank of Butte"
+      },
+      "amount_received": "16831.49",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "16831.49",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/05 07:19",
+      "from": {
+        "account": "80769F1A0",
+        "entity_id": "800C0A740",
+        "entity_name": "Corporation #32962",
+        "bank_id": "5",
+        "bank_name": "UK Bank #0"
+      },
+      "to": {
+        "account": "8020BC410",
+        "entity_id": "8002B6F40",
+        "entity_name": "Corporation #3780",
+        "bank_id": "4866",
+        "bank_name": "First Bank of Los Angeles"
+      },
+      "amount_received": "7887.98",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "7887.98",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "fan-out-20220904-0804",
+  "pattern": "FAN-OUT",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/04 08:04",
+    "end": "2022/09/07 15:28"
+  },
+  "background_count": 61,
+  "trace": [
+    {
+      "timestamp": "2022/09/04 08:04",
+      "from": {
+        "account": "80B7973F0",
+        "entity_id": "800C61090",
+        "entity_name": "Partnership #8034",
+        "bank_id": "222664",
+        "bank_name": "First Bank of Topeka"
+      },
+      "to": {
+        "account": "809BFDCE0",
+        "entity_id": "8006BD160",
+        "entity_name": "Corporation #22555",
+        "bank_id": "7548",
+        "bank_name": "Germany Bank #7"
+      },
+      "amount_received": "15161.10",
+      "receiving_currency": "Euro",
+      "amount_paid": "15161.10",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 11:41",
+      "from": {
+        "account": "80B7973F0",
+        "entity_id": "800C61090",
+        "entity_name": "Partnership #8034",
+        "bank_id": "222664",
+        "bank_name": "First Bank of Topeka"
+      },
+      "to": {
+        "account": "8009C3620",
+        "entity_id": "800C85290",
+        "entity_name": "Partnership #2972",
+        "bank_id": "1467",
+        "bank_name": "Plandor Trust Bank"
+      },
+      "amount_received": "6465.76",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "6465.76",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/05 09:21",
+      "from": {
+        "account": "80B7973F0",
+        "entity_id": "800C61090",
+        "entity_name": "Partnership #8034",
+        "bank_id": "222664",
+        "bank_name": "First Bank of Topeka"
+      },
+      "to": {
+        "account": "80BE6AE70",
+        "entity_id": "800D352C0",
+        "entity_name": "Sole Proprietorship #2165",
+        "bank_id": "213",
+        "bank_name": "Mexico Bank #0"
+      },
+      "amount_received": "39782.59",
+      "receiving_currency": "Mexican Peso",
+      "amount_paid": "39782.59",
+      "payment_currency": "Mexican Peso",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/07 15:28",
+      "from": {
+        "account": "80B7973F0",
+        "entity_id": "800C61090",
+        "entity_name": "Partnership #8034",
+        "bank_id": "222664",
+        "bank_name": "First Bank of Topeka"
+      },
+      "to": {
+        "account": "80F11E180",
+        "entity_id": "800E2FDA0",
+        "entity_name": "Sole Proprietorship #47452",
+        "bank_id": "39721",
+        "bank_name": "Switzerland Bank #39"
+      },
+      "amount_received": "11910.69",
+      "receiving_currency": "Swiss Franc",
+      "amount_paid": "11910.69",
+      "payment_currency": "Swiss Franc",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

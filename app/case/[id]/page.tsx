@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CaseView } from "@/components/case-view";
-import { realCase, realCases, type RealCase } from "@/lib/cases";
+import { realCase, realCases, settledCases, type RealCase } from "@/lib/cases";
 
 export function generateStaticParams() {
-  return realCases.map((item) => ({ id: item.id }));
+  return [...realCases, ...settledCases].map((item) => ({ id: item.id }));
 }
 
 export default function CasePage({ params }: { params: Promise<{ id: string }> }) {

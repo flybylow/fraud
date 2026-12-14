@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { conductorGroups, decisionGrade, realCase, realCases } from "@/lib/cases";
-import { inspectable } from "@/lib/fleet";
+import { arrivedAgents, FLEET_TOTAL, fleetSnapshot, formatCount, inspectable } from "@/lib/fleet";
 import { useSupervision, type AuditAction } from "@/components/supervision";
 
 function decisionMark(item: { proposed: "file SAR" | "clear" }, action: AuditAction | undefined) {
@@ -28,15 +28,15 @@ function CaseLink({
   urgent: boolean;
 }) {
   return (
-    <Link href={href} className="block rounded-md border border-stone-800 bg-white px-3 py-2">
+    <Link href={href} title={headline} className="block min-w-0 rounded-md border border-stone-800 bg-white px-3 py-2">
       <span className="flex items-center justify-between gap-3">
-        <span className="flex items-center gap-2">
+        <span className="flex min-w-0 items-center gap-2">
           <AgentAvatar name={name} size={22} />
-          <span className="text-[11px] tracking-[0.14em] text-stone-500 uppercase">{name}</span>
+          <span className="truncate text-[11px] tracking-[0.14em] text-stone-500 uppercase">{name}</span>
         </span>
-        <span className={`text-[11px] ${urgent ? "text-[#9a3412]" : "text-stone-500"}`}>{mark}</span>
+        <span className={`shrink-0 text-[11px] ${urgent ? "text-[#9a3412]" : "text-stone-500"}`}>{mark}</span>
       </span>
-      <span className="mt-1 block font-serif text-lg leading-snug text-stone-900">{headline}</span>
+      <span className="mt-1 block truncate font-serif text-lg leading-snug text-stone-900">{headline}</span>
     </Link>
   );
 }
@@ -55,71 +55,115 @@ function catchScore(acted: Record<string, AuditAction>) {
 }
 
 export function Dashboard() {
-  const { acted, ready } = useSupervision();
+  const { acted, ready, progress, playing, start, pause } = useSupervision();
   const { caught, missed } = catchScore(acted);
-  const open = ready ? inspectable.filter((agent) => !acted[agent.id]) : null;
+  const present = new Set(arrivedAgents(progress).map((agent) => agent.id));
+  const open = ready ? fleetSnapshot(progress, acted).waiting : null;
   const groups = ready
     ? conductorGroups().flatMap((group) => {
         const members = group.items.flatMap((review) => {
           const agent = inspectable.find((item) => item.id === review.id);
-          if (!agent) return [];
+          if (!agent || !present.has(agent.id)) return [];
           return [{ agent, review, action: acted[agent.id] }];
         });
-        if (members.every((member) => member.action)) return [];
+        if (members.length < 2 || members.every((member) => member.action)) return [];
         return [{ ...group, members }];
       })
     : [];
-  const grouped = new Set(groups.flatMap((group) => group.members.map((member) => member.agent.id)));
-  const queue = open ? open.filter((agent) => !grouped.has(agent.id)) : null;
+  const placed = new Set<string>();
+  const rows = ready
+    ? arrivedAgents(progress).flatMap((agent) => {
+        if (placed.has(agent.id)) return [];
+        const group = groups.find((item) => item.members.some((member) => member.agent.id === agent.id));
+        if (group) {
+          for (const member of group.members) placed.add(member.agent.id);
+          return [{ kind: "pattern" as const, group }];
+        }
+        if (acted[agent.id]) return [];
+        return [{ kind: "agent" as const, agent }];
+      })
+    : null;
+  const waitingToStart = ready && progress === 0 && !playing;
+
+  if (waitingToStart) {
+    return (
+      <div className="h-full overflow-auto px-5 py-6">
+        <p className="max-w-md text-sm leading-5 text-stone-600">
+          {formatCount(FLEET_TOTAL)} agents have not started. They read the payment records on their own. The ones that need your attention will be marked.
+        </p>
+        <button type="button" onClick={start} className="mt-4 rounded-md bg-stone-900 px-3 py-3 text-sm text-stone-50">
+          Start analyzing
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="h-full overflow-auto px-5 py-6">
-      {groups.length === 0 ? null : (
-        <section className="mb-8 max-w-3xl border border-stone-300 bg-white px-4 py-3">
-          <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Repeating patterns</h2>
-          {groups.map((group) => (
-            <div key={group.pattern} className="mt-3">
-              <p className="font-serif text-lg leading-snug text-stone-900">
-                {group.seen.charAt(0).toUpperCase() + group.seen.slice(1)}.
-              </p>
-              <ul className="mt-2 flex flex-col gap-2">
-                {group.members.map(({ agent, review, action }) => {
-                  const mark = decisionMark(review, action);
-                  return (
-                    <li key={agent.id}>
-                      <CaseLink
-                        name={agent.name}
-                        headline={review.headline}
-                        href={`/case/${agent.id}`}
-                        mark={mark.label}
-                        urgent={mark.urgent}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </section>
-      )}
-      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)]">
-      <div>
-      {queue === null || queue.length > 0 || open?.length === 0 ? (
-        <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Agents to check</h2>
+      {ready && progress < 1 ? (
+        <button
+          type="button"
+          onClick={playing ? pause : start}
+          className="mb-6 text-xs text-stone-500 hover:text-stone-900"
+        >
+          {playing ? "Pause" : "Start analyzing"}
+        </button>
       ) : null}
-      {queue === null ? null : queue.length === 0 ? (
-        open !== null && open.length === 0 ? <p className="mt-3 text-sm text-stone-500">Nothing to check.</p> : null
+      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <div>
+      {rows === null || rows.length > 0 || open?.length === 0 ? (
+        <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Agents to inspect</h2>
+      ) : null}
+      {rows === null ? null : rows.length === 0 ? (
+        <p className="mt-3 text-sm text-stone-500">
+          Nothing to inspect. Finished{" "}
+          <Link href="/done" className="text-stone-900 underline decoration-stone-300 underline-offset-4">
+            work
+          </Link>{" "}
+          is in Done.
+        </p>
       ) : (
       <ul className="mt-3 flex flex-col gap-2">
-        {queue.map((agent) => {
-          const review = realCase(agent.id);
+        {rows.map((row) => {
+          if (row.kind === "pattern") {
+            const { group } = row;
+            return (
+              <li key={group.pattern} className="rounded-md border border-stone-300 bg-stone-100 px-3 py-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="shrink-0 rounded-full border border-stone-300 bg-white px-2 py-0.5 text-[11px] text-stone-600">
+                    Repeating pattern
+                  </span>
+                  <p className="truncate text-sm text-stone-600">
+                    {group.seen.charAt(0).toUpperCase() + group.seen.slice(1)}
+                  </p>
+                </div>
+                <ul className="mt-2 grid grid-cols-2 gap-2">
+                  {group.members.map(({ agent, review, action }) => {
+                    const mark = decisionMark(review, action);
+                    return (
+                      <li key={agent.id} className="min-w-0">
+                        <CaseLink
+                          name={agent.name}
+                          headline={review.headline}
+                          href={`/case/${agent.id}`}
+                          mark={mark.label}
+                          urgent={mark.urgent}
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            );
+          }
+          const review = realCase(row.agent.id);
           if (!review) return null;
           return (
-            <li key={agent.id}>
+            <li key={row.agent.id} className="min-w-0">
               <CaseLink
-                name={agent.name}
+                name={row.agent.name}
                 headline={review.headline}
-                href={`/case/${agent.id}`}
+                href={`/case/${row.agent.id}`}
                 mark="Needs inspection"
                 urgent
               />
@@ -129,21 +173,21 @@ export function Dashboard() {
       </ul>
       )}
       </div>
-      <div className="flex flex-col gap-6">
-      <section className="border border-stone-300 bg-white px-4 py-3">
-        <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">You</h2>
-        <div className="mt-3 grid grid-cols-2 gap-6">
+      <div>
+      <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Your statistics</h2>
+      <section className="mt-3 border border-stone-300 bg-white px-3 py-2">
+        <div className="flex flex-col gap-2">
           <div>
-            <Link href="/done?filter=caught" className="text-sm text-stone-900 underline decoration-stone-300 underline-offset-4">
+            <Link href="/done?filter=caught" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
               Caught{ready ? <span className="tabular-nums"> ({caught})</span> : null}
             </Link>
-            <p className="mt-1 text-xs leading-snug text-stone-500">A wrong proposal you sent back.</p>
+            <p className="text-[11px] leading-snug text-stone-500">A wrong proposal you sent back.</p>
           </div>
           <div>
-            <Link href="/done?filter=missed" className="text-sm text-stone-900 underline decoration-stone-300 underline-offset-4">
+            <Link href="/done?filter=missed" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
               Missed{ready ? <span className="tabular-nums"> ({missed})</span> : null}
             </Link>
-            <p className="mt-1 text-xs leading-snug text-stone-500">A wrong proposal you accepted.</p>
+            <p className="text-[11px] leading-snug text-stone-500">A wrong proposal you accepted.</p>
           </div>
         </div>
       </section>

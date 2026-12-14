@@ -1,0 +1,84 @@
+{
+  "id": "fan-in-20220901-2226",
+  "pattern": "FAN-IN",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/01 22:26",
+    "end": "2022/09/04 04:53"
+  },
+  "background_count": 50,
+  "trace": [
+    {
+      "timestamp": "2022/09/01 22:26",
+      "from": {
+        "account": "811C599A0",
+        "entity_id": "800F2F200",
+        "entity_name": "Sole Proprietorship #979",
+        "bank_id": "48309",
+        "bank_name": "Saudi Arabia Bank #24"
+      },
+      "to": {
+        "account": "811C597B0",
+        "entity_id": "800F224C0",
+        "entity_name": "Partnership #3715",
+        "bank_id": "119",
+        "bank_name": "Israel Bank #6"
+      },
+      "amount_received": "48972.89",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "48972.89",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 15:47",
+      "from": {
+        "account": "811B83280",
+        "entity_id": "800F128A0",
+        "entity_name": "Corporation #36630",
+        "bank_id": "222",
+        "bank_name": "Saudi Arabia Bank #5"
+      },
+      "to": {
+        "account": "811C597B0",
+        "entity_id": "800F224C0",
+        "entity_name": "Partnership #3715",
+        "bank_id": "119",
+        "bank_name": "Israel Bank #6"
+      },
+      "amount_received": "64414.15",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "64414.15",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 04:53",
+      "from": {
+        "account": "812D22980",
+        "entity_id": "800F52090",
+        "entity_name": "Corporation #5724",
+        "bank_id": "150240",
+        "bank_name": "Saudi Arabia Bank #68"
+      },
+      "to": {
+        "account": "811C597B0",
+        "entity_id": "800F224C0",
+        "entity_name": "Partnership #3715",
+        "bank_id": "119",
+        "bank_name": "Israel Bank #6"
+      },
+      "amount_received": "64974.79",
+      "receiving_currency": "Saudi Riyal",
+      "amount_paid": "64974.79",
+      "payment_currency": "Saudi Riyal",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

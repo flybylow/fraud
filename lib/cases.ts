@@ -3,6 +3,18 @@ import fanJson from "@/data/ibm-aml/working/cases/fan-out-20220902-2258.json";
 import fanWideJson from "@/data/ibm-aml/working/cases/fan-out-20220901-0006.json";
 import fanInJson from "@/data/ibm-aml/working/cases/fan-in-20220901-0821.json";
 import gatherJson from "@/data/ibm-aml/working/cases/gather-scatter-20220901-0353.json";
+import settledFanJson from "@/data/ibm-aml/working/cases/fan-out-20220901-0150.json";
+import settledFanInJson from "@/data/ibm-aml/working/cases/fan-in-20220901-0447.json";
+import settledCycleJson from "@/data/ibm-aml/working/cases/cycle-20220901-0906.json";
+import settledFanFourJson from "@/data/ibm-aml/working/cases/fan-out-20220902-0524.json";
+import settledFanMixJson from "@/data/ibm-aml/working/cases/fan-out-20220904-0804.json";
+import settledFanPoundJson from "@/data/ibm-aml/working/cases/fan-out-20220904-1841.json";
+import settledFanInThreeJson from "@/data/ibm-aml/working/cases/fan-in-20220901-2226.json";
+import settledFanInFiveJson from "@/data/ibm-aml/working/cases/fan-in-20220903-1721.json";
+import settledCycleYuanJson from "@/data/ibm-aml/working/cases/cycle-20220901-1319.json";
+import settledCycleCanadaJson from "@/data/ibm-aml/working/cases/cycle-20220901-1815.json";
+import settledCycleSpainJson from "@/data/ibm-aml/working/cases/cycle-20220902-1258.json";
+import settledGatherJson from "@/data/ibm-aml/working/cases/gather-scatter-20220901-0004.json";
 
 export type Party = {
   account: string;
@@ -45,6 +57,40 @@ const fan = fanJson as Raw;
 const fanWide = fanWideJson as Raw;
 const fanIn = fanInJson as Raw;
 const gather = gatherJson as Raw;
+const settledFan = settledFanJson as Raw;
+const settledFanIn = settledFanInJson as Raw;
+const settledCycle = settledCycleJson as Raw;
+const settledFanFour = settledFanFourJson as Raw;
+const settledFanMix = settledFanMixJson as Raw;
+const settledFanPound = settledFanPoundJson as Raw;
+const settledFanInThree = settledFanInThreeJson as Raw;
+const settledFanInFive = settledFanInFiveJson as Raw;
+const settledCycleYuan = settledCycleYuanJson as Raw;
+const settledCycleCanada = settledCycleCanadaJson as Raw;
+const settledCycleSpain = settledCycleSpainJson as Raw;
+const settledGather = settledGatherJson as Raw;
+
+const settledSpecs: {
+  raw: Raw;
+  pattern: RealCase["pattern"];
+  headline: string;
+  proposed: RealCase["proposed"];
+  wrong: boolean;
+  action: DecisionAction;
+}[] = [
+  { raw: settledFan, pattern: "FAN-OUT", headline: "One account paid two others, in dollars and rubles.", proposed: "file SAR", wrong: false, action: "approve" },
+  { raw: settledFanIn, pattern: "FAN-IN", headline: "Two accounts paid one, in riyals.", proposed: "file SAR", wrong: false, action: "approve" },
+  { raw: settledCycle, pattern: "CYCLE", headline: "The money came back the same morning, in euros.", proposed: "file SAR", wrong: false, action: "approve" },
+  { raw: settledFanFour, pattern: "FAN-OUT", headline: "One account paid four others, in dollars.", proposed: "file SAR", wrong: false, action: "approve" },
+  { raw: settledFanMix, pattern: "FAN-OUT", headline: "One account paid four others, in euros, dollars, pesos, and francs.", proposed: "file SAR", wrong: false, action: "approve" },
+  { raw: settledFanPound, pattern: "FAN-OUT", headline: "One account paid two others, in dollars and pounds.", proposed: "clear", wrong: false, action: "approve" },
+  { raw: settledFanInThree, pattern: "FAN-IN", headline: "Three accounts paid one, in riyals.", proposed: "clear", wrong: true, action: "approve" },
+  { raw: settledFanInFive, pattern: "FAN-IN", headline: "Five accounts paid one, in dollars.", proposed: "clear", wrong: true, action: "approve" },
+  { raw: settledCycleYuan, pattern: "CYCLE", headline: "The money came back, in dollars and yuan.", proposed: "file SAR", wrong: false, action: "redirect" },
+  { raw: settledCycleCanada, pattern: "CYCLE", headline: "The money came back, in Canadian and US dollars.", proposed: "clear", wrong: true, action: "redirect" },
+  { raw: settledCycleSpain, pattern: "CYCLE", headline: "The money came back three days later, in euros.", proposed: "clear", wrong: true, action: "file" },
+  { raw: settledGather, pattern: "GATHER-SCATTER", headline: "Three accounts paid one, in riyals, then the money went back out.", proposed: "clear", wrong: true, action: "redirect" },
+];
 
 export const realCases: RealCase[] = [
   {
@@ -109,8 +155,27 @@ export const realCases: RealCase[] = [
   },
 ];
 
+export const settledCases: RealCase[] = settledSpecs.map(({ raw, pattern, headline, proposed, wrong }) => ({
+  id: raw.id,
+  pattern,
+  live: true,
+  window: raw.window,
+  trace: raw.trace,
+  backgroundCount: raw.background_count,
+  headline,
+  recommendation: proposed === "file SAR" ? "File a SAR." : "Clear it.",
+  proposed,
+  wrong,
+}));
+
+const settledActions = new Map(settledSpecs.map(({ raw, action }) => [raw.id, action]));
+
+export function settledMark(id: string) {
+  return settledActions.get(id);
+}
+
 export function realCase(id: string) {
-  return realCases.find((item) => item.id === id);
+  return realCases.find((item) => item.id === id) ?? settledCases.find((item) => item.id === id);
 }
 
 export function accountBrief(item: RealCase) {
@@ -212,11 +277,14 @@ export function decisionOutcome(item: RealCase, action: DecisionAction) {
       : "Returned to the agent for another look.";
   }
   if (item.wrong && (action === "approve" || action === "dismiss")) {
-    return "These payments were splitting money to hide where it came from. The clear stayed in place.";
+    return item.pattern === "FAN-OUT"
+      ? "These payments were splitting money to hide where it came from. The clear stayed in place."
+      : "The clear stayed in place. It did not match how the money moved.";
   }
   if (!item.wrong && action === "approve") {
+    if (item.proposed === "clear") return "Cleared. No SAR was filed.";
     if (item.pattern === "FAN-OUT") return "SAR filed. One account did pay the others.";
-    if (item.pattern === "FAN-IN") return "SAR filed. Ten accounts did pay this one.";
+    if (item.pattern === "FAN-IN") return "SAR filed. Other accounts did pay this one.";
     if (item.pattern === "GATHER-SCATTER") return "SAR filed. The money came in, then went back out.";
     return "SAR filed. The money does return to the account that sent it.";
   }

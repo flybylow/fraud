@@ -12,21 +12,21 @@ The page is `#f6f3ee`. Body text is stone-900. Secondary copy is stone-500 or st
 
 Newsreader is for the wordmark, the agent name, and the case headline. Geist is for everything else.
 
-`#9a3412` is urgency: the amount on a node, the current step on the timeline, and the return action. Running tiles are stone-500. The Done mark is stone-300. The avatar circle is stone-800.
+`#9a3412` is urgency: the amount on a node, the current step on the timeline, and the return action. The Running mark is stone-500. The Done mark is stone-300. The avatar circle is stone-800.
 
 ## Top bar
 
-Fraudster is the wordmark, on the left, and it links home. The groups sit on the right. A title is the word, then the count in brackets: Inspect (5), Running (6), Done (89).
+Fraudster is the wordmark, on the left, and it links home. The groups sit on the right. A title is the word, then the count in brackets: Inspect (5), Running (14,000), Done (225,995). The fleet is 240,000 agents. The three counts add up to it.
 
-Inspect is one avatar per agent still to open, with the number beside it. The avatar opens that case. Running is one dark tile per agent still running. Done is one light tile and the count, and it opens the decisions. There is no field of decided marks, and the word is Done. An avatar at the far right opens a preset list from the side. Default start clears every decision and reloads the beginning.
+Inspect is one avatar per agent still to open, with the number beside it. The avatar opens that case. Running is one dark mark and the count. Done is one light mark and the count, and it opens the decisions. There is no field of marks. An avatar at the far right opens a preset list from the side. Default start is the settled desk, before any clicks. Beginning, before the run, shows Running (0). The line starts from the fleet total: the agents have not started, they read the payment records on their own, and the ones that need your attention will be marked. Start analyzing is what starts them. The desk appears once that run starts. Running moves into Done, and an avatar appears when an agent needs you. Opening a case pauses that run. The case keeps Play timeline.
 
 ## Dashboard
 
 Home is Inspect: only the cases still to open. After you file, clear, or return a case, that agent fades out of Inspect, then the Done count and mark grow. A note fades in along the bottom — a white panel with a serif line, not a button — says it moved into Done, then fades out. Undo runs the same handoff back to Inspect. Each card links into a case. The graph, the proposal, and the actions stay on the case page.
 
-Repeating patterns sits above the two columns while any case in the group still needs you. The label, then the plain sentence, then those agent cards together, including one you already decided. Those agents are not repeated under Agents to check. The group leaves once every card in it is decided. Each card opens that case. You still decide one at a time. Below that, Agents to check is the queue on the left. You is on the right. You is about the person deciding. Caught and Missed are links into Done. Caught is a wrong proposal you sent back. Missed is a wrong proposal you accepted. A correct file-SAR stays out of both counts.
+Agents to inspect is one list. When it is empty, the line is “Nothing to inspect. Finished work is in Done.” The word work opens Done. A card headline stays on one line and ends in an ellipsis when it does not fit. A repeating pattern is a different box in that list, in the place of the earlier agent, so the fan-out sits under Agent 01. A small tag, Repeating pattern, comes first, then the phrase with a capital. That phrase is smaller and lighter than the card headlines. The tag is a pill, not a section title. The two agent cards sit on one line under that, including one you already decided. They are not also listed on their own. The box leaves once every card in it is decided. Each card opens that case. You still decide one at a time. Your statistics is a heading on the right, outside the small block, the same way Agents to inspect sits above the list. Caught and Missed are small links into Done. Caught is a wrong proposal you sent back. Missed is a wrong proposal you accepted. A correct file-SAR stays out of both counts.
 
-Done is a table of rows: agent, decision, explanation, what you filed, status, and Undo. Status is Caught, Missed, or a dash. One filter sits above the rows: All, SAR filed, Cleared, Returned, Caught, Missed. The Caught and Missed links select that same filter. The rest of that bucket is one line: how many settled on their own.
+Done is a table of rows: agent, decision, explanation, what you filed, status, and Undo. Those six headers are left-aligned with the cells under them. About a dozen rows are attempts an agent already finished. They are not all the same: some are SAR filed, some cleared, some returned, and a few are caught or missed, so each filter has rows. The whole row opens the case. Those rows have no Undo. Status is Caught, Missed, or a dash, in the same quiet type as what was filed. Hover darkens the row border. One filter sits above the rows: All, SAR filed, Cleared, Returned, Caught, Missed. The Caught and Missed links select that same filter. Under the rows, one line says how many more settled on their own, and that the demo does not list them.
 
 ## Case
 
@@ -40,12 +40,8 @@ The timeline sits under the graph. Dates are above the dots. The control reads P
 
 ## Repeating patterns
 
-The same shape is grouped on the homepage. There is no separate page for it. The live cases are one cycle, two fan-outs, one fan-in, and one gather-scatter. The two fan-outs are the group: one account paying many others. One says it is not suspicious. One wants a suspicious activity report.
+The same shape is a box inside Agents to inspect. There is no separate page for it. The live cases are one cycle, two fan-outs, one fan-in, and one gather-scatter. The two fan-outs are the group: one account paying many others. One says it is not suspicious. One wants a suspicious activity report.
 
 ## Avatar
 
 Every agent uses the same generic person mark: a Lucide UserRound in a stone-800 circle. No drawn faces. `data-agent` holds the name for a later portrait.
-
-## Agreed, not built
-
-A fleet-wide play control waits until a demo needs it. It does not sit next to Play timeline.

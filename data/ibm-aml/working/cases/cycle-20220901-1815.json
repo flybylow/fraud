@@ -1,0 +1,60 @@
+{
+  "id": "cycle-20220901-1815",
+  "pattern": "CYCLE",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/01 18:15",
+    "end": "2022/09/04 23:34"
+  },
+  "background_count": 22,
+  "trace": [
+    {
+      "timestamp": "2022/09/01 18:15",
+      "from": {
+        "account": "80F2C2FA0",
+        "entity_id": "800CE4B80",
+        "entity_name": "Sole Proprietorship #18351",
+        "bank_id": "236746",
+        "bank_name": "Arbor Federal Bank"
+      },
+      "to": {
+        "account": "8095F9B40",
+        "entity_id": "800C88FD0",
+        "entity_name": "Corporation #33342",
+        "bank_id": "25113",
+        "bank_name": "Canada Bank #32"
+      },
+      "amount_received": "9456.37",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "9456.37",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 23:34",
+      "from": {
+        "account": "8095F9B40",
+        "entity_id": "800C88FD0",
+        "entity_name": "Corporation #33342",
+        "bank_id": "25113",
+        "bank_name": "Canada Bank #32"
+      },
+      "to": {
+        "account": "80F2C2FA0",
+        "entity_id": "800CE4B80",
+        "entity_name": "Sole Proprietorship #18351",
+        "bank_id": "236746",
+        "bank_name": "Arbor Federal Bank"
+      },
+      "amount_received": "7835.67",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "7835.67",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

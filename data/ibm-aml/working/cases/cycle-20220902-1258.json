@@ -1,0 +1,60 @@
+{
+  "id": "cycle-20220902-1258",
+  "pattern": "CYCLE",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/02 12:58",
+    "end": "2022/09/05 11:52"
+  },
+  "background_count": 41,
+  "trace": [
+    {
+      "timestamp": "2022/09/02 12:58",
+      "from": {
+        "account": "80266F880",
+        "entity_id": "8007A01D0",
+        "entity_name": "Sole Proprietorship #23807",
+        "bank_id": "15231",
+        "bank_name": "Finland Bank #109"
+      },
+      "to": {
+        "account": "8021353D0",
+        "entity_id": "800748930",
+        "entity_name": "Sole Proprietorship #23554",
+        "bank_id": "23691",
+        "bank_name": "Spain Bank #81"
+      },
+      "amount_received": "8615.73",
+      "receiving_currency": "Euro",
+      "amount_paid": "8615.73",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/05 11:52",
+      "from": {
+        "account": "8021353D0",
+        "entity_id": "800748930",
+        "entity_name": "Sole Proprietorship #23554",
+        "bank_id": "23691",
+        "bank_name": "Spain Bank #81"
+      },
+      "to": {
+        "account": "80266F880",
+        "entity_id": "8007A01D0",
+        "entity_name": "Sole Proprietorship #23807",
+        "bank_id": "15231",
+        "bank_name": "Finland Bank #109"
+      },
+      "amount_received": "9088.38",
+      "receiving_currency": "Euro",
+      "amount_paid": "9088.38",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

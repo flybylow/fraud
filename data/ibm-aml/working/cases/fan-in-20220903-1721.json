@@ -1,0 +1,132 @@
+{
+  "id": "fan-in-20220903-1721",
+  "pattern": "FAN-IN",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/03 17:21",
+    "end": "2022/09/07 06:05"
+  },
+  "background_count": 48,
+  "trace": [
+    {
+      "timestamp": "2022/09/03 17:21",
+      "from": {
+        "account": "803A52250",
+        "entity_id": "800A41A20",
+        "entity_name": "Corporation #29621",
+        "bank_id": "15",
+        "bank_name": "Japan Bank #0"
+      },
+      "to": {
+        "account": "80B18E250",
+        "entity_id": "8003B1A20",
+        "entity_name": "Corporation #12711",
+        "bank_id": "19535",
+        "bank_name": "First Bank of Tampa"
+      },
+      "amount_received": "1161.00",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "1161.00",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/05 19:45",
+      "from": {
+        "account": "80DFCA010",
+        "entity_id": "8009E3AE0",
+        "entity_name": "Partnership #4645",
+        "bank_id": "137888",
+        "bank_name": "Hearthstone Community Bank"
+      },
+      "to": {
+        "account": "80B18E250",
+        "entity_id": "8003B1A20",
+        "entity_name": "Corporation #12711",
+        "bank_id": "19535",
+        "bank_name": "First Bank of Tampa"
+      },
+      "amount_received": "1316.39",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "1316.39",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/06 08:40",
+      "from": {
+        "account": "802C6C120",
+        "entity_id": "8007C4550",
+        "entity_name": "Corporation #38434",
+        "bank_id": "25866",
+        "bank_name": "Spain Bank #110"
+      },
+      "to": {
+        "account": "80B18E250",
+        "entity_id": "8003B1A20",
+        "entity_name": "Corporation #12711",
+        "bank_id": "19535",
+        "bank_name": "First Bank of Tampa"
+      },
+      "amount_received": "3405.82",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "3405.82",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/06 12:52",
+      "from": {
+        "account": "801998AE0",
+        "entity_id": "800EE68A0",
+        "entity_name": "Partnership #2155",
+        "bank_id": "11974",
+        "bank_name": "The Pine Federal Bank"
+      },
+      "to": {
+        "account": "80B18E250",
+        "entity_id": "8003B1A20",
+        "entity_name": "Corporation #12711",
+        "bank_id": "19535",
+        "bank_name": "First Bank of Tampa"
+      },
+      "amount_received": "4109.34",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "4109.34",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/07 06:05",
+      "from": {
+        "account": "80AD1C820",
+        "entity_id": "800CF8950",
+        "entity_name": "Corporation #34071",
+        "bank_id": "28237",
+        "bank_name": "Australia Bank #26"
+      },
+      "to": {
+        "account": "80B18E250",
+        "entity_id": "8003B1A20",
+        "entity_name": "Corporation #12711",
+        "bank_id": "19535",
+        "bank_name": "First Bank of Tampa"
+      },
+      "amount_received": "10003.75",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "10003.75",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "fan-out-20220901-0150",
+  "pattern": "FAN-OUT",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/01 01:50",
+    "end": "2022/09/04 17:47"
+  },
+  "background_count": 56,
+  "trace": [
+    {
+      "timestamp": "2022/09/01 01:50",
+      "from": {
+        "account": "80EF0F190",
+        "entity_id": "800E4B700",
+        "entity_name": "Partnership #7728",
+        "bank_id": "241079",
+        "bank_name": "Switzerland Bank #82"
+      },
+      "to": {
+        "account": "80F5B71F0",
+        "entity_id": "8004EF1F0",
+        "entity_name": "Corporation #39817",
+        "bank_id": "123288",
+        "bank_name": "First Bank of Indianapolis"
+      },
+      "amount_received": "13074.86",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "13074.86",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/04 17:47",
+      "from": {
+        "account": "80EF0F190",
+        "entity_id": "800E4B700",
+        "entity_name": "Partnership #7728",
+        "bank_id": "241079",
+        "bank_name": "Switzerland Bank #82"
+      },
+      "to": {
+        "account": "806F3FE20",
+        "entity_id": "800B9C950",
+        "entity_name": "Sole Proprietorship #33534",
+        "bank_id": "217496",
+        "bank_name": "Russia Bank #52"
+      },
+      "amount_received": "1052179.48",
+      "receiving_currency": "Ruble",
+      "amount_paid": "1052179.48",
+      "payment_currency": "Ruble",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

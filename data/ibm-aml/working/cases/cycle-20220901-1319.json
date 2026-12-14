@@ -1,0 +1,84 @@
+{
+  "id": "cycle-20220901-1319",
+  "pattern": "CYCLE",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/01 13:19",
+    "end": "2022/09/02 20:23"
+  },
+  "background_count": 27,
+  "trace": [
+    {
+      "timestamp": "2022/09/01 13:19",
+      "from": {
+        "account": "802528AE0",
+        "entity_id": "8001C19E0",
+        "entity_name": "Partnership #52386",
+        "bank_id": "22164",
+        "bank_name": "Spruce Cooperative Bank"
+      },
+      "to": {
+        "account": "8034D1800",
+        "entity_id": "8002C94A0",
+        "entity_name": "Partnership #7263",
+        "bank_id": "25547",
+        "bank_name": "First Bank of Phoenix"
+      },
+      "amount_received": "11893.81",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "11893.81",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 14:51",
+      "from": {
+        "account": "8034D1800",
+        "entity_id": "8002C94A0",
+        "entity_name": "Partnership #7263",
+        "bank_id": "25547",
+        "bank_name": "First Bank of Phoenix"
+      },
+      "to": {
+        "account": "8037EB780",
+        "entity_id": "8009E5000",
+        "entity_name": "Corporation #44127",
+        "bank_id": "9417",
+        "bank_name": "China Bank #23"
+      },
+      "amount_received": "86374.33",
+      "receiving_currency": "Yuan",
+      "amount_paid": "86374.33",
+      "payment_currency": "Yuan",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/02 20:23",
+      "from": {
+        "account": "8037EB780",
+        "entity_id": "8009E5000",
+        "entity_name": "Corporation #44127",
+        "bank_id": "9417",
+        "bank_name": "China Bank #23"
+      },
+      "to": {
+        "account": "802528AE0",
+        "entity_id": "8001C19E0",
+        "entity_name": "Partnership #52386",
+        "bank_id": "22164",
+        "bank_name": "Spruce Cooperative Bank"
+      },
+      "amount_received": "11802.12",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "11802.12",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}

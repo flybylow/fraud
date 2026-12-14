@@ -1,0 +1,60 @@
+{
+  "id": "fan-out-20220904-1841",
+  "pattern": "FAN-OUT",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/04 18:41",
+    "end": "2022/09/07 07:35"
+  },
+  "background_count": 10,
+  "trace": [
+    {
+      "timestamp": "2022/09/04 18:41",
+      "from": {
+        "account": "80E5157A0",
+        "entity_id": "800DCD7B0",
+        "entity_name": "Partnership #37025",
+        "bank_id": "117",
+        "bank_name": "Switzerland Bank #10"
+      },
+      "to": {
+        "account": "8006ECDD0",
+        "entity_id": "8004E4E90",
+        "entity_name": "Partnership #1171",
+        "bank_id": "1588",
+        "bank_name": "National Bank of Boston"
+      },
+      "amount_received": "15589.43",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "15589.43",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/07 07:35",
+      "from": {
+        "account": "80E5157A0",
+        "entity_id": "800DCD7B0",
+        "entity_name": "Partnership #37025",
+        "bank_id": "117",
+        "bank_name": "Switzerland Bank #10"
+      },
+      "to": {
+        "account": "808CB27A0",
+        "entity_id": "800C06940",
+        "entity_name": "Corporation #3523",
+        "bank_id": "21884",
+        "bank_name": "UK Bank #33"
+      },
+      "amount_received": "9321.39",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "9321.39",
+      "payment_currency": "UK Pound",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ]
+}
