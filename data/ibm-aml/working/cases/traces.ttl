@@ -1,0 +1,65 @@
+@prefix aml: <urn:aml:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+aml:attempt-cycle-20220902-2148 a aml:Attempt ; aml:pattern "CYCLE" .
+aml:acct-8049EE130 a aml:Account ; aml:accountId "8049EE130" ; aml:heldBy aml:ent-800B32310 ; aml:bankName "India Bank #26" .
+aml:ent-800B32310 a aml:Entity ; aml:entityId "800B32310" ; aml:name "Corporation #31445" .
+aml:acct-80C9CEC30 a aml:Account ; aml:accountId "80C9CEC30" ; aml:heldBy aml:ent-800E59AE0 ; aml:bankName "Bank of Miami" .
+aml:ent-800E59AE0 a aml:Entity ; aml:entityId "800E59AE0" ; aml:name "Sole Proprietorship #625" .
+aml:tx-cycle-20220902-2148-1 a aml:Transfer ; aml:partOf aml:attempt-cycle-20220902-2148 ; aml:from aml:acct-8049EE130 ; aml:to aml:acct-80C9CEC30 ; aml:amount "10725.94"^^xsd:decimal ; aml:currency "US Dollar" ; aml:format "ACH" ; aml:at "2022-09-02T21:48:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8049EE130 aml:sentTo aml:acct-80C9CEC30 .
+aml:acct-809F265F0 a aml:Account ; aml:accountId "809F265F0" ; aml:heldBy aml:ent-800825550 ; aml:bankName "Austria Bank #233" .
+aml:ent-800825550 a aml:Entity ; aml:entityId "800825550" ; aml:name "Partnership #27375" .
+aml:tx-cycle-20220902-2148-2 a aml:Transfer ; aml:partOf aml:attempt-cycle-20220902-2148 ; aml:from aml:acct-80C9CEC30 ; aml:to aml:acct-809F265F0 ; aml:amount "8392.24"^^xsd:decimal ; aml:currency "Euro" ; aml:format "ACH" ; aml:at "2022-09-03T05:39:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-80C9CEC30 aml:sentTo aml:acct-809F265F0 .
+aml:acct-8087B9410 a aml:Account ; aml:accountId "8087B9410" ; aml:heldBy aml:ent-800C0F760 ; aml:bankName "UK Bank #1" .
+aml:ent-800C0F760 a aml:Entity ; aml:entityId "800C0F760" ; aml:name "Sole Proprietorship #34388" .
+aml:tx-cycle-20220902-2148-3 a aml:Transfer ; aml:partOf aml:attempt-cycle-20220902-2148 ; aml:from aml:acct-809F265F0 ; aml:to aml:acct-8087B9410 ; aml:amount "6937.81"^^xsd:decimal ; aml:currency "UK Pound" ; aml:format "ACH" ; aml:at "2022-09-03T06:56:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-809F265F0 aml:sentTo aml:acct-8087B9410 .
+aml:acct-804853540 a aml:Account ; aml:accountId "804853540" ; aml:heldBy aml:ent-800F18150 ; aml:bankName "Savings Bank of New York" .
+aml:ent-800F18150 a aml:Entity ; aml:entityId "800F18150" ; aml:name "Sole Proprietorship #3710" .
+aml:tx-cycle-20220902-2148-4 a aml:Transfer ; aml:partOf aml:attempt-cycle-20220902-2148 ; aml:from aml:acct-8087B9410 ; aml:to aml:acct-804853540 ; aml:amount "8424.43"^^xsd:decimal ; aml:currency "US Dollar" ; aml:format "ACH" ; aml:at "2022-09-03T19:15:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8087B9410 aml:sentTo aml:acct-804853540 .
+aml:tx-cycle-20220902-2148-5 a aml:Transfer ; aml:partOf aml:attempt-cycle-20220902-2148 ; aml:from aml:acct-804853540 ; aml:to aml:acct-8049EE130 ; aml:amount "583907.06"^^xsd:decimal ; aml:currency "Rupee" ; aml:format "ACH" ; aml:at "2022-09-06T12:09:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-804853540 aml:sentTo aml:acct-8049EE130 .
+
+aml:attempt-fan-out-20220902-2258 a aml:Attempt ; aml:pattern "FAN-OUT" .
+aml:acct-8054100E0 a aml:Account ; aml:accountId "8054100E0" ; aml:heldBy aml:ent-800B1E250 ; aml:bankName "India Bank #55" .
+aml:ent-800B1E250 a aml:Entity ; aml:entityId "800B1E250" ; aml:name "Sole Proprietorship #38737" .
+aml:acct-80BA89030 a aml:Account ; aml:accountId "80BA89030" ; aml:heldBy aml:ent-800800110 ; aml:bankName "Croatia Bank #546" .
+aml:ent-800800110 a aml:Entity ; aml:entityId "800800110" ; aml:name "Corporation #26213" .
+aml:tx-fan-out-20220902-2258-1 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-80BA89030 ; aml:amount "11765.40"^^xsd:decimal ; aml:currency "Euro" ; aml:format "ACH" ; aml:at "2022-09-02T22:58:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-80BA89030 .
+aml:acct-80ECB7C60 a aml:Account ; aml:accountId "80ECB7C60" ; aml:heldBy aml:ent-8007597F0 ; aml:bankName "First Bank of Helena" .
+aml:ent-8007597F0 a aml:Entity ; aml:entityId "8007597F0" ; aml:name "Corporation #24646" .
+aml:tx-fan-out-20220902-2258-2 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-80ECB7C60 ; aml:amount "10598.81"^^xsd:decimal ; aml:currency "Euro" ; aml:format "ACH" ; aml:at "2022-09-03T02:08:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-80ECB7C60 .
+aml:acct-804CEC8B0 a aml:Account ; aml:accountId "804CEC8B0" ; aml:heldBy aml:ent-800B3DF50 ; aml:bankName "India Bank #32" .
+aml:ent-800B3DF50 a aml:Entity ; aml:entityId "800B3DF50" ; aml:name "Partnership #41293" .
+aml:tx-fan-out-20220902-2258-3 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-804CEC8B0 ; aml:amount "510191.28"^^xsd:decimal ; aml:currency "Rupee" ; aml:format "ACH" ; aml:at "2022-09-03T09:42:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-804CEC8B0 .
+aml:acct-802F72B60 a aml:Account ; aml:accountId "802F72B60" ; aml:heldBy aml:ent-800999370 ; aml:bankName "China Bank #13" .
+aml:ent-800999370 a aml:Entity ; aml:entityId "800999370" ; aml:name "Corporation #42793" .
+aml:tx-fan-out-20220902-2258-4 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-802F72B60 ; aml:amount "3959.60"^^xsd:decimal ; aml:currency "Yuan" ; aml:format "ACH" ; aml:at "2022-09-04T00:50:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-802F72B60 .
+aml:acct-807E79C00 a aml:Account ; aml:accountId "807E79C00" ; aml:heldBy aml:ent-800BC05C0 ; aml:bankName "UK Bank #31" .
+aml:ent-800BC05C0 a aml:Entity ; aml:entityId "800BC05C0" ; aml:name "Corporation #32280" .
+aml:tx-fan-out-20220902-2258-5 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-807E79C00 ; aml:amount "7392.96"^^xsd:decimal ; aml:currency "UK Pound" ; aml:format "ACH" ; aml:at "2022-09-04T16:27:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-807E79C00 .
+aml:acct-80FFE6DD0 a aml:Account ; aml:accountId "80FFE6DD0" ; aml:heldBy aml:ent-80094CA30 ; aml:bankName "Belgium Bank #708" .
+aml:ent-80094CA30 a aml:Entity ; aml:entityId "80094CA30" ; aml:name "Sole Proprietorship #27750" .
+aml:tx-fan-out-20220902-2258-6 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-80FFE6DD0 ; aml:amount "11281.84"^^xsd:decimal ; aml:currency "Euro" ; aml:format "ACH" ; aml:at "2022-09-04T16:44:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-80FFE6DD0 .
+aml:acct-80143D710 a aml:Account ; aml:accountId "80143D710" ; aml:heldBy aml:ent-800B97990 ; aml:bankName "Plateau Credit Union" .
+aml:ent-800B97990 a aml:Entity ; aml:entityId "800B97990" ; aml:name "Sole Proprietorship #6113" .
+aml:tx-fan-out-20220902-2258-7 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-80143D710 ; aml:amount "4560.94"^^xsd:decimal ; aml:currency "US Dollar" ; aml:format "ACH" ; aml:at "2022-09-05T11:07:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-80143D710 .
+aml:acct-80A27C700 a aml:Account ; aml:accountId "80A27C700" ; aml:heldBy aml:ent-800CC9680 ; aml:bankName "UK Bank #29" .
+aml:ent-800CC9680 a aml:Entity ; aml:entityId "800CC9680" ; aml:name "Corporation #15292" .
+aml:tx-fan-out-20220902-2258-8 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-80A27C700 ; aml:amount "23883.86"^^xsd:decimal ; aml:currency "Australian Dollar" ; aml:format "ACH" ; aml:at "2022-09-06T12:19:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-80A27C700 .
+aml:acct-80C9A5530 a aml:Account ; aml:accountId "80C9A5530" ; aml:heldBy aml:ent-800D2CF60 ; aml:bankName "National Bank of the East" .
+aml:ent-800D2CF60 a aml:Entity ; aml:entityId "800D2CF60" ; aml:name "Partnership #6246" .
+aml:tx-fan-out-20220902-2258-9 a aml:Transfer ; aml:partOf aml:attempt-fan-out-20220902-2258 ; aml:from aml:acct-8054100E0 ; aml:to aml:acct-80C9A5530 ; aml:amount "255663.67"^^xsd:decimal ; aml:currency "Mexican Peso" ; aml:format "ACH" ; aml:at "2022-09-06T13:00:00"^^xsd:dateTime ; aml:laundering true .
+aml:acct-8054100E0 aml:sentTo aml:acct-80C9A5530 .
+

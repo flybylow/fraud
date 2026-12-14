@@ -1,0 +1,982 @@
+{
+  "id": "cycle-20220902-2148",
+  "pattern": "CYCLE",
+  "source": "HI-Small working copy, chronological",
+  "window": {
+    "start": "2022/09/02 21:48",
+    "end": "2022/09/06 12:09"
+  },
+  "trace": [
+    {
+      "timestamp": "2022/09/02 21:48",
+      "from": {
+        "account": "8049EE130",
+        "entity_id": "800B32310",
+        "entity_name": "Corporation #31445",
+        "bank_id": "112064",
+        "bank_name": "India Bank #26"
+      },
+      "to": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "amount_received": "10725.94",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "10725.94",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 05:39",
+      "from": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "to": {
+        "account": "809F265F0",
+        "entity_id": "800825550",
+        "entity_name": "Partnership #27375",
+        "bank_id": "17321",
+        "bank_name": "Austria Bank #233"
+      },
+      "amount_received": "8392.24",
+      "receiving_currency": "Euro",
+      "amount_paid": "8392.24",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 06:56",
+      "from": {
+        "account": "809F265F0",
+        "entity_id": "800825550",
+        "entity_name": "Partnership #27375",
+        "bank_id": "17321",
+        "bank_name": "Austria Bank #233"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "6937.81",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "6937.81",
+      "payment_currency": "UK Pound",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/03 19:15",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "804853540",
+        "entity_id": "800F18150",
+        "entity_name": "Sole Proprietorship #3710",
+        "bank_id": "5836",
+        "bank_name": "Savings Bank of New York"
+      },
+      "amount_received": "8424.43",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "8424.43",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    },
+    {
+      "timestamp": "2022/09/06 12:09",
+      "from": {
+        "account": "804853540",
+        "entity_id": "800F18150",
+        "entity_name": "Sole Proprietorship #3710",
+        "bank_id": "5836",
+        "bank_name": "Savings Bank of New York"
+      },
+      "to": {
+        "account": "8049EE130",
+        "entity_id": "800B32310",
+        "entity_name": "Corporation #31445",
+        "bank_id": "112064",
+        "bank_name": "India Bank #26"
+      },
+      "amount_received": "583907.06",
+      "receiving_currency": "Rupee",
+      "amount_paid": "583907.06",
+      "payment_currency": "Rupee",
+      "payment_format": "ACH",
+      "is_laundering": true,
+      "role": "trace"
+    }
+  ],
+  "background_count": 35,
+  "background_formats": {
+    "ACH": 9,
+    "Cheque": 11,
+    "Credit Card": 7,
+    "Cash": 4,
+    "Wire": 4
+  },
+  "background": [
+    {
+      "timestamp": "2022/09/02 21:48",
+      "from": {
+        "account": "8049EE130",
+        "entity_id": "800B32310",
+        "entity_name": "Corporation #31445",
+        "bank_id": "112064",
+        "bank_name": "India Bank #26"
+      },
+      "to": {
+        "account": "8049EE130",
+        "entity_id": "800B32310",
+        "entity_name": "Corporation #31445",
+        "bank_id": "112064",
+        "bank_name": "India Bank #26"
+      },
+      "amount_received": "10725.94",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "787756.27",
+      "payment_currency": "Rupee",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 05:39",
+      "from": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "to": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "amount_received": "8392.24",
+      "receiving_currency": "Euro",
+      "amount_paid": "9833.89",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 06:56",
+      "from": {
+        "account": "809F265F0",
+        "entity_id": "800825550",
+        "entity_name": "Partnership #27375",
+        "bank_id": "17321",
+        "bank_name": "Austria Bank #233"
+      },
+      "to": {
+        "account": "809F265F0",
+        "entity_id": "800825550",
+        "entity_name": "Partnership #27375",
+        "bank_id": "17321",
+        "bank_name": "Austria Bank #233"
+      },
+      "amount_received": "6937.81",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "7647.54",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 07:06",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "1503.47",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "1503.47",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 07:27",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "114.11",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "114.11",
+      "payment_currency": "UK Pound",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 19:15",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "8424.43",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "6522.19",
+      "payment_currency": "UK Pound",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 21:07",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "267.32",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "267.32",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 21:15",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "43.38",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "43.38",
+      "payment_currency": "UK Pound",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 21:16",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "151.58",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "151.58",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/03 21:21",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "69.78",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "69.78",
+      "payment_currency": "UK Pound",
+      "payment_format": "Wire",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/04 18:37",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "69.78",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "69.78",
+      "payment_currency": "UK Pound",
+      "payment_format": "Wire",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/04 18:38",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "43.38",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "43.38",
+      "payment_currency": "UK Pound",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/04 18:46",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "151.58",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "151.58",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/04 18:55",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "267.32",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "267.32",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/04 23:35",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "114.11",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "114.11",
+      "payment_currency": "UK Pound",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/04 23:59",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "1503.47",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "1503.47",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 00:05",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "69.78",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "69.78",
+      "payment_currency": "UK Pound",
+      "payment_format": "Wire",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 00:06",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "267.32",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "267.32",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 00:15",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "43.38",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "43.38",
+      "payment_currency": "UK Pound",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 00:25",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "151.58",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "151.58",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 12:32",
+      "from": {
+        "account": "8017AB410",
+        "entity_id": "80077B130",
+        "entity_name": "Sole Proprietorship #14798",
+        "bank_id": "13057",
+        "bank_name": "France Bank #35"
+      },
+      "to": {
+        "account": "809F265F0",
+        "entity_id": "800825550",
+        "entity_name": "Partnership #27375",
+        "bank_id": "17321",
+        "bank_name": "Austria Bank #233"
+      },
+      "amount_received": "1722.67",
+      "receiving_currency": "Euro",
+      "amount_paid": "1722.67",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 12:41",
+      "from": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "to": {
+        "account": "80B37E0F0",
+        "entity_id": "8004A2AB0",
+        "entity_name": "Sole Proprietorship #19578",
+        "bank_id": "19888",
+        "bank_name": "Savings Bank of Butte"
+      },
+      "amount_received": "9.97",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "9.97",
+      "payment_currency": "US Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 12:42",
+      "from": {
+        "account": "8017AB410",
+        "entity_id": "80077B130",
+        "entity_name": "Sole Proprietorship #14798",
+        "bank_id": "13057",
+        "bank_name": "France Bank #35"
+      },
+      "to": {
+        "account": "809F265F0",
+        "entity_id": "800825550",
+        "entity_name": "Partnership #27375",
+        "bank_id": "17321",
+        "bank_name": "Austria Bank #233"
+      },
+      "amount_received": "699.25",
+      "receiving_currency": "Euro",
+      "amount_paid": "699.25",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 12:58",
+      "from": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "to": {
+        "account": "80B37E0F0",
+        "entity_id": "8004A2AB0",
+        "entity_name": "Sole Proprietorship #19578",
+        "bank_id": "19888",
+        "bank_name": "Savings Bank of Butte"
+      },
+      "amount_received": "48.41",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "48.41",
+      "payment_currency": "US Dollar",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 20:10",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "114.11",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "114.11",
+      "payment_currency": "UK Pound",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/05 20:22",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "1503.47",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "1503.47",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 03:36",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "151.58",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "151.58",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 03:37",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "43.38",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "43.38",
+      "payment_currency": "UK Pound",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 03:37",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "69.78",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "69.78",
+      "payment_currency": "UK Pound",
+      "payment_format": "Wire",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 03:59",
+      "from": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "to": {
+        "account": "808B76160",
+        "entity_id": "800C44650",
+        "entity_name": "Partnership #43064",
+        "bank_id": "23776",
+        "bank_name": "UK Bank #63"
+      },
+      "amount_received": "267.32",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "267.32",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 08:43",
+      "from": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "to": {
+        "account": "80B37E0F0",
+        "entity_id": "8004A2AB0",
+        "entity_name": "Sole Proprietorship #19578",
+        "bank_id": "19888",
+        "bank_name": "Savings Bank of Butte"
+      },
+      "amount_received": "9.97",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "9.97",
+      "payment_currency": "US Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 08:58",
+      "from": {
+        "account": "80C9CEC30",
+        "entity_id": "800E59AE0",
+        "entity_name": "Sole Proprietorship #625",
+        "bank_id": "227143",
+        "bank_name": "Bank of Miami"
+      },
+      "to": {
+        "account": "80B37E0F0",
+        "entity_id": "8004A2AB0",
+        "entity_name": "Sole Proprietorship #19578",
+        "bank_id": "19888",
+        "bank_name": "Savings Bank of Butte"
+      },
+      "amount_received": "48.41",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "48.41",
+      "payment_currency": "US Dollar",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 10:24",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "114.11",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "114.11",
+      "payment_currency": "UK Pound",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 10:28",
+      "from": {
+        "account": "8087A19E0",
+        "entity_id": "800C2BAF0",
+        "entity_name": "Corporation #37726",
+        "bank_id": "222819",
+        "bank_name": "UK Bank #37"
+      },
+      "to": {
+        "account": "8087B9410",
+        "entity_id": "800C0F760",
+        "entity_name": "Sole Proprietorship #34388",
+        "bank_id": "222268",
+        "bank_name": "UK Bank #1"
+      },
+      "amount_received": "1503.47",
+      "receiving_currency": "UK Pound",
+      "amount_paid": "1503.47",
+      "payment_currency": "UK Pound",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 12:09",
+      "from": {
+        "account": "804853540",
+        "entity_id": "800F18150",
+        "entity_name": "Sole Proprietorship #3710",
+        "bank_id": "5836",
+        "bank_name": "Savings Bank of New York"
+      },
+      "to": {
+        "account": "804853540",
+        "entity_id": "800F18150",
+        "entity_name": "Sole Proprietorship #3710",
+        "bank_id": "5836",
+        "bank_name": "Savings Bank of New York"
+      },
+      "amount_received": "583907.06",
+      "receiving_currency": "Rupee",
+      "amount_paid": "7950.37",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    }
+  ],
+  "story_closes_at": "2022/09/06 12:09"
+}

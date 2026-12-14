@@ -1,0 +1,10 @@
+---
+description: Follow and grow the Fraudster design system when changing the interface
+alwaysApply: true
+---
+
+# Design system
+
+When you change the interface, read `docs/design-system.md` and follow it.
+
+When the interface gains a pattern that should be reused, add a few lines to that file in the same change. Keep it small. The Notion PRD stays the product spec. This file is how the app looks and behaves.
