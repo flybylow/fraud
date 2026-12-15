@@ -19,6 +19,7 @@
 - [2026-12-15-point-of-view.md](2026-12-15-point-of-view.md) — Supervise by exception, and why planted wrong answers measure trust.
 - [2026-12-14-orchestration-langgraph.md](2026-12-14-orchestration-langgraph.md) — LangGraph commander chosen over the Claude Agent SDK; not wired in the running app.
 - [2026-12-15-exception-desk-naming.md](2026-12-15-exception-desk-naming.md) — No live conductor; Repeating twins via IBM labels; About must match the code.
+- [2026-12-16-about-who-contact.md](2026-12-16-about-who-contact.md) — Who Places + In the making thumbs; contact email client-assembled.
 - [2026-12-14-success-metric.md](2026-12-14-success-metric.md) — Catch rate on planted wrong decisions leads; speed follows.
 - [2026-12-14-navigation-and-routing.md](2026-12-14-navigation-and-routing.md) — Dashboard and detail, the strip as spine, /case/[id] routing, left list dropped.
 - [2026-12-14-agent-identity.md](2026-12-14-agent-identity.md) — Identify by the case, not a persona (proposed).

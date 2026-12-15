@@ -3030,6 +3030,7 @@
   gap: 28px 36px;
   align-items: start;
   max-width: none;
+  margin-top: 22px;
 }
 
 .desk-about-who-mug {
@@ -3168,9 +3169,63 @@
   align-items: baseline;
 }
 
-.desk-about-index-list.is-compact {
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  column-gap: 12px;
+.desk-about-making {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.desk-about-making-link {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--br-hairline);
+  text-decoration: none;
+  color: inherit;
+}
+
+.desk-about-making li:last-child .desk-about-making-link {
+  border-bottom: 1px solid var(--br-hairline);
+}
+
+.desk-about-making-thumb {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--br-hairline);
+  background: var(--br-surface);
+}
+
+.desk-about-making-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.desk-about-making-copy .desk-about-index-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.desk-about-making-link:hover .desk-about-index-name {
+  color: var(--br-body);
+}
+
+.desk-about-making-link:hover .desk-about-index-go {
+  color: var(--br-ink);
+}
+
+.desk-about-making-link:hover .desk-about-making-thumb {
+  border-color: var(--br-muted);
 }
 
 .desk-about-index-list li {
@@ -3194,6 +3249,31 @@
   letter-spacing: -0.01em;
 }
 
+a.desk-about-index-name.is-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--br-ink);
+  padding-bottom: 1px;
+  justify-self: start;
+}
+
+a.desk-about-index-name.is-link:hover {
+  color: var(--br-body);
+}
+
+.desk-about-index-go {
+  font-family: var(--br-sans);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--br-muted);
+}
+
+a.desk-about-index-name.is-link:hover .desk-about-index-go {
+  color: var(--br-ink);
+}
+
 .desk-about-index-blurb {
   min-width: 0;
   font-family: var(--br-sans);
@@ -3213,10 +3293,6 @@
 @media (max-width: 560px) {
   .desk-about-index-list {
     grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .desk-about-index-list.is-compact {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .desk-about-index-name {
@@ -3291,13 +3367,22 @@
   font-size: 14px;
   color: var(--br-ink);
   text-decoration: none;
+  border: none;
   border-bottom: 1px solid var(--br-hairline);
-  padding-bottom: 2px;
+  border-radius: 0;
+  padding: 0 0 2px;
+  background: transparent;
+  cursor: pointer;
 }
 
-.desk-contact-link:hover {
+.desk-contact-link:hover:not(:disabled) {
   color: var(--br-accent);
   border-bottom-color: var(--br-accent);
+}
+
+.desk-contact-link:disabled {
+  cursor: default;
+  opacity: 0.55;
 }
 
 .desk-contact-linkedin {

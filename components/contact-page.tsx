@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactEmail } from "@/components/contact-email";
 import { DeskBrand } from "@/components/desk-brand";
 
 export function ContactPage() {
@@ -20,9 +21,7 @@ export function ContactPage() {
           Reach me by email or LinkedIn. Happy to talk about Fraudster, design systems, or human and AI work.
         </p>
         <div className="desk-contact-links">
-          <a href="mailto:warddem@gmail.com" className="desk-contact-link">
-            warddem@gmail.com
-          </a>
+          <ContactEmail />
           <a
             href="https://www.linkedin.com/in/warddem/"
             className="desk-contact-link desk-contact-linkedin"

@@ -642,7 +642,7 @@ return preparedReading(caseRecord);`}</pre>
               </li>
               <li>
                 <span className="desk-about-index-name">Sweet Mustard</span>
-                <span className="desk-about-index-blurb">Senior UX. Electrolux factories, healthcare, asset tracking.</span>
+                <span className="desk-about-index-blurb">UX Lead. Electrolux, healthcare, asset tracking.</span>
                 <span className="desk-about-index-when">2021–2025</span>
               </li>
               <li>
@@ -652,21 +652,65 @@ return preparedReading(caseRecord);`}</pre>
               </li>
               <li>
                 <span className="desk-about-index-name">Capgemini</span>
-                <span className="desk-about-index-blurb">UX Lead. ArcelorMittal supply-chain planning.</span>
+                <span className="desk-about-index-blurb">Senior UX. ArcelorMittal supply-chain planning.</span>
                 <span className="desk-about-index-when">2017–2020</span>
               </li>
             </ul>
           </Reveal>
           <Reveal>
-            <p className="desk-about-index-label">Currently making</p>
-            <ul className="desk-about-index-list is-compact">
+            <p className="desk-about-index-label">In the making</p>
+            <ul className="desk-about-making">
               <li>
-                <span className="desk-about-index-name">Fraudster</span>
-                <span className="desk-about-index-blurb">This case. Supervise agents by exception.</span>
+                <a
+                  href="https://codeandclay.vercel.app/"
+                  className="desk-about-making-link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Image
+                    src="/about/making/code-and-clay.jpg"
+                    alt=""
+                    width={1024}
+                    height={767}
+                    className="desk-about-making-thumb"
+                  />
+                  <span className="desk-about-making-copy">
+                    <span className="desk-about-index-name">
+                      Code &amp; Clay
+                      <span className="desk-about-index-go" aria-hidden>
+                        ↗
+                      </span>
+                    </span>
+                    <span className="desk-about-index-blurb">Glaze knowledge graph. Answers with sources.</span>
+                  </span>
+                </a>
               </li>
               <li>
-                <span className="desk-about-index-name">Material Extractor</span>
-                <span className="desk-about-index-blurb">Clay extruder and glaze dosing, built with a 3D printer.</span>
+                <a
+                  href="https://humanmachine.art/projects/wild-cultures/"
+                  className="desk-about-making-link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Image
+                    src="/about/making/wild-cultures.jpg"
+                    alt=""
+                    width={860}
+                    height={1146}
+                    className="desk-about-making-thumb"
+                  />
+                  <span className="desk-about-making-copy">
+                    <span className="desk-about-index-name">
+                      Wild Cultures
+                      <span className="desk-about-index-go" aria-hidden>
+                        ↗
+                      </span>
+                    </span>
+                    <span className="desk-about-index-blurb">
+                      Clay extruder on a 3D printer. Microbes, microcontrollers and fire.
+                    </span>
+                  </span>
+                </a>
               </li>
             </ul>
           </Reveal>

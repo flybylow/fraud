@@ -1,28 +1,36 @@
 # Fraudster
 
-**Live:** [https://fraudster.vercel.app](https://fraudster.vercel.app)
+**Live:** [https://fraudster.vercel.app](https://fraudster.vercel.app)  
+**Case study:** [https://fraudster.vercel.app/about](https://fraudster.vercel.app/about)  
+**Contact:** [https://fraudster.vercel.app/contact](https://fraudster.vercel.app/contact)
 
-Some agent proposals are wrong. People can correct them.
-
-You do not review every payment. You supervise a fleet by exception: most agents finish on their own, a few bring a case to the line-up, and you decide Clear, Report it, or Return to the agent. The graph is the evidence for that one finding.
-
-## Claude vs you
-
-Claude (live, except the planted clear) reads the same case you see and writes a short recommendation: file a SAR or clear it. You own the call. Clear, Report it, or send it back with a note. Catch rate is whether you notice a planted wrong answer, not how fast you click.
-
-## Catch rate
-
-A few recommendations are wrong on purpose. Agent 02 clears a fan-out that should be reported. If you rubber-stamp Clear, you miss it. If you Report it or Return the case, you caught it. That score is the point of the desk: trust calibration when agents propose and humans still decide.
-
-## Supervising Claude Code
-
-Same shape as this product. A swarm of agents can draft, search, and propose. Someone still has to catch the wrong clear. Fraudster is that desk for AML patterns on one screen; the habit is useful anywhere you supervise models instead of reading every log line.
+You do not review every payment. You supervise a fleet by exception: most agents finish on their own, a few bring a case to Inspect, and you decide Clear, Report it, or Return to the agent. The graph is the evidence for that one finding.
 
 ## Screenshots
 
 ![Inspect desk](docs/screenshots/desk.png)
 
+*Inspect: the exception queue. Only cases that still need a person.*
+
 ![Case graph](docs/screenshots/case.png)
+
+*Case: Claude’s recommendation beside the payment graph.*
+
+## Claude vs you
+
+Claude reads the same case you see and writes a short recommendation: file a SAR or clear it. You own the call. Clear, Report it, or send it back with a note. Catch rate is whether you notice a planted wrong answer, not how fast you click.
+
+## Catch rate
+
+A few recommendations are wrong on purpose. One agent clears a fan-out that should be reported. If you rubber-stamp Clear, you miss it. If you Report it or Return the case, you caught it. That score is the point of the desk: trust calibration when agents propose and humans still decide.
+
+## Why this shape
+
+Same habit as supervising coding agents. A swarm can draft and propose. Someone still has to catch the wrong clear. Fraudster is that desk for AML patterns on one screen.
+
+## Stack
+
+Next.js, React, TypeScript. Case graph with React Flow. Claude Haiku via `/api/read` for live readings (others use prepared JSON under `data/readings/`). IBM AML labelled synthetic data. No LangGraph commander in the running app; orchestration is a documented next step.
 
 ## Run locally
 
