@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { RefreshCw } from "lucide-react";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { InfoTip } from "@/components/info-tip";
+import { Logo } from "@/components/logo";
 import { PatternToken } from "@/components/pattern-token";
 import { conductorGroups, decisionGrade, realCase, realCases, type Pattern } from "@/lib/cases";
 import { arrivedAgents, FLEET_TOTAL, fleetSnapshot, formatCount, inspectable } from "@/lib/fleet";
@@ -134,7 +136,9 @@ export function Dashboard() {
   if (opening) {
     return (
       <div className={`desk-opening ${playing ? "pointer-events-none" : ""}`} style={{ opacity: openingFade }}>
-        <AgentAvatar name="Guide" guide size={64} />
+        <span className="desk-opening-mark" aria-hidden>
+          <Logo variant="mark" size={36} tone="light" title="" />
+        </span>
         <h1>You supervise agents that detect fraud</h1>
         <p className="desk-lead">
           A fleet works the payments on its own.
@@ -171,8 +175,9 @@ export function Dashboard() {
             </button>
           ) : null}
         </div>
-        <button type="button" onClick={() => restartBeginning()} className="desk-restart">
-          Restart analyze
+        <button type="button" onClick={() => restartBeginning()} className="desk-restart" aria-label="Analyze">
+          <RefreshCw size={14} strokeWidth={1.6} aria-hidden />
+          Analyze
         </button>
       </div>
 
@@ -189,30 +194,28 @@ export function Dashboard() {
                 if (row.kind === "pattern") {
                   const { group } = row;
                   return (
-                    <div key={group.pattern} className="desk-cluster">
-                      <div className="desk-cluster-head">
-                        <span className="desk-pill">Repeating pattern</span>
+                    <div key={group.pattern} className="desk-twin">
+                      <p className="desk-twin-label">
+                        <span className="desk-pill">Repeating</span>
                         <span className="desk-cluster-name">
                           {group.seen.charAt(0).toUpperCase() + group.seen.slice(1)}
                         </span>
-                      </div>
-                      <div className="desk-members">
-                        {group.members.map(({ agent, review, action }) => {
-                          const mark = decisionMark(review, action);
-                          return (
-                            <Link
-                              key={agent.id}
-                              href={`/case/${agent.id}`}
-                              title={review.headline}
-                              className="desk-member desk-member-link"
-                            >
-                              <PatternToken pattern={agent.pattern} />
-                              <p className="desk-agent-text">{review.headline}</p>
-                              <StatusMark label={mark.label} urgent={mark.urgent} />
-                            </Link>
-                          );
-                        })}
-                      </div>
+                      </p>
+                      {group.members.map(({ agent, review, action }) => {
+                        const mark = decisionMark(review, action);
+                        return (
+                          <Link
+                            key={agent.id}
+                            href={`/case/${agent.id}`}
+                            title={review.headline}
+                            className="desk-row desk-row-link desk-twin-row"
+                          >
+                            <PatternToken pattern={agent.pattern} />
+                            <p className="desk-agent-text">{review.headline}</p>
+                            <StatusMark label={mark.label} urgent={mark.urgent} />
+                          </Link>
+                        );
+                      })}
                     </div>
                   );
                 }

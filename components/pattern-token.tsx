@@ -69,11 +69,12 @@ export function PatternToken({
   className,
 }: {
   pattern: Pattern;
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   className?: string;
 }) {
+  const sizeClass = size === "sm" ? "is-sm" : size === "lg" ? "is-lg" : "";
   return (
-    <span className={`desk-token ${size === "sm" ? "is-sm" : ""} ${className ?? ""}`} aria-hidden>
+    <span className={`desk-token ${sizeClass} ${className ?? ""}`.trim()} aria-hidden>
       <PatternIcon pattern={pattern} />
     </span>
   );

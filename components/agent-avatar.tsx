@@ -9,7 +9,7 @@ function GuideMark() {
       <path d="M13.5 22 16 25.8 18.5 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       <circle cx="22.8" cy="19" r="3" fill="none" stroke="currentColor" strokeWidth="1.75" />
       <path d="M20.6 17.2 18.2 14.8" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-      <circle cx="22.8" cy="19" r="1.1" fill="#f97316" />
+      <circle cx="22.8" cy="19" r="1.1" fill="#9a3412" />
     </svg>
   );
 }
@@ -26,12 +26,12 @@ function Mark({ pattern, guide }: { pattern?: Pattern; guide?: boolean }) {
         <path d="M13.6 17.8 9.4 22.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M13.1 16H7.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M13.6 14.2 9.4 9.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="23" cy="9.2" r="1.2" fill="#f97316" />
-        <circle cx="24.8" cy="16" r="1.2" fill="#f97316" />
-        <circle cx="23" cy="22.8" r="1.2" fill="#f97316" />
-        <circle cx="9" cy="22.8" r="1.2" fill="#f97316" />
-        <circle cx="7.2" cy="16" r="1.2" fill="#f97316" />
-        <circle cx="9" cy="9.2" r="1.2" fill="#f97316" />
+        <circle cx="23" cy="9.2" r="1.2" fill="#9a3412" />
+        <circle cx="24.8" cy="16" r="1.2" fill="#9a3412" />
+        <circle cx="23" cy="22.8" r="1.2" fill="#9a3412" />
+        <circle cx="9" cy="22.8" r="1.2" fill="#9a3412" />
+        <circle cx="7.2" cy="16" r="1.2" fill="#9a3412" />
+        <circle cx="9" cy="9.2" r="1.2" fill="#9a3412" />
       </svg>
     );
   }
@@ -42,7 +42,7 @@ function Mark({ pattern, guide }: { pattern?: Pattern; guide?: boolean }) {
         <path d="M6 16H14.8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M6.8 24.6C10.2 21.8 12.8 18.8 14.8 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <rect x="14.6" y="11.2" width="10.2" height="9.6" rx="2.2" fill="currentColor" />
-        <circle cx="19.7" cy="16" r="1.35" fill="#f97316" />
+        <circle cx="19.7" cy="16" r="1.35" fill="#9a3412" />
       </svg>
     );
   }
@@ -51,7 +51,7 @@ function Mark({ pattern, guide }: { pattern?: Pattern; guide?: boolean }) {
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="8.4" fill="none" stroke="currentColor" strokeWidth="2" />
         <path d="M24.4 15.2 21.6 11.6 27.2 11.6Z" fill="currentColor" />
-        <circle cx="16" cy="7.6" r="1.55" fill="#f97316" />
+        <circle cx="16" cy="7.6" r="1.55" fill="#9a3412" />
       </svg>
     );
   }
@@ -64,9 +64,9 @@ function Mark({ pattern, guide }: { pattern?: Pattern; guide?: boolean }) {
         <path d="M17.2 16C20.4 11.2 22.8 8.8 25.6 7.6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M18.2 16H26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M17.2 16C20.4 20.8 22.8 23.2 25.6 24.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="25.8" cy="7.4" r="1.25" fill="#f97316" />
-        <circle cx="26.2" cy="16" r="1.25" fill="#f97316" />
-        <circle cx="25.8" cy="24.6" r="1.25" fill="#f97316" />
+        <circle cx="25.8" cy="7.4" r="1.25" fill="#9a3412" />
+        <circle cx="26.2" cy="16" r="1.25" fill="#9a3412" />
+        <circle cx="25.8" cy="24.6" r="1.25" fill="#9a3412" />
       </svg>
     );
   }
@@ -76,8 +76,8 @@ function Mark({ pattern, guide }: { pattern?: Pattern; guide?: boolean }) {
         <circle cx="7" cy="16" r="2.1" fill="currentColor" />
         <path d="M9 16C12.2 16 13.4 9.2 16.4 9.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M9 16C12.2 16 13.4 22.8 16.4 22.8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="16.4" cy="9.2" r="1.3" fill="#f97316" />
-        <circle cx="16.4" cy="22.8" r="1.3" fill="#f97316" />
+        <circle cx="16.4" cy="9.2" r="1.3" fill="#9a3412" />
+        <circle cx="16.4" cy="22.8" r="1.3" fill="#9a3412" />
         <path d="M16.4 9.2C19.8 9.2 21.2 16 25 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M16.4 22.8C19.8 22.8 21.2 16 25 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <circle cx="25.2" cy="16" r="2.1" fill="currentColor" />
@@ -90,7 +90,7 @@ function Mark({ pattern, guide }: { pattern?: Pattern; guide?: boolean }) {
         <path d="M9.2 9.2h13.6l-1.4 4.6H10.6z" fill="currentColor" />
         <path d="M8.2 15.4h15.6l-1.4 4.6H9.6z" fill="currentColor" />
         <path d="M7.2 21.6h17.6l-1.4 4.4H8.6z" fill="currentColor" />
-        <circle cx="16" cy="11" r="1.15" fill="#f97316" />
+        <circle cx="16" cy="11" r="1.15" fill="#9a3412" />
       </svg>
     );
   }

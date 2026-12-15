@@ -27,7 +27,7 @@ function hopLabel(hop: Hop) {
   const [, month, day] = date.split("/");
   return `${money(hop.amount_paid, hop.payment_currency)}\n${MONTHS[Number(month) - 1]} ${Number(day)}, ${time}`;
 }
-const NODE_W = 248;
+const NODE_W = 220;
 const NODE_H = 60;
 const GAP = 20;
 
@@ -230,7 +230,7 @@ function KeepFitted({
   useEffect(() => {
     if (!container) return;
     const run = () => {
-      void fitView({ padding: 0.04, duration: 0 });
+      void fitView({ padding: 0.14, duration: 0 });
     };
     const frame = requestAnimationFrame(run);
     const later = window.setTimeout(run, 60);
@@ -374,8 +374,8 @@ function placeStack(hops: Hop[]) {
 }
 
 function positions(pattern: Pattern, hops: Hop[], spread = false) {
-  // Full stays a bit roomier horizontally; vertical fans pack by count so fitView does not crush type.
-  const reach = spread ? 240 : 168;
+  // Keep horizontal reach tight so fitView stays readable in Minimal and in the Full split pane.
+  const reach = spread ? 180 : 152;
   const place = new Map<string, { x: number; y: number }>();
   if (pattern === "CYCLE") {
     const order = hops.map((hop) => hop.from);
@@ -593,8 +593,9 @@ export function TraceGraph({
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         fitView
-        fitViewOptions={{ padding: 0.04 }}
-        minZoom={0.12}
+        fitViewOptions={{ padding: 0.14 }}
+        minZoom={0.2}
+        maxZoom={1.25}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}

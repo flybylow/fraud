@@ -27,6 +27,7 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fraudster.vercel.app"),
   title: "Fraudster",
   description: "Supervise a fleet of agents by the shape of the case, not the log.",
 };
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geist.variable} ${inter.variable} ${mono.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <body className="h-dvh overflow-hidden bg-[#faf9f5] text-[#141413]">
+      <body className="h-dvh overflow-hidden bg-[#1f1e1b] text-[#f5f3ee]">
         <SupervisionProvider>
           <DeskShell>{children}</DeskShell>
         </SupervisionProvider>

@@ -8,12 +8,12 @@
 body {
   font-family: var(--font-sans), sans-serif;
   scrollbar-width: thin;
-  scrollbar-color: #f97316 #e7e5e4;
+  scrollbar-color: #716c63 transparent;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #f97316 #e7e5e4;
+  scrollbar-color: #716c63 transparent;
 }
 
 *::-webkit-scrollbar {
@@ -22,17 +22,17 @@ body {
 }
 
 *::-webkit-scrollbar-track {
-  background: #e7e5e4;
+  background: transparent;
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #f97316;
-  border: 2px solid #e7e5e4;
-  border-radius: 999px;
+  background: #716c63;
+  border: 2px solid #1f1e1b;
+  border-radius: 0;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: #ea580c;
+  background: #9a958a;
 }
 
 .font-serif {
@@ -40,8 +40,8 @@ body {
 }
 
 .react-flow {
-  --xy-background-color: #f6f3ee;
-  background-color: #f6f3ee;
+  --xy-background-color: transparent;
+  background-color: transparent;
 }
 
 .react-flow__edgelabel-renderer {
@@ -71,11 +71,11 @@ body {
   }
   16% {
     transform: scale(1.2);
-    color: #f97316;
+    color: var(--br-accent, #9a3412);
   }
   74% {
     transform: scale(1.2);
-    color: #f97316;
+    color: var(--br-accent, #9a3412);
   }
   100% {
     transform: scale(1);
@@ -112,7 +112,7 @@ body {
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  color: #f97316;
+  color: var(--br-accent, #9a3412);
   animation: count-delta 1.35s ease both;
   pointer-events: none;
 }
@@ -167,28 +167,6 @@ body {
   }
 }
 
-@keyframes note-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes note-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 .handoff-first {
   animation: handoff-count 2.6s ease;
 }
@@ -209,35 +187,8 @@ body {
   animation: count-bump 0.5s ease;
 }
 
-.step-cue {
-  border-radius: 9999px;
-  padding: 0.125rem 0.5rem;
-  color: #f97316;
-  animation: step-cue 0.9s ease 2;
-}
-
-.step-cue-later {
-  animation-delay: 0.35s;
-  animation-fill-mode: both;
-}
-
 .chip-arrive-fast {
   animation: chip-arrive 0.35s ease both;
-}
-
-@keyframes step-cue {
-  0% {
-    color: #78716c;
-    background-color: transparent;
-  }
-  35% {
-    color: #f6f3ee;
-    background-color: #f97316;
-  }
-  100% {
-    color: #f97316;
-    background-color: transparent;
-  }
 }
 
 @keyframes count-bump {
@@ -246,7 +197,7 @@ body {
   }
   25% {
     transform: scale(1.15);
-    color: #f97316;
+    color: var(--br-accent, #9a3412);
   }
   100% {
     transform: scale(1);
@@ -282,10 +233,6 @@ body {
   .step-cue {
     animation: none;
   }
-
-  .step-cue {
-    color: #f97316;
-  }
 }
 
 .note-in {
@@ -294,6 +241,28 @@ body {
 
 .note-out {
   animation: note-out 0.6s ease forwards;
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes note-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 
 nextjs-portal {

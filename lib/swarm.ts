@@ -229,7 +229,7 @@ function drawMark(ctx: CanvasRenderingContext2D, pattern: Pattern, x: number, y:
     ctx.closePath();
     ctx.fill();
   }
-  ctx.fillStyle = "#f97316";
+  ctx.fillStyle = "#9a3412";
   ctx.beginPath();
   ctx.arc(pattern === "FAN-IN" ? 5 : pattern === "CYCLE" ? 0 : 8, pattern === "CYCLE" ? -7 : 0, 1.3, 0, Math.PI * 2);
   ctx.fill();

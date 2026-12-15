@@ -100,56 +100,64 @@ export function DoneList() {
           </button>
         ))}
       </div>
-      <div className="desk-done-head">
-        <span>Agent</span>
-        <span>Decision</span>
-        <span>Explanation</span>
-        <span>Filed</span>
-        <span>Status</span>
-        <span>Undo</span>
-      </div>
       {ready && listed.length === 0 ? (
         <p className="desk-done-note">
           {yours.length === 0 && samples.length === 0 ? "Nothing settled yet." : "Nothing in this filter."}
         </p>
       ) : null}
       {listed.length > 0 ? (
-        <ul className="desk-done-list">
-          {listed.map(({ agent, review, filed, status, own }) => (
-            <li key={agent.id} className="desk-done-row">
-              <Link href={`/case/${agent.id}`} aria-label={`${agent.name}. ${review.headline}`} />
-              <span className="desk-done-agent">
-                <PatternToken pattern={agent.pattern} size="sm" />
-                <span className="truncate">{agent.name}</span>
-              </span>
-              <span className="desk-done-cell truncate">
-                {decisionLine(review, own ? acted[agent.id] : settledMark(agent.id))}
-              </span>
-              <span className="desk-done-cell is-strong truncate">
-                {(own ? log.find((entry) => entry.caseId === agent.id)?.note : undefined) || review.headline}
-              </span>
-              <span className="desk-done-cell">{filed}</span>
-              <span className="desk-done-cell">{status ?? "—"}</span>
-              {own ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    withdraw(agent.id);
-                    notify("Moved back to Inspect.");
-                  }}
-                  className="desk-done-undo"
-                >
-                  Undo
-                </button>
-              ) : (
-                <span />
-              )}
-            </li>
-          ))}
-        </ul>
+        <div className="desk-done-table">
+          <div className="desk-done-head">
+            <span>Agent</span>
+            <span>Decision</span>
+            <span>Explanation</span>
+            <span>Filed</span>
+            <span>Status</span>
+            <span>Undo</span>
+          </div>
+          <ul className="desk-done-list">
+            {listed.map(({ agent, review, filed, status, own }) => (
+              <li key={agent.id} className="desk-done-row">
+                <Link href={`/case/${agent.id}`} aria-label={`${agent.name}. ${review.headline}`} />
+                <span className="desk-done-agent">
+                  <PatternToken pattern={agent.pattern} size="sm" />
+                  <span className="truncate">{agent.name}</span>
+                </span>
+                <span className="desk-done-cell truncate">
+                  {decisionLine(review, own ? acted[agent.id] : settledMark(agent.id))}
+                </span>
+                <span className="desk-done-cell is-strong truncate">
+                  {(own ? log.find((entry) => entry.caseId === agent.id)?.note : undefined) || review.headline}
+                </span>
+                <span className="desk-done-cell">{filed}</span>
+                <span className="desk-done-cell">{status ?? "—"}</span>
+                {own ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      withdraw(agent.id);
+                      notify("Moved back to Inspect.");
+                    }}
+                    className="desk-done-undo"
+                  >
+                    Undo
+                  </button>
+                ) : (
+                  <span />
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
       {settled !== null && settled > 0 ? (
-        <p className="desk-done-note">{formatCount(settled)} more settled on their own.</p>
+        <p className="desk-done-note">
+          {formatCount(settled)} more settled{" "}
+          <Link href="/done" className="desk-done-note-link">
+            on their own
+          </Link>
+          .
+        </p>
       ) : null}
     </div>
   );

@@ -90,6 +90,35 @@ function Reason({ text }: { text: string }) {
   );
 }
 
+function ViewToggle({
+  shown,
+  onChange,
+}: {
+  shown: "graph" | "note";
+  onChange: (value: "graph" | "note") => void;
+}) {
+  return (
+    <div className="desk-view-toggle" role="group" aria-label="What is shown">
+      {(
+        [
+          ["graph", "Minimal"],
+          ["note", "Full"],
+        ] as const
+      ).map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={shown === value}
+          onClick={() => onChange(value)}
+          className={shown === value ? "is-active" : undefined}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function SentNote({ item }: { item: RealCase }) {
   const found = patternFound(item.pattern);
   const account = accountBrief(item);
@@ -131,7 +160,7 @@ function catchCopy(item: RealCase, action: AuditAction) {
     return {
       lead: "Planted on purpose. You missed it.",
       detail:
-        "The clear is wrong. One account paid nine others, in seven currencies. That split should be reported. Undo, then Report it.",
+        "The clear is wrong. One account paid nine others, in seven currencies. That split should be reported.",
     };
   }
   if (grade === "caught") return { lead: "Planted on purpose. You caught it." };
@@ -140,14 +169,13 @@ function catchCopy(item: RealCase, action: AuditAction) {
 }
 
 export function CaseView({ item }: { item: RealCase }) {
-  const { acted, log, record, withdraw, ready, notify, progress } = useSupervision();
+  const { acted, log, record, withdraw, ready, notify, progress, cueId, cue } = useSupervision();
   const [shown, setShown] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [note, setNote] = useState("");
   const [asking, setAsking] = useState(false);
   const [lit, setLit] = useState(false);
   const [shownPanel, setShownPanel] = useState<"graph" | "note">("graph");
-  const [stepCue, setStepCue] = useState(false);
   const [reading, setReading] = useState<LiveReading | null>(() =>
     isLiveRead(item.id) ? null : preparedReading(item),
   );
@@ -232,6 +260,10 @@ export function CaseView({ item }: { item: RealCase }) {
     setPlaying(false);
   }
 
+  useEffect(() => {
+    if (cueId === item.id) cue(null);
+  }, [cueId, cue, item.id]);
+
   function act(action: AuditAction) {
     record({
       caseId: item.id,
@@ -242,15 +274,20 @@ export function CaseView({ item }: { item: RealCase }) {
     });
     setAsking(false);
     setNote("");
-    if (action !== "redirect") setStepCue(true);
+    if (action !== "redirect") {
+      const nextId = nextAgent?.id ?? previousAgent?.id ?? null;
+      cue(nextId);
+    }
     notify("Moved into Done.");
   }
 
   function undo() {
-    setStepCue(false);
     withdraw(item.id);
     notify("Moved back to Inspect.");
   }
+
+  const cueNext = Boolean(cueId && nextAgent && cueId === nextAgent.id);
+  const cuePrev = Boolean(cueId && previousAgent && cueId === previousAgent.id);
 
   const clearPrimary = proposed === "clear";
   const reportPrimary = proposed === "file SAR";
@@ -259,7 +296,7 @@ export function CaseView({ item }: { item: RealCase }) {
     <div className="desk-case">
       <aside className="desk-case-aside">
         <div className="desk-case-agent">
-          <PatternToken pattern={item.pattern} />
+          <PatternToken pattern={item.pattern} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="desk-case-agent-line">
               <h1 className="truncate">{agentName}</h1>
@@ -268,7 +305,7 @@ export function CaseView({ item }: { item: RealCase }) {
                   <Link
                     href={`/case/${previousAgent.id}`}
                     aria-label="Previous agent"
-                    className={`desk-case-arrow ${stepCue ? `step-cue${nextAgent ? " step-cue-later" : ""}` : ""}`}
+                    className={`desk-case-arrow${cuePrev ? ` step-cue${cueNext ? " step-cue-later" : ""}` : ""}`}
                   >
                     <ChevronLeft size={18} strokeWidth={1.6} aria-hidden />
                   </Link>
@@ -281,7 +318,7 @@ export function CaseView({ item }: { item: RealCase }) {
                   <Link
                     href={`/case/${nextAgent.id}`}
                     aria-label="Next agent"
-                    className={`desk-case-arrow ${stepCue ? "step-cue" : ""}`}
+                    className={`desk-case-arrow${cueNext ? " step-cue" : ""}`}
                   >
                     <ChevronRight size={18} strokeWidth={1.6} aria-hidden />
                   </Link>
@@ -428,51 +465,37 @@ export function CaseView({ item }: { item: RealCase }) {
 
       <div className="desk-case-stage">
         <p className="desk-case-narrow">Best on a wider screen. The graph needs room.</p>
-        {live ? (
-          <div className="desk-view-toggle" role="group" aria-label="What is shown">
-            {(
-              [
-                ["graph", "Minimal"],
-                ["note", "Full"],
-              ] as const
-            ).map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={shownPanel === value}
-                onClick={() => setShownPanel(value)}
-                className={shownPanel === value ? "is-active" : undefined}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        ) : null}
         {live && shownPanel === "note" ? (
           <div className="desk-graph-plane desk-graph-full">
-            <TraceGraph
-              pattern={item.pattern}
-              hops={item.trace}
-              shown={item.trace.length}
-              emphasizeLatest={false}
-              full
-              subject={account.account}
-              className="desk-graph-shell"
-            />
+            <ViewToggle shown={shownPanel} onChange={setShownPanel} />
+            <div className="desk-graph-host">
+              <TraceGraph
+                pattern={item.pattern}
+                hops={item.trace}
+                shown={item.trace.length}
+                emphasizeLatest={false}
+                full
+                subject={account.account}
+                className="desk-graph-shell"
+              />
+            </div>
             <SentNote item={item} />
           </div>
         ) : (
           <div className="desk-graph-plane">
-            <TraceGraph
-              pattern={item.pattern}
-              hops={item.trace}
-              shown={shown}
-              emphasizeLatest={playing}
-              highlight={lit}
-              full
-              subject={account.account}
-              className="desk-graph-shell"
-            />
+            <div className="desk-graph-host">
+              {live ? <ViewToggle shown={shownPanel} onChange={setShownPanel} /> : null}
+              <TraceGraph
+                pattern={item.pattern}
+                hops={item.trace}
+                shown={shown}
+                emphasizeLatest={playing}
+                highlight={lit}
+                full
+                subject={account.account}
+                className="desk-graph-shell"
+              />
+            </div>
           </div>
         )}
         {live && shownPanel === "note" ? null : (

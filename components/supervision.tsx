@@ -40,9 +40,12 @@ type Store = Audit & {
   playing: boolean;
   finished: number;
   notice: Notice | null;
+  /** Next open case to visit after a decision; drives the accent circle cue in nav + arrows. */
+  cueId: string | null;
   record: (entry: Omit<AuditEntry, "id" | "at">) => void;
   withdraw: (caseId: string) => void;
   notify: (message: string) => void;
+  cue: (caseId: string | null) => void;
   start: (origin?: InkOrigin) => void;
   pause: () => void;
   finish: () => void;
@@ -116,6 +119,7 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
   const [audit, setAudit] = useState<Audit | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [cueId, setCueId] = useState<string | null>(null);
   const [finished, setFinished] = useState(0);
   const [drifting, setDrifting] = useState(false);
 
@@ -165,7 +169,9 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
       playing: run?.playing ?? false,
       finished,
       notice,
+      cueId,
       setDrifting,
+      cue: (caseId) => setCueId(caseId),
       start: (origin?: InkOrigin) => {
         if (isInkOrigin(origin)) inkOrigin = origin;
         setRun((previous) => {
@@ -196,6 +202,7 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
         });
       },
       withdraw: (caseId) => {
+        setCueId(null);
         setAudit((previous) => {
           const base = previous ?? EMPTY;
           const acted = { ...base.acted };
@@ -207,7 +214,7 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
         });
       },
     };
-  }, [audit, finished, notice, run]);
+  }, [audit, cueId, finished, notice, run]);
 
   return <SupervisionContext.Provider value={store}>{children}</SupervisionContext.Provider>;
 }

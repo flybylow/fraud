@@ -46,7 +46,7 @@ function stepTarget(open: { id: string }[], currentId: string | null, direction:
  * Mounted once from DeskShell — pages must not draw their own bar.
  */
 export function DeskTopNav() {
-  const { acted, ready, progress, playing, pause, finished, setDrifting } = useSupervision();
+  const { acted, ready, progress, playing, pause, finished, setDrifting, cueId, cue } = useSupervision();
   const pathname = usePathname();
   const router = useRouter();
   const onRunning = pathname === "/running";
@@ -183,13 +183,18 @@ export function DeskTopNav() {
                   type="button"
                   aria-label={`${agent.name}, ${agent.pattern.toLowerCase().replace("-", " ")}, review`}
                   aria-current={agent.id === currentId ? "true" : undefined}
-                  onClick={() => router.push(`/case/${agent.id}`)}
+                  onClick={() => {
+                    if (cueId === agent.id) cue(null);
+                    router.push(`/case/${agent.id}`);
+                  }}
                   onAnimationEnd={() => {
                     if (agent.id === ghostId) setGhostId(null);
                   }}
                   className={`desk-slot-btn ${agent.id === currentId ? "is-active" : ""} ${
                     agent.id === ghostId ? "chip-leave" : ""
-                  } ${agent.id === arrivedId ? (move === "arrival" ? "chip-arrive-fast" : "chip-arrive") : ""}`}
+                  } ${agent.id === arrivedId ? (move === "arrival" ? "chip-arrive-fast" : "chip-arrive") : ""} ${
+                    cueId === agent.id ? "step-cue" : ""
+                  }`}
                 >
                   <PatternIcon pattern={agent.pattern} />
                 </button>

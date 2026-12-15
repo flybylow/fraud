@@ -4,40 +4,23 @@ import { restartBeginning, restartDefault } from "@/components/supervision";
 
 export function PresetsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
-    <div className={`fixed inset-0 z-30 ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+    <div className={`desk-presets ${open ? "is-open" : ""}`} aria-hidden={!open}>
       <button
         type="button"
         aria-label="Close presets"
-        className={`absolute inset-0 bg-stone-900/20 transition-opacity ${open ? "opacity-100" : "opacity-0"}`}
+        className="desk-presets-scrim"
         onClick={onClose}
         tabIndex={open ? 0 : -1}
       />
-      <aside
-        inert={!open}
-        className={`absolute top-0 right-0 flex h-full w-72 flex-col border-l border-stone-200 bg-[#f6f3ee] px-5 py-6 shadow-lg transition-transform duration-200 ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Presets</p>
-        <button
-          type="button"
-          onClick={() => restartBeginning()}
-          className="mt-4 rounded-md border border-stone-300 bg-white px-3 py-3 text-left"
-        >
-          <span className="block text-sm text-stone-900">Beginning</span>
-          <span className="mt-1 block text-xs leading-5 text-stone-500">
-            Nothing has started.
-          </span>
+      <aside inert={!open} className="desk-presets-panel">
+        <p className="desk-presets-eyebrow">Presets</p>
+        <button type="button" onClick={() => restartBeginning()} className="desk-presets-item">
+          <span className="desk-presets-title">Beginning</span>
+          <span className="desk-presets-copy">Nothing has started.</span>
         </button>
-        <button
-          type="button"
-          onClick={() => restartDefault()}
-          className="mt-2 rounded-md border border-stone-300 bg-white px-3 py-3 text-left"
-        >
-          <span className="block text-sm text-stone-900">Default start</span>
-          <span className="mt-1 block text-xs leading-5 text-stone-500">
-            The desk, before any clicks.
-          </span>
+        <button type="button" onClick={() => restartDefault()} className="desk-presets-item">
+          <span className="desk-presets-title">Default start</span>
+          <span className="desk-presets-copy">The desk, before any clicks.</span>
         </button>
       </aside>
     </div>

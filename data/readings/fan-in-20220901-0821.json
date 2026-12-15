@@ -1,4 +1,4 @@
 {
   "proposed": "file SAR",
-  "reason": "Fan-in pattern with ten diverse entities paying one account; final payment is exceptionally large, suggesting possible structuring or layering in money laundering scheme."
+  "reason": "Fan-in pattern with ten diverse entities paying one account, including one unusually large payment of 11.8M dollars."
 }

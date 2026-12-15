@@ -30,7 +30,7 @@ export function Snackbar() {
           phase === "in" ? "note-in" : "note-out"
         }`}
       >
-        <span className="h-3.5 w-1 shrink-0 bg-[#f97316]" aria-hidden />
+        <span className="h-3.5 w-1 shrink-0 bg-[#9a3412]" aria-hidden />
         <span className="font-serif text-base leading-snug text-stone-900">{text}</span>
       </p>
     </div>
