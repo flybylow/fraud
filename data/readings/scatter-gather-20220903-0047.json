@@ -1,4 +1,4 @@
 {
   "proposed": "file SAR",
-  "reason": "Scatter-gather pattern with funds splitting then reconverging to single account suggests layering or value transfer obfuscation."
+  "reason": "Scatter-gather pattern with funds splitting then reconverging to single account suggests layering."
 }

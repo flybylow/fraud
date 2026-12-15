@@ -1,4 +1,4 @@
 {
   "proposed": "file SAR",
-  "reason": "Fan-in pattern with ten diverse entities paying one account, including one unusually large payment of 11.8M dollars."
+  "reason": "Fan-in pattern with ten unrelated entities from multiple banks and countries sending varying amounts to single account, including one anomalously large payment."
 }

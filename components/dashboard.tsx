@@ -6,7 +6,7 @@ import { AgentAvatar } from "@/components/agent-avatar";
 import { InfoTip } from "@/components/info-tip";
 import { Logo } from "@/components/logo";
 import { PatternToken } from "@/components/pattern-token";
-import { conductorGroups, decisionGrade, realCase, realCases, type Pattern } from "@/lib/cases";
+import { decisionGrade, realCase, realCases, repeatingPatternGroups, type Pattern } from "@/lib/cases";
 import { arrivedAgents, FLEET_TOTAL, fleetSnapshot, formatCount, inspectable } from "@/lib/fleet";
 import { restartBeginning, useSupervision, type AuditAction } from "@/components/supervision";
 
@@ -78,7 +78,7 @@ export function Dashboard() {
   const present = new Set(arrivedAgents(progress).map((agent) => agent.id));
   const open = ready ? fleetSnapshot(progress, acted, settled).waiting : null;
   const groups = ready
-    ? conductorGroups().flatMap((group) => {
+    ? repeatingPatternGroups().flatMap((group) => {
         const members = group.items.flatMap((review) => {
           const agent = inspectable.find((item) => item.id === review.id);
           if (!agent || !present.has(agent.id)) return [];
@@ -140,11 +140,7 @@ export function Dashboard() {
           <Logo variant="mark" size={36} tone="light" title="" />
         </span>
         <h1>You supervise agents that detect fraud</h1>
-        <p className="desk-lead">
-          A fleet works the payments on its own.
-          <br />
-          Some agent proposals are wrong, people can correct them.
-        </p>
+        <p className="desk-lead">A fleet works the payments on its own.</p>
         <p className="desk-records">{formatCount(FLEET_TOTAL)} records.</p>
         <button
           type="button"
@@ -236,8 +232,8 @@ export function Dashboard() {
           )}
         </section>
 
-        <aside className="desk-stats" aria-label="Your statistics">
-          <p className="desk-eyebrow">Your statistics</p>
+        <aside className="desk-stats" aria-label="Your stats">
+          <p className="desk-eyebrow">Your stats</p>
           <div className="desk-stat">
             <p className="desk-stat-key">
               <Link href="/done?filter=caught">

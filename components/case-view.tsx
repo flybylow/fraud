@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CaseTimeline } from "@/components/case-timeline";
-import { InfoTip } from "@/components/info-tip";
 import { PatternToken } from "@/components/pattern-token";
 import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
@@ -165,7 +164,7 @@ function catchCopy(item: RealCase, action: AuditAction) {
   }
   if (grade === "caught") return { lead: "Planted on purpose. You caught it." };
   if (grade === "missed") return { lead: "Planted on purpose. You missed it." };
-  return { lead: "This one was straight." };
+  return null;
 }
 
 export function CaseView({ item }: { item: RealCase }) {
@@ -334,9 +333,6 @@ export function CaseView({ item }: { item: RealCase }) {
                 <span className="label">Detected </span>
                 <span>a {found.name.toLowerCase()}</span>
               </p>
-              <InfoTip label={`What is a ${found.name.toLowerCase()}?`} tipClassName="left-auto right-0">
-                {found.seen}.
-              </InfoTip>
             </div>
           </div>
         </div>
@@ -376,13 +372,25 @@ export function CaseView({ item }: { item: RealCase }) {
               <p className="desk-finding" style={{ cursor: "default" }}>
                 {selectionMade(item, prior)}
               </p>
-              <p className={`desk-case-verdict ${decisionGrade(item, prior) ? "is-planted" : ""}`}>{reveal?.lead}</p>
+              {reveal?.lead ? (
+                <p className={`desk-case-verdict ${decisionGrade(item, prior) ? "is-planted" : ""}`}>{reveal.lead}</p>
+              ) : null}
               {reveal?.detail ? <p className="desk-card-body">{reveal.detail}</p> : null}
               {returnNote ? <p className="desk-card-body">{returnNote}</p> : null}
               {ready && own ? (
-                <button type="button" onClick={undo} className="desk-return">
-                  Undo
-                </button>
+                <div className="desk-case-after">
+                  <button type="button" onClick={undo} className="desk-return">
+                    Undo
+                  </button>
+                  {nextAgent ? (
+                    <Link
+                      href={`/case/${nextAgent.id}`}
+                      className={`desk-btn desk-btn-fill desk-case-next${cueNext ? " step-cue" : ""}`}
+                    >
+                      Next agent
+                    </Link>
+                  ) : null}
+                </div>
               ) : null}
             </div>
           ) : waitingOnReading ? null : (

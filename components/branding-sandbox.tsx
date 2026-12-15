@@ -244,8 +244,8 @@ export function BrandingSandbox() {
             </div>
           </section>
 
-          <aside className="branding-stats" aria-label="Your statistics">
-            <p className="branding-eyebrow">Your statistics</p>
+          <aside className="branding-stats" aria-label="Your stats">
+            <p className="branding-eyebrow">Your stats</p>
             <div className="branding-stat">
               <p className="branding-stat-key">
                 <a href="#caught">Caught (0)</a>

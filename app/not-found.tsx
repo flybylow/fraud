@@ -1,14 +1,28 @@
+"use client";
+
 import Link from "next/link";
-import { AgentAvatar } from "@/components/agent-avatar";
+import { Logo } from "@/components/logo";
+import { useTheme } from "@/components/theme";
 
 export default function NotFound() {
+  const { theme } = useTheme();
+  const dark = theme === "dark";
+
   return (
-    <div className="flex h-full items-center justify-center px-6">
-      <div className="flex max-w-sm flex-col items-center text-center">
-        <AgentAvatar name="Guide" guide size={64} />
-        <h1 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-stone-900">This page is not on the desk.</h1>
-        <p className="mt-3 text-sm leading-5 text-stone-500">The cases are on the home page.</p>
-        <Link href="/" className="mt-6 text-sm text-stone-900 underline decoration-stone-300 underline-offset-2">
+    <div className="desk-page desk-not-found">
+      <div className="desk-not-found-inner">
+        {dark ? (
+          <span className="desk-not-found-mark" aria-hidden>
+            <Logo variant="mark" size={48} tone="dark" title="" />
+          </span>
+        ) : (
+          <span className="desk-opening-mark" aria-hidden>
+            <Logo variant="mark" size={36} tone="light" title="" />
+          </span>
+        )}
+        <h1 className="desk-headline">This page is not on the desk.</h1>
+        <p className="desk-page-lead">The cases are on the home page.</p>
+        <Link href="/" className="desk-not-found-link">
           Back to the desk
         </Link>
       </div>

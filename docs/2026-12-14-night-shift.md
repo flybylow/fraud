@@ -7,7 +7,7 @@ Concept, 2026-12-14, from [Concept — The Night Shift](https://app.notion.com/p
 The agents are the detective squad. You are the chief on the night shift. Every flagged case walks in as a crook.
 
 - The chief is the only person. The screen does not put a person mark on an agent. Book them, let them go, or send one back still map to Report it, Clear, and Return to the agent. The buttons stay in those plain words.
-- A pattern group is one agent. We do not call it the conductor. The cases under it are sub-agents. The group has one drawing, and every sub-agent in it uses that same drawing. Fan-out is one Octopus, not a new face per agent.
+- A pattern group is one agent. We do not call it the conductor. The cases under it are sub-agents. The group has one drawing, and every sub-agent in it uses that same drawing. Fan-out is one Octopus, not a new face per agent. In code, open cases that share an IBM pattern are `repeatingPatternGroups()` (not a live conductor). See [2026-12-15-exception-desk-naming.md](2026-12-15-exception-desk-naming.md).
 - The squad is about 100 detectives in the concept. The screen's fleet is a count of 240,000. Each sub-agent works one case and brings back one plain finding.
 
 ## The disguise is the data

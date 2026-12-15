@@ -151,13 +151,7 @@ export function DoneList() {
         </div>
       ) : null}
       {settled !== null && settled > 0 ? (
-        <p className="desk-done-note">
-          {formatCount(settled)} more settled{" "}
-          <Link href="/done" className="desk-done-note-link">
-            on their own
-          </Link>
-          .
-        </p>
+        <p className="desk-done-note">{formatCount(settled)} more settled on their own.</p>
       ) : null}
     </div>
   );

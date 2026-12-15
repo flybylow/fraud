@@ -8,7 +8,7 @@ TypeScript from the first file. Next.js (React) with Node route handlers in one 
 
 Plain JavaScript was considered and rejected. TypeScript is easier to keep straight once the case, agent, and graph types show up, and it is still a designer-shipped prototype rather than an engineering sample.
 
-The PRD now starts smaller than a precomputed fleet of 100. v1 is two Claude sub-agents plus one LangGraph commander, both cases run live. The data for those cases is a slice of HI-Small, described in [2026-12-14-ibm-aml-data.md](2026-12-14-ibm-aml-data.md). Scaling the fleet to 100+ is later.
+The PRD now starts smaller than a precomputed fleet of 100. The original v1 sketch was two Claude sub-agents plus one LangGraph commander. As of 2026-12-15 the desk ships without that commander wired; see [2026-12-15-exception-desk-naming.md](2026-12-15-exception-desk-naming.md). The data is a slice of HI-Small, described in [2026-12-14-ibm-aml-data.md](2026-12-14-ibm-aml-data.md). Scaling the live fleet is later.
 
 ## Graph view
 

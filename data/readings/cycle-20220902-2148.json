@@ -1,4 +1,4 @@
 {
   "proposed": "file SAR",
-  "reason": "Cycle pattern detected: funds left originating corporation and returned after passing through multiple entities across four currencies, suggesting potential money laundering or value transfer disguise."
+  "reason": "Cycle detected with money returning to originating corporation after passing through multiple jurisdictions and currency conversions, suggesting potential layering."
 }

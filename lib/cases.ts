@@ -292,7 +292,8 @@ export function patternFound(pattern: RealCase["pattern"]) {
   return { name: SHAPE_NAME[pattern], seen: seen.charAt(0).toUpperCase() + seen.slice(1) };
 }
 
-export function conductorGroups() {
+/** Open cases that share an IBM pattern (2+) sit together as a Repeating twin on Inspect. */
+export function repeatingPatternGroups() {
   const by = new Map<RealCase["pattern"], RealCase[]>();
   for (const item of realCases) {
     const list = by.get(item.pattern) ?? [];
