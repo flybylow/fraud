@@ -10,6 +10,11 @@ export function cachedReading(id: string) {
   return saved.get(id);
 }
 
+export function forgetReading(id: string) {
+  saved.delete(id);
+  inflight.delete(id);
+}
+
 export function loadReading(id: string) {
   const hit = saved.get(id);
   if (hit) return Promise.resolve(hit);

@@ -35,12 +35,12 @@ function statusLabel(item: RealCase, action: AuditAction) {
 }
 
 export function DoneList() {
-  const { acted, log, ready, progress, withdraw, notify } = useSupervision();
+  const { acted, log, ready, progress, withdraw, notify, finished } = useSupervision();
   const router = useRouter();
   const params = useSearchParams();
   const filter = filterFromParam(params.get("filter"));
   const yours = ready ? inspectable.filter((agent) => acted[agent.id]) : [];
-  const doneCount = ready ? fleetSnapshot(progress, acted).done : null;
+  const doneCount = ready ? fleetSnapshot(progress, acted, finished).done : null;
   const samples = doneCount !== null && doneCount > settledAgents.length ? settledAgents : [];
   const settled = doneCount === null ? null : doneCount - yours.length - samples.length;
   const sampleRows = samples.flatMap((agent) => {
@@ -79,7 +79,7 @@ export function DoneList() {
               router.replace(value ? `/done?filter=${value}` : "/done");
             }}
             className={`rounded-full px-2.5 py-1 text-xs ${
-              filter === item ? "bg-stone-900 text-stone-50" : "text-stone-500 hover:text-stone-900"
+              filter === item ? "bg-[#f97316] text-stone-50" : "text-stone-500 hover:text-stone-900"
             }`}
           >
             {item}
@@ -134,7 +134,7 @@ export function DoneList() {
         ))}
       </ul>
       {settled !== null && settled > 0 ? (
-        <p className="mt-6 text-sm text-stone-500">{formatCount(settled)} more settled on their own (demo: not shown in this list).</p>
+        <p className="mt-6 text-sm text-stone-500">{formatCount(settled)} more settled on their own.</p>
       ) : null}
     </div>
   );

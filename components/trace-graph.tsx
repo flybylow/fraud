@@ -6,6 +6,7 @@ import type { Hop, Pattern } from "@/lib/cases";
 import {
   Background,
   BaseEdge,
+  Controls,
   Handle,
   MarkerType,
   Position,
@@ -40,7 +41,7 @@ function PartyNode({ data }: NodeProps<Node<PartyData>>) {
       style={{ width: NODE_W, height: NODE_H }}
       className={`group flex flex-col justify-center rounded-md border px-3 shadow-sm ${
         data.marked
-          ? "border-[#9a3412] bg-white text-stone-900"
+          ? "border-[#f97316] bg-white text-stone-900"
           : data.seen
             ? "border-stone-800 bg-white text-stone-900"
             : "border-stone-300 bg-stone-100 text-stone-400"
@@ -54,7 +55,7 @@ function PartyNode({ data }: NodeProps<Node<PartyData>>) {
         {data.bank}
       </div>
       {data.full ? <div className="mt-1 truncate text-[11px] leading-tight text-stone-500">{data.entity}</div> : null}
-      {!data.full && data.amount ? <div className="mt-1 truncate text-[12px] leading-tight text-[#9a3412]">{data.amount}</div> : null}
+      {!data.full && data.amount ? <div className="mt-1 truncate text-[12px] leading-tight text-[#f97316]">{data.amount}</div> : null}
       {!data.full ? (
         <div className="mt-1 truncate text-[11px] leading-tight opacity-0 group-hover:opacity-100">{data.entity}</div>
       ) : null}
@@ -103,19 +104,23 @@ function EdgeCaption({
   const [amount, when] = text.split("\n");
   const chars = Math.max(amount.length, (when ?? "").length, 1);
   const room = Math.max(span, 1) * zoom;
-  const visual = Math.min(9, (room * 0.88) / (chars * 0.56));
-  const nudge = (visual * 0.85) / zoom;
+  const visual = Math.min(6, (room * 0.6) / (chars * 0.72));
+  const nudge = (visual * 1.15) / zoom;
+  const pad = 2 / zoom;
+  const gap = 3 / zoom;
   return (
     <EdgeLabelRenderer>
       <div
         style={{
-          transform: `translate(-50%, -50%) translate(${x + nx * nudge}px, ${y + ny * nudge}px)`,
+          transform: `translate(${x + nx * (nudge + gap)}px, ${y + ny * (nudge + gap)}px) translate(-50%, -100%)`,
           fontSize: visual / zoom,
+          padding: `${pad}px ${pad * 1.5}px`,
+          zIndex: 10,
         }}
-        className="nodrag nopan pointer-events-none absolute text-center leading-none whitespace-nowrap text-[#9a3412]"
+        className="nodrag nopan pointer-events-none absolute rounded-sm bg-white text-center leading-tight whitespace-nowrap text-[#f97316] shadow-sm"
       >
         <div className="font-medium">{amount}</div>
-        {when ? <div className="mt-px">{when}</div> : null}
+        {when ? <div className="mt-px opacity-90">{when}</div> : null}
       </div>
     </EdgeLabelRenderer>
   );
@@ -503,7 +508,7 @@ export function TraceGraph({
     const maxX = Math.max(...points.map((point) => point.x));
     const minY = Math.min(...points.map((point) => point.y));
     const maxY = Math.max(...points.map((point) => point.y));
-    const margin = 140;
+    const margin = 48;
     const pad = { bank: "", entity: "", seen: false, marked: false };
     nodes.push(
       {
@@ -552,7 +557,7 @@ export function TraceGraph({
     const lane = back ? (above ? topLane++ : bottomLane++) : 0;
     const exit = cycleCenter && from && to ? sideFacing(from, to, cycleCenter.cx, cycleCenter.cy) : null;
     const entry = cycleCenter && from && to ? sideFacing(to, from, cycleCenter.cx, cycleCenter.cy) : null;
-    const stroke = marked || latest ? "#9a3412" : visible ? "#44403c" : "#d6d3d1";
+    const stroke = marked || latest ? "#f97316" : visible ? "#44403c" : "#d6d3d1";
     return {
       id: `${hop.from.account}-${hop.to.account}-${index}`,
       source: hop.from.account,
@@ -583,18 +588,26 @@ export function TraceGraph({
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         fitView
-        fitViewOptions={{ padding: "8%" }}
+        fitViewOptions={{ padding: "4%" }}
         minZoom={0.05}
-        proOptions={{ hideAttribution: true }}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}
         panOnDrag
         zoomOnScroll
+        proOptions={{ hideAttribution: true }}
         style={{ background: "#f6f3ee" }}
       >
         <KeepFitted container={container} revision={shown} />
         <Background color="#e7e5e4" gap={18} />
+        <Controls
+          position="bottom-right"
+          showZoom
+          showFitView={false}
+          showInteractive={false}
+          aria-label="Graph zoom"
+          className="fraudster-zoom"
+        />
       </ReactFlow>
     </div>
   );

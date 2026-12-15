@@ -10,16 +10,23 @@ export async function POST(request: Request) {
   const item = realCase(id);
   if (!item) return Response.json({ error: "This case is not read live." }, { status: 404 });
 
-  const hit = cache.get(id);
+  const key = `pattern:${id}`;
+  const hit = cache.get(key);
   const pending = hit ?? readCase(item);
-  if (!hit) cache.set(id, pending);
+  if (!hit) cache.set(key, pending);
   try {
     const reading = await pending;
     return Response.json(reading, { headers: { "x-read-cache": hit ? "hit" : "miss" } });
   } catch {
-    cache.delete(id);
+    cache.delete(key);
     return Response.json({ error: "The reading did not come back." }, { status: 502 });
   }
+}
+
+function oneSentence(reason: string) {
+  const cleaned = reason.trim().replace(/\s+/g, " ");
+  const end = cleaned.search(/[.!?](?=\s|$)/);
+  return end === -1 ? cleaned : cleaned.slice(0, end + 1);
 }
 
 async function readCase(item: RealCase): Promise<LiveReading> {
@@ -35,9 +42,9 @@ async function readCase(item: RealCase): Promise<LiveReading> {
     },
     body: JSON.stringify({
       model: "claude-haiku-4-5",
-      max_tokens: 180,
+      max_tokens: 120,
       system:
-        'You see the same case a person sees: the headline, the pattern, the account, the other payments in those days, and every payment on the graph. Reply with JSON only, no markdown: {"proposed":"file SAR" or "clear","reason":"one short sentence"}. Use file SAR when the way the money moved should be reported. Use clear when it should not. Conclude from the whole case. The reason is plain, one sentence, and names no account number.',
+        'You see the same case a person sees: the headline, the pattern, the account, the other payments in those days, and every payment on the graph. Reply with JSON only, no markdown: {"proposed":"file SAR" or "clear","reason":"one short sentence"}. Use file SAR when the way the money moved should be reported. Use clear when it should not. Conclude from the whole case. The reason is one short sentence, about twenty words. Name the pattern that was found, such as a fan-in or a cycle, and name no account number.',
       messages: [{ role: "user", content: brief }],
     }),
   });
@@ -49,7 +56,7 @@ async function readCase(item: RealCase): Promise<LiveReading> {
   if (start < 0 || end <= start) throw new Error("The reading did not come back.");
   const parsed = JSON.parse(text.slice(start, end + 1)) as Partial<LiveReading>;
   if (parsed.proposed !== "file SAR" && parsed.proposed !== "clear") throw new Error("The reading did not come back.");
-  const reason = parsed.reason?.trim().replace(/\s+/g, " ");
+  const reason = oneSentence(parsed.reason ?? "");
   if (!reason) throw new Error("The reading did not come back.");
-  return { proposed: parsed.proposed, reason: reason.slice(0, 280) };
+  return { proposed: parsed.proposed, reason };
 }

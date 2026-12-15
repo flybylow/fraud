@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { DRIFT_MS, RUNNING_FLOOR, STILL_RUNNING } from "@/lib/fleet";
 
 export type AuditAction = "approve" | "redirect" | "dismiss" | "file" | "clear";
 
@@ -37,6 +38,7 @@ type Store = Audit & {
   ready: boolean;
   progress: number;
   playing: boolean;
+  finished: number;
   notice: Notice | null;
   record: (entry: Omit<AuditEntry, "id" | "at">) => void;
   withdraw: (caseId: string) => void;
@@ -44,11 +46,13 @@ type Store = Audit & {
   start: (origin?: InkOrigin) => void;
   pause: () => void;
   finish: () => void;
+  setDrifting: (value: boolean) => void;
 };
 
 const EMPTY: Audit = { acted: {}, log: [] };
 const DESK: Run = { progress: 1, playing: false };
-export const RUN_MS = 14_000;
+const BEGINNING: Run = { progress: 0, playing: false };
+export const RUN_MS = 3_500;
 export const TICK_MS = 150;
 
 export type InkOrigin = { x: number; y: number; w: number; h: number };
@@ -85,12 +89,12 @@ function readAudit(): Audit {
 function readRun(): Run {
   try {
     const raw = sessionStorage.getItem(RUN_KEY);
-    if (!raw) return DESK;
+    if (!raw) return BEGINNING;
     const saved = JSON.parse(raw) as Run;
-    if (typeof saved.progress !== "number") return DESK;
+    if (typeof saved.progress !== "number") return BEGINNING;
     return { progress: Math.min(1, Math.max(0, saved.progress)), playing: Boolean(saved.playing) };
   } catch {
-    return DESK;
+    return BEGINNING;
   }
 }
 
@@ -104,7 +108,7 @@ export function restartDefault() {
 export function restartBeginning() {
   leaving = true;
   sessionStorage.setItem(STORAGE_KEY, JSON.stringify(EMPTY));
-  sessionStorage.setItem(RUN_KEY, JSON.stringify({ progress: 0, playing: false }));
+  sessionStorage.setItem(RUN_KEY, JSON.stringify(BEGINNING));
   window.location.assign("/");
 }
 
@@ -112,6 +116,8 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
   const [audit, setAudit] = useState<Audit | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [finished, setFinished] = useState(0);
+  const [drifting, setDrifting] = useState(false);
 
   useEffect(() => {
     setAudit(readAudit());
@@ -140,14 +146,26 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(timer);
   }, [run?.playing]);
 
+  useEffect(() => {
+    if (!drifting || !run || run.progress < 1) return;
+    const ceiling = STILL_RUNNING - RUNNING_FLOOR;
+    const timer = window.setInterval(() => {
+      setFinished((value) => Math.min(ceiling, value + 1));
+    }, DRIFT_MS);
+    return () => window.clearInterval(timer);
+  }, [drifting, run, run?.progress]);
+
   const store = useMemo<Store>(() => {
     const current = audit ?? EMPTY;
+    const progress = run?.progress ?? 1;
     return {
       ...current,
       ready: audit !== null && run !== null,
-      progress: run?.progress ?? 1,
+      progress,
       playing: run?.playing ?? false,
+      finished,
       notice,
+      setDrifting,
       start: (origin?: InkOrigin) => {
         if (isInkOrigin(origin)) inkOrigin = origin;
         setRun((previous) => {
@@ -189,7 +207,7 @@ export function SupervisionProvider({ children }: { children: ReactNode }) {
         });
       },
     };
-  }, [audit, notice, run]);
+  }, [audit, finished, notice, run]);
 
   return <SupervisionContext.Provider value={store}>{children}</SupervisionContext.Provider>;
 }

@@ -2,6 +2,8 @@
 
 Decided 2026-12-14. Local only. No cloud.
 
+The transactions are IBM Transactions for Anti-Money Laundering (AML), synthetic data, under the Community Data License Agreement – Sharing, Version 1.0 (CDLA-Sharing-1.0). Keep this notice with any copy of the data. The application code is separate and is under the repository license.
+
 The Kaggle bundle `ealtman2019/ibm-transactions-for-anti-money-laundering-aml` is **41.6 GB** and 18 files (HI/LI × small/medium/large, each with transactions, accounts, and a patterns file). `kagglehub.dataset_download` pulls that whole bundle. v1 does not need it. There is no Kaggle token on this machine, so the small files came from the public Hugging Face copies of the same HI-Small release.
 
 ## What is on disk

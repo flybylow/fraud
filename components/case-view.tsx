@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AgentAvatar } from "@/components/agent-avatar";
+import { InfoTip } from "@/components/info-tip";
 import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
-import { accountBrief, currenciesIn, decisionLine, decisionOutcome, isLiveRead, patternFound, selectionMade, settledMark, type RealCase } from "@/lib/cases";
+import { accountBrief, currenciesIn, decisionGrade, decisionLine, decisionOutcome, isLiveRead, patternFound, selectionMade, settledMark, type RealCase } from "@/lib/cases";
 import { arrivedAgents, namedAgent } from "@/lib/fleet";
-import { loadReading, type LiveReading } from "@/lib/live-reading";
+import { forgetReading, loadReading, type LiveReading } from "@/lib/live-reading";
+import { preparedReading } from "@/lib/prepared-reading";
 
 function ClaudeMark() {
   return (
@@ -21,6 +23,7 @@ function ClaudeMark() {
   );
 }
 const READ_HOLD_MS = 2000;
+const TIMELINE_STEP_MS = 120;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 function stamp(timestamp: string) {
@@ -56,7 +59,7 @@ function Reason({ text }: { text: string }) {
 
   return (
     <div className="mt-2">
-      <p ref={ref} className={`text-sm leading-5 text-stone-600 ${open ? "" : "line-clamp-5"}`}>
+      <p ref={ref} className={`text-sm leading-5 text-stone-600 ${open ? "" : "line-clamp-2"}`}>
         {text}
       </p>
       {overflows ? (
@@ -80,14 +83,17 @@ function SentNote({ item }: { item: RealCase }) {
     `From ${item.window.start} to ${item.window.end}.`,
   ];
   return (
-    <div className="min-h-0 overflow-auto pr-1 text-sm leading-5 text-stone-900">
-      <h3 className="font-medium">{item.headline}</h3>
+    <div className="min-h-0 overflow-auto pr-1 text-xs leading-5 text-stone-600">
+      <p className="text-[11px] leading-5 text-stone-400">
+        This is the dataset sent to the Claude API so it can write the recommendation.
+      </p>
+      <h3 className="mt-3 text-xs font-medium text-stone-700">{item.headline}</h3>
       <ul className="mt-2 list-disc space-y-1 pl-4">
         {facts.map((fact) => (
           <li key={fact}>{fact}</li>
         ))}
       </ul>
-      <h3 className="mt-4 font-medium">Every payment on the graph, in time</h3>
+      <h3 className="mt-4 text-xs font-medium text-stone-700">Every payment on the graph, in time</h3>
       <ol className="mt-2 list-decimal space-y-1 pl-4">
         {item.trace.map((hop, index) => (
           <li key={`${hop.timestamp}-${index}`}>
@@ -100,12 +106,18 @@ function SentNote({ item }: { item: RealCase }) {
   );
 }
 
-function caseFacts(item: RealCase) {
-  const currencies = currenciesIn(item.trace);
-  return [
-    `${item.trace.length} payments`,
-    `${currencies} ${currencies === 1 ? "currency" : "currencies"}`,
-  ];
+function catchCopy(item: RealCase, action: AuditAction) {
+  const grade = decisionGrade(item, action);
+  if (grade === "missed" && item.id === "fan-out-20220902-2258") {
+    return {
+      lead: "Planted on purpose. You missed it.",
+      detail:
+        "The clear is wrong. One account paid nine others, in seven currencies. That split should be reported. Undo, then Report it.",
+    };
+  }
+  if (grade === "caught") return { lead: "Planted on purpose. You caught it." };
+  if (grade === "missed") return { lead: "Planted on purpose. You missed it." };
+  return { lead: "This one was straight." };
 }
 
 export function CaseView({ item }: { item: RealCase }) {
@@ -115,11 +127,12 @@ export function CaseView({ item }: { item: RealCase }) {
   const [note, setNote] = useState("");
   const [asking, setAsking] = useState(false);
   const [lit, setLit] = useState(false);
-  const [shownPanel, setShownPanel] = useState<"graph" | "note">(
-    item.pattern === "CYCLE" && isLiveRead(item.id) ? "note" : "graph",
-  );
+  const [shownPanel, setShownPanel] = useState<"graph" | "note">("graph");
   const [stepCue, setStepCue] = useState(false);
-  const [reading, setReading] = useState<LiveReading | null>(null);
+  const [reading, setReading] = useState<LiveReading | null>(() =>
+    isLiveRead(item.id) ? null : preparedReading(item),
+  );
+  const [source, setSource] = useState<"live" | "prepared" | null>(null);
   const [readFailed, setReadFailed] = useState(false);
   const closed = shown >= item.trace.length;
   const own = ready ? acted[item.id] : undefined;
@@ -129,6 +142,7 @@ export function CaseView({ item }: { item: RealCase }) {
   const proposed = reading?.proposed ?? item.proposed;
   const line = decisionLine({ ...item, proposed });
   const finding = line === "Suspicious activity found.";
+  const reveal = prior ? catchCopy(item, prior) : null;
   const waitingOnReading = live && !prior && !reading && !readFailed;
   const returnNote = log.find((entry) => entry.caseId === item.id)?.note;
   const present = arrivedAgents(progress);
@@ -148,8 +162,17 @@ export function CaseView({ item }: { item: RealCase }) {
       }, wait);
     };
     loadReading(item.id).then(
-      (value) => reveal(() => setReading(value)),
-      () => reveal(() => setReadFailed(true)),
+      (value) =>
+        reveal(() => {
+          setReading(value);
+          setSource("live");
+        }),
+      () =>
+        reveal(() => {
+          setReading(preparedReading(item));
+          setSource("prepared");
+          setReadFailed(true);
+        }),
     );
     return () => {
       cancel = true;
@@ -166,7 +189,6 @@ export function CaseView({ item }: { item: RealCase }) {
     : openIndex >= 0
       ? open[openIndex + 1]
       : present.slice(place + 1).find((agent) => !acted[agent.id]);
-  const facts = caseFacts(item);
   const account = accountBrief(item);
   const found = patternFound(item.pattern);
 
@@ -176,7 +198,7 @@ export function CaseView({ item }: { item: RealCase }) {
       setPlaying(false);
       return;
     }
-    const timer = window.setTimeout(() => setShown((value) => value + 1), 500);
+    const timer = window.setTimeout(() => setShown((value) => value + 1), TIMELINE_STEP_MS);
     return () => window.clearTimeout(timer);
   }, [playing, closed, shown]);
 
@@ -210,8 +232,8 @@ export function CaseView({ item }: { item: RealCase }) {
   }
 
   return (
-    <div className="flex h-full min-h-0">
-      <aside className="flex w-80 shrink-0 flex-col gap-4 overflow-y-auto border-r border-stone-200 px-4 py-4">
+    <div className="flex h-full min-h-0 flex-col md:flex-row">
+      <aside className="flex max-h-[48%] w-full shrink-0 flex-col gap-3 overflow-y-auto border-b border-stone-200 px-4 py-3 md:max-h-none md:w-80 md:border-r md:border-b-0">
         <div className="flex items-center gap-3">
           <Link href="/" aria-label="Dashboard" className="text-stone-500 hover:text-stone-900">
             <ArrowLeft size={18} strokeWidth={1.75} />
@@ -236,43 +258,41 @@ export function CaseView({ item }: { item: RealCase }) {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <AgentAvatar name={agentName} pattern={item.pattern} size={56} />
+          <AgentAvatar name={agentName} pattern={item.pattern} size={36} />
           <div className="min-w-0">
-            <h1 className="truncate font-serif text-xl leading-none tracking-tight text-stone-900">{agentName}</h1>
-            <p className="mt-1 truncate text-sm leading-5" title={`${found.seen}`}>
-              <span className="text-xs text-stone-400">Detected </span>
-              <span className="text-stone-900">a {found.name.toLowerCase()}</span>
-            </p>
+            <h1 className="truncate font-serif text-lg leading-none tracking-tight text-stone-900">{agentName}</h1>
+            <div className="mt-0.5 flex min-w-0 items-center gap-1 text-xs leading-4">
+              <p className="min-w-0 truncate">
+                <span className="text-stone-400">Detected </span>
+                <span className="text-stone-900">a {found.name.toLowerCase()}</span>
+              </p>
+              <InfoTip label={`What is a ${found.name.toLowerCase()}?`} tipClassName="left-auto right-0">
+                {found.seen}.
+              </InfoTip>
+            </div>
           </div>
         </div>
         <section aria-label="The case" className="rounded-lg border border-stone-300 bg-white px-4 py-3">
           <h2 className="font-serif text-xl leading-snug tracking-tight text-stone-900">{account.bank}</h2>
           <p className="mt-1 text-sm leading-5 text-stone-600">{item.headline}</p>
-          <details className="group mt-2">
-            <summary className="flex cursor-pointer list-none items-center gap-1 text-[11px] tracking-[0.14em] text-stone-500 uppercase [&::-webkit-details-marker]:hidden">
-              <span className="inline-block transition-transform group-open:rotate-90">›</span>
-              Details
-            </summary>
-            <p className="mt-2 text-xs text-stone-600">{account.name}</p>
-            <p className="mt-1 text-xs text-stone-600">{facts.join("  ·  ")}</p>
-            <p className="mt-2 text-xs leading-5 text-stone-500">
-              Each amount stays in the currency it was paid in. {account.movement}
-            </p>
-          </details>
         </section>
         <section aria-label={prior ? `${agentName} decision` : `${agentName} recommendation`} className="rounded-lg border border-stone-300 bg-white px-4 py-3">
           {waitingOnReading ? (
-            <p className="inline-flex items-center gap-1 text-[11px] tracking-normal text-stone-400">
-              <ClaudeMark />
-              Claude API
+            <p className="inline-flex items-center gap-2 text-[11px] tracking-normal text-stone-500">
+              <span className="relative grid size-5 place-items-center" aria-hidden>
+                <span className="claude-load absolute inset-0 rounded-full bg-[#D97757]/30" />
+                <ClaudeMark />
+              </span>
+              Claude API loading
             </p>
           ) : (
             <p className="flex items-center gap-2 text-[11px] tracking-[0.16em] text-stone-500 uppercase">
               <span>{prior ? "Selection made" : "Recommendation"}</span>
-              {live && !prior && !readFailed ? (
+              {live && !prior ? (
                 <span className="inline-flex items-center gap-1 text-[11px] tracking-normal text-stone-400 normal-case">
                   <ClaudeMark />
                   Claude API
+                  {source ? <span>{source === "live" ? "Live" : "Prepared"}</span> : null}
                 </span>
               ) : null}
             </p>
@@ -280,11 +300,17 @@ export function CaseView({ item }: { item: RealCase }) {
           {prior ? (
             <>
               <p className="mt-2 text-sm leading-5 text-stone-900">{selectionMade(item, prior)}</p>
+              <p
+                className={`mt-2 text-sm leading-5 ${
+                  decisionGrade(item, prior) ? "font-medium text-[#f97316]" : "text-stone-600"
+                }`}
+              >
+                {reveal?.lead}
+              </p>
+              {reveal?.detail ? <p className="mt-2 text-sm leading-5 text-stone-900">{reveal.detail}</p> : null}
               {returnNote ? <p className="mt-2 text-sm leading-5 text-stone-600">{returnNote}</p> : null}
             </>
-          ) : waitingOnReading ? null : readFailed && live && !reading ? (
-            <p className="mt-2 text-sm leading-5 text-stone-600">The reading did not come back.</p>
-          ) : (
+          ) : waitingOnReading ? null : (
             <>
               <button
                 type="button"
@@ -296,16 +322,25 @@ export function CaseView({ item }: { item: RealCase }) {
                 }}
                 className={`mt-2 flex items-center gap-2 text-left text-sm leading-5 ${
                   finding ? "font-medium" : ""
-                } ${lit ? "text-[#9a3412]" : "text-stone-900"}`}
+                } ${lit ? "text-[#f97316]" : "text-stone-900"}`}
               >
-                {finding ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#9a3412]" aria-hidden /> : null}
+                {finding ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#f97316]" aria-hidden /> : null}
                 {line}
               </button>
               {reading?.reason ? <Reason text={reading.reason} /> : null}
-              {!live && item.wrong && !settledMark(item.id) ? (
-                <p className="mt-2 text-sm leading-5 text-stone-600">
-                  Prepared on purpose. It says not suspicious, so there is one wrong answer to catch.
-                </p>
+              {source === "prepared" ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    forgetReading(item.id);
+                    setReading(null);
+                    setSource(null);
+                    setReadFailed(false);
+                  }}
+                  className="mt-2 text-xs text-stone-900 underline decoration-stone-300 underline-offset-2"
+                >
+                  Try again
+                </button>
               ) : null}
             </>
           )}
@@ -355,7 +390,7 @@ export function CaseView({ item }: { item: RealCase }) {
                   <button
                     type="submit"
                     disabled={!note.trim()}
-                    className="rounded-md bg-[#9a3412] px-3 py-2 text-sm text-white disabled:opacity-40"
+                    className="rounded-md bg-[#f97316] px-3 py-2 text-sm text-white disabled:opacity-40"
                   >
                     Return it
                   </button>
@@ -371,6 +406,7 @@ export function CaseView({ item }: { item: RealCase }) {
         </section>
       </aside>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col p-3">
+        <p className="mb-2 text-[11px] text-stone-400 md:hidden">Best on a wider screen. The graph needs room.</p>
         {live ? (
           <div className="mb-2 flex justify-end gap-2" role="group" aria-label="What is shown">
             {(
@@ -385,7 +421,7 @@ export function CaseView({ item }: { item: RealCase }) {
                 aria-pressed={shownPanel === value}
                 onClick={() => setShownPanel(value)}
                 className={`rounded-full px-2.5 py-1 text-xs ${
-                  shownPanel === value ? "bg-stone-900 text-stone-50" : "text-stone-500 hover:text-stone-900"
+                  shownPanel === value ? "bg-[#f97316] text-stone-50" : "text-stone-500 hover:text-stone-900"
                 }`}
               >
                 {label}
@@ -394,7 +430,7 @@ export function CaseView({ item }: { item: RealCase }) {
           </div>
         ) : null}
         {live && shownPanel === "note" ? (
-          <div className="grid min-h-0 flex-1 grid-cols-2 gap-3">
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-2">
             <TraceGraph
               pattern={item.pattern}
               hops={item.trace}
@@ -412,6 +448,7 @@ export function CaseView({ item }: { item: RealCase }) {
             shown={shown}
             emphasizeLatest={playing}
             highlight={lit}
+            full
             className="min-h-0 flex-1"
           />
         )}
@@ -441,7 +478,7 @@ export function CaseView({ item }: { item: RealCase }) {
             <div className="relative">
               <div className="pointer-events-none absolute top-[7px] right-2 left-2 h-px bg-stone-300" />
               <div
-                className="pointer-events-none absolute top-[7px] left-2 h-px origin-left bg-[#9a3412] transition-transform duration-500 ease-linear"
+                className="pointer-events-none absolute top-[7px] left-2 h-px origin-left bg-[#f97316] transition-transform duration-[120ms] ease-linear"
                 style={{
                   width: "calc(100% - 1rem)",
                   transform: `scaleX(${
@@ -468,7 +505,7 @@ export function CaseView({ item }: { item: RealCase }) {
                     >
                       <span
                         className={`h-2 w-2 rounded-full transition-colors duration-300 ${
-                          current ? "bg-[#9a3412]" : reached ? "bg-stone-800" : "bg-stone-300"
+                          current ? "bg-[#f97316]" : reached ? "bg-stone-800" : "bg-stone-300"
                         }`}
                       />
                     </button>

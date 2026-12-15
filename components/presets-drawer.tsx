@@ -1,6 +1,5 @@
 "use client";
 
-import { AgentAvatar } from "@/components/agent-avatar";
 import { restartBeginning, restartDefault } from "@/components/supervision";
 
 export function PresetsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -22,22 +21,22 @@ export function PresetsDrawer({ open, onClose }: { open: boolean; onClose: () =>
         <p className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Presets</p>
         <button
           type="button"
-          onClick={() => restartDefault()}
-          className="mt-4 rounded-md border border-stone-300 bg-white px-3 py-3 text-left"
-        >
-          <span className="block text-sm text-stone-900">Default start</span>
-          <span className="mt-1 block text-xs leading-5 text-stone-500">
-            The desk, before any clicks.
-          </span>
-        </button>
-        <button
-          type="button"
           onClick={() => restartBeginning()}
-          className="mt-2 rounded-md border border-stone-300 bg-white px-3 py-3 text-left"
+          className="mt-4 rounded-md border border-stone-300 bg-white px-3 py-3 text-left"
         >
           <span className="block text-sm text-stone-900">Beginning</span>
           <span className="mt-1 block text-xs leading-5 text-stone-500">
             Nothing has started.
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => restartDefault()}
+          className="mt-2 rounded-md border border-stone-300 bg-white px-3 py-3 text-left"
+        >
+          <span className="block text-sm text-stone-900">Default start</span>
+          <span className="mt-1 block text-xs leading-5 text-stone-500">
+            The desk, before any clicks.
           </span>
         </button>
       </aside>

@@ -1,9 +1,11 @@
-# Muster
+# Fraudster
 
-A supervisor surface over two live anti-money-laundering cases, plus a floor of pre-generated agents.
+You supervise a fleet of agents. Some of the agent proposals are wrong. Catch them.
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The cycle and the fan-out are the cases with a graph. The fan-out’s recommendation is the one that does not match the shape.
+Open [http://localhost:3000](http://localhost:3000).
+
+The payment cases are drawn from IBM Transactions for Anti-Money Laundering, synthetic data under the Community Data License Agreement – Sharing, Version 1.0. The application code is under the MIT license.

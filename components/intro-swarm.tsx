@@ -118,7 +118,7 @@ export function IntroSwarm() {
         />
       ) : null}
       {showSkip ? (
-        <button type="button" onClick={finish} className="fixed right-6 bottom-6 z-40 text-sm text-stone-500 hover:text-stone-900">
+        <button type="button" onClick={finish} className="fixed right-14 bottom-5 z-40 text-sm text-stone-500 hover:text-stone-900">
           {reduced ? "Skip to results" : "Skip"}
         </button>
       ) : null}

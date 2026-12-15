@@ -2,9 +2,21 @@
 
 import Link from "next/link";
 import { AgentAvatar } from "@/components/agent-avatar";
+import { InfoTip } from "@/components/info-tip";
+import { PatternToken } from "@/components/pattern-token";
 import { conductorGroups, decisionGrade, realCase, realCases, type Pattern } from "@/lib/cases";
 import { arrivedAgents, FLEET_TOTAL, fleetSnapshot, formatCount, inspectable } from "@/lib/fleet";
-import { useSupervision, type AuditAction } from "@/components/supervision";
+import { restartBeginning, useSupervision, type AuditAction } from "@/components/supervision";
+
+const PREMISE = "You supervise a fleet of agents. Some of the agent proposals are wrong. Catch them.";
+
+function PremiseInfo({ className }: { className?: string }) {
+  return (
+    <InfoTip label="About this desk" className={className}>
+      {PREMISE}
+    </InfoTip>
+  );
+}
 
 function decisionMark(item: { proposed: "file SAR" | "clear" }, action: AuditAction | undefined) {
   if (!action) return { label: "Needs inspection", urgent: true };
@@ -14,15 +26,22 @@ function decisionMark(item: { proposed: "file SAR" | "clear" }, action: AuditAct
   return { label: "SAR filed", urgent: false };
 }
 
-function CaseLink({
-  name,
+function StatusMark({ label, urgent }: { label: string; urgent: boolean }) {
+  return (
+    <span className={`desk-status ${urgent ? "" : "is-muted"}`}>
+      {urgent ? <span className="desk-dot" /> : null}
+      {label}
+    </span>
+  );
+}
+
+function CaseRow({
   pattern,
   headline,
   href,
   mark,
   urgent,
 }: {
-  name: string;
   pattern: Pattern;
   headline: string;
   href: string;
@@ -30,15 +49,10 @@ function CaseLink({
   urgent: boolean;
 }) {
   return (
-    <Link href={href} title={headline} className="block min-w-0 rounded-md border border-stone-800 bg-white px-3 py-2">
-      <span className="flex items-center justify-between gap-3">
-        <span className="flex min-w-0 items-center gap-2">
-          <AgentAvatar name={name} pattern={pattern} size={22} />
-          <span className="truncate text-[11px] tracking-[0.14em] text-stone-500 uppercase">{name}</span>
-        </span>
-        <span className={`shrink-0 text-[11px] ${urgent ? "text-[#9a3412]" : "text-stone-500"}`}>{mark}</span>
-      </span>
-      <span className="mt-1 block truncate font-serif text-lg leading-snug text-stone-900">{headline}</span>
+    <Link href={href} title={headline} className="desk-row desk-row-link">
+      <PatternToken pattern={pattern} />
+      <p className="desk-agent-text">{headline}</p>
+      <StatusMark label={mark} urgent={urgent} />
     </Link>
   );
 }
@@ -57,10 +71,10 @@ function catchScore(acted: Record<string, AuditAction>) {
 }
 
 export function Dashboard() {
-  const { acted, ready, progress, playing, start, pause } = useSupervision();
+  const { acted, ready, progress, playing, start, pause, finished: settled } = useSupervision();
   const { caught, missed } = catchScore(acted);
   const present = new Set(arrivedAgents(progress).map((agent) => agent.id));
-  const open = ready ? fleetSnapshot(progress, acted).waiting : null;
+  const open = ready ? fleetSnapshot(progress, acted, settled).waiting : null;
   const groups = ready
     ? conductorGroups().flatMap((group) => {
         const members = group.items.flatMap((review) => {
@@ -95,25 +109,23 @@ export function Dashboard() {
 
   if (finished) {
     return (
-      <div className="flex h-full items-center justify-center px-6">
-        <div className="flex max-w-sm flex-col items-center text-center">
-          <AgentAvatar name="Guide" guide size={64} />
-          <h1 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-stone-900">Nothing to inspect.</h1>
-          <p className="mt-3 text-sm leading-5 text-stone-500">
-            Finished work is in{" "}
-            <Link href="/done" className="text-stone-900 underline decoration-stone-300 underline-offset-2">
-              Done
-            </Link>
-            .
-          </p>
-          <div className="mt-8 flex gap-8">
-            <Link href="/done?filter=caught" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
-              Caught <span className="tabular-nums">({caught})</span>
-            </Link>
-            <Link href="/done?filter=missed" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
-              Missed <span className="tabular-nums">({missed})</span>
-            </Link>
-          </div>
+      <div className="desk-opening">
+        <AgentAvatar name="Guide" guide size={64} />
+        <h1>Nothing to inspect.</h1>
+        <p className="desk-lead">
+          Finished work is in{" "}
+          <Link href="/done" className="underline decoration-[var(--br-hairline)] underline-offset-2" style={{ color: "var(--br-ink)" }}>
+            Done
+          </Link>
+          .
+        </p>
+        <div className="mt-8 flex gap-8">
+          <Link href="/done?filter=caught" className="desk-stat-key" style={{ fontSize: 16 }}>
+            Caught <span className="tabular-nums">({caught})</span>
+          </Link>
+          <Link href="/done?filter=missed" className="desk-stat-key" style={{ fontSize: 16 }}>
+            Missed <span className="tabular-nums">({missed})</span>
+          </Link>
         </div>
       </div>
     );
@@ -121,115 +133,126 @@ export function Dashboard() {
 
   if (opening) {
     return (
-      <div className={`flex h-full items-center justify-center px-6 ${playing ? "pointer-events-none" : ""}`} style={{ opacity: openingFade }}>
-        <div className="flex max-w-sm flex-col items-center text-center">
-          <AgentAvatar name="Guide" guide size={64} />
-          <h1 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-stone-900">Agents are ready to analyze.</h1>
-          <p className="mt-4 font-serif text-2xl tracking-tight text-stone-900 tabular-nums">{formatCount(FLEET_TOTAL)} records.</p>
-          <p className="mt-3 text-sm leading-5 text-stone-500">Potential fraudsters will be shown here.</p>
-          <button
-            type="button"
-            onClick={(event) => {
-              const box = event.currentTarget.getBoundingClientRect();
-              start({ x: box.left, y: box.top, w: box.width, h: box.height });
-            }}
-            className={`mt-8 rounded-md bg-stone-900 px-3 py-3 text-sm text-stone-50 ${playing ? "opacity-0" : ""}`}
-          >
-            Start analyzing
-          </button>
+      <div className={`desk-opening ${playing ? "pointer-events-none" : ""}`} style={{ opacity: openingFade }}>
+        <AgentAvatar name="Guide" guide size={64} />
+        <h1>Agents are ready to analyze:</h1>
+        <p className="desk-records">{formatCount(FLEET_TOTAL)} records.</p>
+        <p className="desk-lead">Potential fraudsters will be shown here.</p>
+        <button
+          type="button"
+          onClick={(event) => {
+            const box = event.currentTarget.getBoundingClientRect();
+            start({ x: box.left, y: box.top, w: box.width, h: box.height });
+          }}
+          className={`desk-start ${playing ? "opacity-0" : ""}`}
+        >
+          Start analyzing
+        </button>
+        <div className={`mt-6 ${playing ? "opacity-0" : ""}`}>
+          <PremiseInfo />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-full overflow-auto px-5 py-6">
-      {ready && progress < 1 ? (
-        <button
-          type="button"
-          onClick={() => (playing ? pause() : start())}
-          className="mb-6 text-xs text-stone-500 hover:text-stone-900"
-        >
-          {playing ? "Pause" : "Start analyzing"}
-        </button>
-      ) : null}
-      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_12rem]">
-      <div>
-      {rows === null || (rows.length === 0 && progress < 1) ? null : rows.length > 0 || open?.length === 0 ? (
-        <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Agents to inspect</h2>
-      ) : null}
-      {rows === null || rows.length === 0 ? null : (
-      <ul className="mt-3 flex flex-col gap-2">
-        {rows.map((row) => {
-          if (row.kind === "pattern") {
-            const { group } = row;
-            return (
-              <li key={group.pattern} className="rounded-md border border-stone-300 bg-stone-100 px-3 py-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="shrink-0 rounded-full border border-stone-300 bg-white px-2 py-0.5 text-[11px] text-stone-600">
-                    Repeating pattern
-                  </span>
-                  <p className="truncate text-sm text-stone-600">
-                    {group.seen.charAt(0).toUpperCase() + group.seen.slice(1)}
-                  </p>
-                </div>
-                <ul className="mt-2 grid grid-cols-2 gap-2">
-                  {group.members.map(({ agent, review, action }) => {
-                    const mark = decisionMark(review, action);
-                    return (
-                      <li key={agent.id} className="min-w-0">
-                        <CaseLink
-                          name={agent.name}
-                          pattern={agent.pattern}
-                          headline={review.headline}
-                          href={`/case/${agent.id}`}
-                          mark={mark.label}
-                          urgent={mark.urgent}
-                        />
-                      </li>
-                    );
-                  })}
-                </ul>
-              </li>
-            );
-          }
-          const review = realCase(row.agent.id);
-          if (!review) return null;
-          return (
-            <li key={row.agent.id} className="min-w-0">
-              <CaseLink
-                name={row.agent.name}
-                pattern={row.agent.pattern}
-                headline={review.headline}
-                href={`/case/${row.agent.id}`}
-                mark="Needs inspection"
-                urgent
-              />
-            </li>
-          );
-        })}
-      </ul>
-      )}
-      </div>
-      <div>
-      <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Your statistics</h2>
-      <section className="mt-3 border border-stone-300 bg-white px-3 py-2">
-        <div className="flex flex-col gap-2">
-          <div>
-            <Link href="/done?filter=caught" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
-              Caught{ready ? <span className="tabular-nums"> ({caught})</span> : null}
-            </Link>
-            <p className="text-[11px] leading-snug text-stone-500">A wrong proposal you sent back.</p>
-          </div>
-          <div>
-            <Link href="/done?filter=missed" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
-              Missed{ready ? <span className="tabular-nums"> ({missed})</span> : null}
-            </Link>
-            <p className="text-[11px] leading-snug text-stone-500">A wrong proposal you accepted.</p>
-          </div>
+    <div className="desk-page">
+      <div className="desk-task">
+        <div className="desk-headline-row">
+          <h1 className="desk-headline">You supervise a fleet of agents that detect fraudulent transactions</h1>
+          <PremiseInfo />
         </div>
-      </section>
+        <div className="desk-task-actions">
+          {ready && progress < 1 ? (
+            <button type="button" onClick={() => (playing ? pause() : start())} className="desk-pause">
+              {playing ? "Pause" : "Start analyzing"}
+            </button>
+          ) : null}
+          <button type="button" onClick={() => restartBeginning()} className="desk-restart">
+            Restart analyze
+          </button>
+        </div>
       </div>
+
+      <div className="desk-desk">
+        <section aria-label="Agents to inspect">
+          {rows === null || (rows.length === 0 && progress < 1) ? null : rows.length > 0 || open?.length === 0 ? (
+            <p className="desk-eyebrow">Agents to inspect</p>
+          ) : null}
+          {rows === null || rows.length === 0 ? null : (
+            <div className="desk-grid">
+              <div className="desk-grid-head" aria-hidden>
+                <span>#</span>
+                <span>Pattern</span>
+                <span>Status</span>
+              </div>
+              {rows.map((row) => {
+                if (row.kind === "pattern") {
+                  const { group } = row;
+                  return (
+                    <div key={group.pattern} className="desk-cluster">
+                      <div className="desk-cluster-head">
+                        <span className="desk-pill">Repeating pattern</span>
+                        <span className="desk-cluster-name">
+                          {group.seen.charAt(0).toUpperCase() + group.seen.slice(1)}
+                        </span>
+                      </div>
+                      <div className="desk-members">
+                        {group.members.map(({ agent, review, action }) => {
+                          const mark = decisionMark(review, action);
+                          return (
+                            <Link
+                              key={agent.id}
+                              href={`/case/${agent.id}`}
+                              title={review.headline}
+                              className="desk-member desk-member-link"
+                            >
+                              <PatternToken pattern={agent.pattern} size="sm" />
+                              <p className="desk-agent-text">{review.headline}</p>
+                              <StatusMark label={mark.label} urgent={mark.urgent} />
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                }
+                const review = realCase(row.agent.id);
+                if (!review) return null;
+                return (
+                  <CaseRow
+                    key={row.agent.id}
+                    pattern={row.agent.pattern}
+                    headline={review.headline}
+                    href={`/case/${row.agent.id}`}
+                    mark="Needs inspection"
+                    urgent
+                  />
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        <aside className="desk-stats" aria-label="Your statistics">
+          <p className="desk-eyebrow">Your statistics</p>
+          <div className="desk-stat">
+            <p className="desk-stat-key">
+              <Link href="/done?filter=caught">
+                Caught{ready ? <span className="tabular-nums"> ({caught})</span> : null}
+              </Link>
+            </p>
+            <p className="desk-stat-desc">A wrong proposal you sent back.</p>
+          </div>
+          <div className="desk-stat">
+            <p className="desk-stat-key">
+              <Link href="/done?filter=missed">
+                Missed{ready ? <span className="tabular-nums"> ({missed})</span> : null}
+              </Link>
+            </p>
+            <p className="desk-stat-desc">A wrong proposal you accepted.</p>
+          </div>
+        </aside>
       </div>
     </div>
   );
