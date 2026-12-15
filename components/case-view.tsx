@@ -115,7 +115,9 @@ export function CaseView({ item }: { item: RealCase }) {
   const [note, setNote] = useState("");
   const [asking, setAsking] = useState(false);
   const [lit, setLit] = useState(false);
-  const [shownPanel, setShownPanel] = useState<"graph" | "note">("graph");
+  const [shownPanel, setShownPanel] = useState<"graph" | "note">(
+    item.pattern === "CYCLE" && isLiveRead(item.id) ? "note" : "graph",
+  );
   const [stepCue, setStepCue] = useState(false);
   const [reading, setReading] = useState<LiveReading | null>(null);
   const [readFailed, setReadFailed] = useState(false);
