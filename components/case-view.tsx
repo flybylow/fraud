@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
-import { accountBrief, currenciesIn, decisionLine, decisionOutcome, liveReadId, patternFound, selectionMade, settledMark, type RealCase } from "@/lib/cases";
+import { accountBrief, currenciesIn, decisionLine, decisionOutcome, isLiveRead, patternFound, readingBrief, selectionMade, settledMark, type RealCase } from "@/lib/cases";
 import { arrivedAgents, namedAgent } from "@/lib/fleet";
 import { loadReading, type LiveReading } from "@/lib/live-reading";
 
@@ -40,6 +40,34 @@ function dateGroups(trace: RealCase["trace"]) {
   return groups;
 }
 
+function Reason({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || open) return;
+    const measure = () => setOverflows(node.scrollHeight > node.clientHeight + 1);
+    measure();
+    const frame = requestAnimationFrame(measure);
+    return () => cancelAnimationFrame(frame);
+  }, [text, open]);
+
+  return (
+    <div className="mt-2">
+      <p ref={ref} className={`text-sm leading-5 text-stone-600 ${open ? "" : "line-clamp-5"}`}>
+        {text}
+      </p>
+      {overflows ? (
+        <button type="button" onClick={() => setOpen((value) => !value)} className="mt-1 text-xs text-stone-900 hover:underline">
+          {open ? "Less" : "More"}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 function caseFacts(item: RealCase) {
   const currencies = currenciesIn(item.trace);
   return [
@@ -55,14 +83,18 @@ export function CaseView({ item }: { item: RealCase }) {
   const [note, setNote] = useState("");
   const [asking, setAsking] = useState(false);
   const [lit, setLit] = useState(false);
+  const [shownPanel, setShownPanel] = useState<"graph" | "note">("graph");
+  const [stepCue, setStepCue] = useState(false);
   const [reading, setReading] = useState<LiveReading | null>(null);
   const [readFailed, setReadFailed] = useState(false);
   const closed = shown >= item.trace.length;
   const own = ready ? acted[item.id] : undefined;
   const prior = own ?? (ready ? settledMark(item.id) : undefined);
   const agentName = namedAgent(item.id)?.name ?? "Agent";
-  const live = item.id === liveReadId;
+  const live = isLiveRead(item.id);
   const proposed = reading?.proposed ?? item.proposed;
+  const line = decisionLine({ ...item, proposed });
+  const finding = line === "Suspicious activity found.";
   const waitingOnReading = live && !prior && !reading && !readFailed;
   const returnNote = log.find((entry) => entry.caseId === item.id)?.note;
   const present = arrivedAgents(progress);
@@ -133,10 +165,12 @@ export function CaseView({ item }: { item: RealCase }) {
     });
     setAsking(false);
     setNote("");
+    if (action !== "redirect") setStepCue(true);
     notify("Moved into Done.");
   }
 
   function undo() {
+    setStepCue(false);
     withdraw(item.id);
     notify("Moved back to Inspect.");
   }
@@ -150,12 +184,18 @@ export function CaseView({ item }: { item: RealCase }) {
           </Link>
           <div className="ml-auto flex shrink-0 items-center gap-3">
             {previousAgent ? (
-              <Link href={`/case/${previousAgent.id}`} className="text-xs text-stone-500 hover:text-stone-900">
+              <Link
+                href={`/case/${previousAgent.id}`}
+                className={`text-xs hover:text-stone-900 ${stepCue ? `step-cue${nextAgent ? " step-cue-later" : ""}` : "text-stone-500"}`}
+              >
                 Previous
               </Link>
             ) : null}
             {nextAgent ? (
-              <Link href={`/case/${nextAgent.id}`} className="text-xs text-stone-500 hover:text-stone-900">
+              <Link
+                href={`/case/${nextAgent.id}`}
+                className={`text-xs hover:text-stone-900 ${stepCue ? "step-cue" : "text-stone-500"}`}
+              >
                 Next
               </Link>
             ) : null}
@@ -174,7 +214,6 @@ export function CaseView({ item }: { item: RealCase }) {
         <section aria-label="The case" className="rounded-lg border border-stone-300 bg-white px-4 py-3">
           <h2 className="font-serif text-xl leading-snug tracking-tight text-stone-900">{account.bank}</h2>
           <p className="mt-1 text-sm leading-5 text-stone-600">{item.headline}</p>
-          <p className="mt-2 text-xs leading-5 text-stone-500">{item.backgroundCount} other payments in these days.</p>
           <details className="group mt-2">
             <summary className="flex cursor-pointer list-none items-center gap-1 text-[11px] tracking-[0.14em] text-stone-500 uppercase [&::-webkit-details-marker]:hidden">
               <span className="inline-block transition-transform group-open:rotate-90">›</span>
@@ -221,11 +260,19 @@ export function CaseView({ item }: { item: RealCase }) {
                   setShown(item.trace.length);
                   setLit((value) => !value);
                 }}
-                className={`mt-2 text-left text-sm leading-5 ${lit ? "text-[#9a3412]" : "text-stone-900"}`}
+                className={`mt-2 flex items-center gap-2 text-left text-sm leading-5 ${
+                  finding ? "font-medium" : ""
+                } ${lit ? "text-[#9a3412]" : "text-stone-900"}`}
               >
-                {decisionLine({ ...item, proposed })}
+                {finding ? <span className="h-2 w-2 shrink-0 rounded-full bg-[#9a3412]" aria-hidden /> : null}
+                {line}
               </button>
-              {reading?.reason ? <p className="mt-2 text-sm leading-5 text-stone-600">{reading.reason}</p> : null}
+              {reading?.reason ? <Reason text={reading.reason} /> : null}
+              {!live && item.wrong && !settledMark(item.id) ? (
+                <p className="mt-2 text-sm leading-5 text-stone-600">
+                  Prepared on purpose. It says not suspicious, so there is one wrong answer to catch.
+                </p>
+              ) : null}
             </>
           )}
           {ready && !prior && (!live || reading) ? (
@@ -290,14 +337,60 @@ export function CaseView({ item }: { item: RealCase }) {
         </section>
       </aside>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col p-3">
-        <TraceGraph
-          pattern={item.pattern}
-          hops={item.trace}
-          shown={shown}
-          emphasizeLatest={playing}
-          highlight={lit}
-          className="min-h-0 flex-1"
-        />
+        {live ? (
+          <div className="mb-2 flex justify-end gap-2" role="group" aria-label="What is shown">
+            {(
+              [
+                ["graph", "Minimal"],
+                ["note", "Full"],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={shownPanel === value}
+                onClick={() => setShownPanel(value)}
+                className={`rounded-full px-2.5 py-1 text-xs ${
+                  shownPanel === value ? "bg-stone-900 text-stone-50" : "text-stone-500 hover:text-stone-900"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {live && shownPanel === "note" ? (
+          <div className="grid min-h-0 flex-1 grid-cols-2 gap-3">
+            <TraceGraph
+              pattern={item.pattern}
+              hops={item.trace}
+              shown={item.trace.length}
+              emphasizeLatest={false}
+              full
+              className="min-h-0"
+            />
+            <div className="min-h-0 overflow-auto pr-1 text-sm leading-5 text-[#9a3412]">
+              {readingBrief(item)
+                .split("\n")
+                .filter((line) => line.length > 0)
+                .map((line, index) => (
+                  <p key={index} className={index === 0 ? "font-medium" : "mt-2"}>
+                    {line}
+                  </p>
+                ))}
+            </div>
+          </div>
+        ) : (
+          <TraceGraph
+            pattern={item.pattern}
+            hops={item.trace}
+            shown={shown}
+            emphasizeLatest={playing}
+            highlight={lit}
+            className="min-h-0 flex-1"
+          />
+        )}
+        {live && shownPanel === "note" ? null : (
         <div className="mt-2 flex items-end gap-3">
           <button type="button" onClick={transport} className="mb-0.5 shrink-0 text-xs whitespace-nowrap text-stone-500 hover:text-stone-900">
             {playing ? "Pause" : "Play timeline"}
@@ -360,6 +453,7 @@ export function CaseView({ item }: { item: RealCase }) {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

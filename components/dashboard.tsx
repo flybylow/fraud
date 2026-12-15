@@ -91,6 +91,34 @@ export function Dashboard() {
   const opening = ready && progress < 0.15;
   const openingFade = progress <= 0.04 ? 1 : Math.max(0, 1 - (progress - 0.04) / 0.1);
 
+  const finished = rows !== null && rows.length === 0 && progress >= 1;
+
+  if (finished) {
+    return (
+      <div className="flex h-full items-center justify-center px-6">
+        <div className="flex max-w-sm flex-col items-center text-center">
+          <AgentAvatar name="Guide" guide size={64} />
+          <h1 className="mt-4 font-serif text-3xl leading-tight tracking-tight text-stone-900">Nothing to inspect.</h1>
+          <p className="mt-3 text-sm leading-5 text-stone-500">
+            Finished work is in{" "}
+            <Link href="/done" className="text-stone-900 underline decoration-stone-300 underline-offset-2">
+              Done
+            </Link>
+            .
+          </p>
+          <div className="mt-8 flex gap-8">
+            <Link href="/done?filter=caught" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
+              Caught <span className="tabular-nums">({caught})</span>
+            </Link>
+            <Link href="/done?filter=missed" className="text-xs text-stone-900 underline decoration-stone-300 underline-offset-2">
+              Missed <span className="tabular-nums">({missed})</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (opening) {
     return (
       <div className={`flex h-full items-center justify-center px-6 ${playing ? "pointer-events-none" : ""}`} style={{ opacity: openingFade }}>
@@ -130,17 +158,7 @@ export function Dashboard() {
       {rows === null || (rows.length === 0 && progress < 1) ? null : rows.length > 0 || open?.length === 0 ? (
         <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Agents to inspect</h2>
       ) : null}
-      {rows === null ? null : rows.length === 0 ? (
-        progress < 1 ? null : (
-        <p className="mt-3 text-sm text-stone-500">
-          Nothing to inspect. Finished{" "}
-          <Link href="/done" className="text-stone-900 underline decoration-stone-300 underline-offset-4">
-            work
-          </Link>{" "}
-          is in Done.
-        </p>
-        )
-      ) : (
+      {rows === null || rows.length === 0 ? null : (
       <ul className="mt-3 flex flex-col gap-2">
         {rows.map((row) => {
           if (row.kind === "pattern") {

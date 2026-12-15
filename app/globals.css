@@ -120,8 +120,35 @@ body {
   animation: count-bump 0.5s ease;
 }
 
+.step-cue {
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  color: #9a3412;
+  animation: step-cue 0.9s ease 2;
+}
+
+.step-cue-later {
+  animation-delay: 0.35s;
+  animation-fill-mode: both;
+}
+
 .chip-arrive-fast {
   animation: chip-arrive 0.35s ease both;
+}
+
+@keyframes step-cue {
+  0% {
+    color: #78716c;
+    background-color: transparent;
+  }
+  35% {
+    color: #f6f3ee;
+    background-color: #9a3412;
+  }
+  100% {
+    color: #9a3412;
+    background-color: transparent;
+  }
 }
 
 @keyframes count-bump {
@@ -143,8 +170,13 @@ body {
   .chip-arrive-fast,
   .chip-leave,
   .handoff-first,
-  .handoff-second {
+  .handoff-second,
+  .step-cue {
     animation: none;
+  }
+
+  .step-cue {
+    color: #9a3412;
   }
 }
 

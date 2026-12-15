@@ -1,4 +1,4 @@
-import { liveReadId, realCase, type RealCase } from "@/lib/cases";
+import { isLiveRead, readingBrief, realCase, type RealCase } from "@/lib/cases";
 import type { LiveReading } from "@/lib/live-reading";
 
 const cache = new Map<string, Promise<LiveReading>>();
@@ -6,7 +6,7 @@ const cache = new Map<string, Promise<LiveReading>>();
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const id = typeof body?.id === "string" ? body.id : "";
-  if (id !== liveReadId) return Response.json({ error: "This case is not read live." }, { status: 404 });
+  if (!isLiveRead(id)) return Response.json({ error: "This case is not read live." }, { status: 404 });
   const item = realCase(id);
   if (!item) return Response.json({ error: "This case is not read live." }, { status: 404 });
 
@@ -25,11 +25,7 @@ export async function POST(request: Request) {
 async function readCase(item: RealCase): Promise<LiveReading> {
   const key = process.env.ANTHROPIC_API_KEY?.trim();
   if (!key) throw new Error("Missing key.");
-  const payments = item.trace
-    .map((hop, index) => {
-      return `${index + 1}. ${hop.timestamp}: ${hop.from.entity_name} at ${hop.from.bank_name} paid ${hop.amount_paid} ${hop.payment_currency} to ${hop.to.entity_name} at ${hop.to.bank_name}.`;
-    })
-    .join("\n");
+  const brief = readingBrief(item);
   const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -41,8 +37,8 @@ async function readCase(item: RealCase): Promise<LiveReading> {
       model: "claude-haiku-4-5",
       max_tokens: 180,
       system:
-        'You read one list of payments. Reply with JSON only, no markdown: {"proposed":"file SAR" or "clear","reason":"one short sentence"}. Use file SAR when the way the money moved should be reported. Use clear when it should not. The reason is plain, one sentence, and names no account number.',
-      messages: [{ role: "user", content: payments }],
+        'You see the same case a person sees: the headline, the pattern, the account, the other payments in those days, and every payment on the graph. Reply with JSON only, no markdown: {"proposed":"file SAR" or "clear","reason":"one short sentence"}. Use file SAR when the way the money moved should be reported. Use clear when it should not. Conclude from the whole case. The reason is plain, one sentence, and names no account number.',
+      messages: [{ role: "user", content: brief }],
     }),
   });
   if (!response.ok) throw new Error("The reading did not come back.");

@@ -10,6 +10,8 @@ import {
   MarkerType,
   Position,
   ReactFlow,
+  EdgeLabelRenderer,
+  getBezierPath,
   useReactFlow,
   type Edge,
   type EdgeProps,
@@ -18,16 +20,23 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function hopLabel(hop: Hop) {
+  const [date, time] = hop.timestamp.split(" ");
+  const [, month, day] = date.split("/");
+  return `${money(hop.amount_paid, hop.payment_currency)}\n${MONTHS[Number(month) - 1]} ${Number(day)}, ${time}`;
+}
 const NODE_W = 248;
 const NODE_H = 72;
 const GAP = 40;
 
-type PartyData = { bank: string; entity: string; amount?: string; seen: boolean; marked: boolean };
+type PartyData = { bank: string; entity: string; amount?: string; seen: boolean; marked: boolean; full?: boolean };
 
 function PartyNode({ data }: NodeProps<Node<PartyData>>) {
   return (
     <div
-      title={data.entity}
+      title={data.full ? `${data.bank}. ${data.entity}` : data.entity}
       style={{ width: NODE_W, height: NODE_H }}
       className={`group flex flex-col justify-center rounded-md border px-3 shadow-sm ${
         data.marked
@@ -41,9 +50,14 @@ function PartyNode({ data }: NodeProps<Node<PartyData>>) {
       <Handle id="out-top" type="source" position={Position.Top} className="opacity-0" />
       <Handle id="in" type="target" position={Position.Left} className="opacity-0" />
       <Handle id="out-left" type="source" position={Position.Left} className="opacity-0" />
-      <div className="truncate text-[13px] leading-tight font-medium">{data.bank}</div>
-      {data.amount ? <div className="mt-1 truncate text-[12px] leading-tight text-[#9a3412]">{data.amount}</div> : null}
-      <div className="mt-1 truncate text-[11px] leading-tight opacity-0 group-hover:opacity-100">{data.entity}</div>
+      <div className={`truncate leading-tight font-medium ${data.full ? "text-base" : "text-[13px]"}`}>
+        {data.bank}
+      </div>
+      {data.full ? <div className="mt-1 truncate text-[11px] leading-tight text-stone-500">{data.entity}</div> : null}
+      {!data.full && data.amount ? <div className="mt-1 truncate text-[12px] leading-tight text-[#9a3412]">{data.amount}</div> : null}
+      {!data.full ? (
+        <div className="mt-1 truncate text-[11px] leading-tight opacity-0 group-hover:opacity-100">{data.entity}</div>
+      ) : null}
       <Handle id="out" type="source" position={Position.Right} className="opacity-0" />
       <Handle id="in-right" type="target" position={Position.Right} className="opacity-0" />
       <Handle id="in-bottom" type="target" position={Position.Bottom} className="opacity-0" />
@@ -70,12 +84,53 @@ function returnPath(sx: number, sy: number, tx: number, ty: number, above: boole
   ].join(" ");
 }
 
-function ReturnEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, data }: EdgeProps<Edge<{ above: boolean; lane: number }>>) {
-  const path = returnPath(sourceX, sourceY, targetX, targetY, Boolean(data?.above), data?.lane ?? 0);
-  return <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />;
+function EdgeCaption({ x, y, text, start = false }: { x: number; y: number; text: string; start?: boolean }) {
+  const { getViewport } = useReactFlow();
+  const zoom = getViewport().zoom || 1;
+  const place = start ? "translate(0, -100%)" : "translate(-50%, -100%)";
+  return (
+    <EdgeLabelRenderer>
+      <div
+        style={{
+          transform: `translate(${x}px, ${y}px) ${place} translateY(${-8 / zoom}px)`,
+          fontSize: 11 / zoom,
+          zIndex: 10,
+        }}
+        className="nodrag nopan pointer-events-none absolute rounded bg-white px-1 py-0.5 text-[11px] leading-none font-medium whitespace-nowrap text-[#9a3412] shadow-sm"
+      >
+        {text}
+      </div>
+    </EdgeLabelRenderer>
+  );
 }
 
-const edgeTypes = { return: ReturnEdge, ring: RingEdge };
+function PaymentEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, label }: EdgeProps) {
+  const { getViewport } = useReactFlow();
+  const zoom = getViewport().zoom || 1;
+  const [path] = getBezierPath({ sourceX, sourceY, targetX, targetY });
+  return (
+    <>
+      <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />
+      {label ? <EdgeCaption x={sourceX + 12 / zoom} y={sourceY} text={String(label)} start /> : null}
+    </>
+  );
+}
+
+function ReturnEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, data, label }: EdgeProps<Edge<{ above: boolean; lane: number }>>) {
+  const path = returnPath(sourceX, sourceY, targetX, targetY, Boolean(data?.above), data?.lane ?? 0);
+  const above = Boolean(data?.above);
+  const lane = data?.lane ?? 0;
+  const lift = 28 + lane * 18;
+  const rail = above ? Math.min(sourceY, targetY) - lift : Math.max(sourceY, targetY) + lift;
+  return (
+    <>
+      <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />
+      {label ? <EdgeCaption x={(sourceX + targetX) / 2} y={rail} text={String(label)} /> : null}
+    </>
+  );
+}
+
+const edgeTypes = { payment: PaymentEdge, return: ReturnEdge, ring: RingEdge };
 
 type Side = "left" | "right" | "top" | "bottom";
 
@@ -106,7 +161,7 @@ function targetHandle(side: Side) {
   return "in";
 }
 
-function RingEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, data }: EdgeProps<Edge<{ cx: number; cy: number }>>) {
+function RingEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, data, label }: EdgeProps<Edge<{ cx: number; cy: number }>>) {
   const cx = data?.cx ?? (sourceX + targetX) / 2;
   const cy = data?.cy ?? (sourceY + targetY) / 2;
   const mx = (sourceX + targetX) / 2;
@@ -116,7 +171,14 @@ function RingEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, da
   const len = Math.hypot(ox, oy) || 1;
   const bow = 64;
   const path = `M ${sourceX} ${sourceY} Q ${mx + (ox / len) * bow} ${my + (oy / len) * bow} ${targetX} ${targetY}`;
-  return <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />;
+  return (
+    <>
+      <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />
+      {label ? (
+        <EdgeCaption x={mx + (ox / len) * bow * 0.5} y={my + (oy / len) * bow * 0.5} text={String(label)} />
+      ) : null}
+    </>
+  );
 }
 
 function KeepFitted({
@@ -274,12 +336,14 @@ function placeStack(hops: Hop[]) {
   return place;
 }
 
-function positions(pattern: Pattern, hops: Hop[]) {
+function positions(pattern: Pattern, hops: Hop[], spread = false) {
+  const gap = spread ? 96 : GAP;
+  const reach = spread ? 420 : 200;
   const place = new Map<string, { x: number; y: number }>();
   if (pattern === "CYCLE") {
     const order = hops.map((hop) => hop.from);
     const count = order.length;
-    let scale = 1;
+    let scale = spread ? 1.6 : 1;
     let points = order.map(() => ({ x: 0, y: 0 }));
     for (let attempt = 0; attempt < 18; attempt += 1) {
       const rx = (NODE_W + GAP) * scale;
@@ -297,8 +361,8 @@ function positions(pattern: Pattern, hops: Hop[]) {
 
   if (pattern === "FAN-IN") {
     const target = hops[0].to;
-    const step = NODE_H + GAP;
-    place.set(target.account, { x: NODE_W + 200, y: ((hops.length - 1) * step) / 2 });
+    const step = NODE_H + gap;
+    place.set(target.account, { x: NODE_W + reach, y: ((hops.length - 1) * step) / 2 });
     hops.forEach((hop, index) => {
       place.set(hop.from.account, { x: 0, y: index * step });
     });
@@ -310,10 +374,10 @@ function positions(pattern: Pattern, hops: Hop[]) {
   if (pattern === "STACK") return placeStack(hops);
 
   const origin = hops[0].from;
-  const step = NODE_H + GAP;
+  const step = NODE_H + gap;
   place.set(origin.account, { x: 0, y: ((hops.length - 1) * step) / 2 });
   hops.forEach((hop, index) => {
-    place.set(hop.to.account, { x: NODE_W + 200, y: index * step });
+    place.set(hop.to.account, { x: NODE_W + reach, y: index * step });
   });
   return place;
 }
@@ -325,6 +389,7 @@ export function TraceGraph({
   className,
   emphasizeLatest = true,
   highlight = false,
+  full = false,
 }: {
   pattern: Pattern;
   hops: Hop[];
@@ -332,9 +397,10 @@ export function TraceGraph({
   className?: string;
   emphasizeLatest?: boolean;
   highlight?: boolean;
+  full?: boolean;
 }) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
-  const place = positions(pattern, hops);
+  const place = positions(pattern, hops, full);
   const parties = new Map<string, Hop["from"]>();
   for (const hop of hops) {
     parties.set(hop.from.account, hop.from);
@@ -357,9 +423,10 @@ export function TraceGraph({
     data: {
       bank: party.bank_name,
       entity: party.entity_name,
-      amount: arrived.get(account),
+      amount: full ? undefined : arrived.get(account),
       seen: seen.has(account),
       marked: highlight && seen.has(account),
+      full,
     },
     draggable: false,
     connectable: false,
@@ -427,7 +494,8 @@ export function TraceGraph({
       target: hop.to.account,
       sourceHandle: exit ? sourceHandle(exit) : back ? (above ? "out-top" : "out-bottom") : "out",
       targetHandle: entry ? targetHandle(entry) : back ? (above ? "in-top" : "in-bottom") : "in",
-      type: ring ? "ring" : back ? "return" : "default",
+      type: ring ? "ring" : back ? "return" : full ? "payment" : "default",
+      label: full ? hopLabel(hop) : undefined,
       data: ring && cycleCenter ? cycleCenter : back ? { above, lane } : undefined,
       markerEnd: { type: MarkerType.ArrowClosed, color: stroke, width: 16, height: 16 },
       animated: latest,

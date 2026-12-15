@@ -105,16 +105,16 @@ export function FleetStrip() {
   };
 
   return (
-    <header className="flex shrink-0 items-center gap-6 overflow-x-auto border-b border-stone-200/80 px-5 py-3">
-      <Link href="/" className="sticky left-0 shrink-0 bg-[#f6f3ee] pr-2 font-serif text-xl leading-none tracking-tight text-stone-900">
+    <header className="flex shrink-0 items-center gap-6 border-b border-stone-200/80 px-5 py-3">
+      <Link href="/" className="shrink-0 font-serif text-xl leading-none tracking-tight text-stone-900">
         Fraudster
       </Link>
-      <div className="ml-auto flex shrink-0 items-start gap-6">
-        <div>
+      <div className="flex min-w-0 flex-1 items-start justify-end gap-6">
+        <div className="min-w-0">
           <p className="text-xs text-stone-500">
             Inspect{ready ? <span key={`inspect-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("inspect")}`}> ({formatCount(waitingAgents.length)})</span> : null}
           </p>
-          <div data-intro-target="inspect" className="mt-2 flex min-h-7 items-center gap-2">
+          <div data-intro-target="inspect" className="mt-2 flex min-h-7 items-center gap-2 overflow-x-auto">
             {inspectRow.map((agent) => (
               <button
                 key={agent.id}
@@ -136,14 +136,14 @@ export function FleetStrip() {
             ))}
           </div>
         </div>
-        <p data-intro-target="running" className="text-xs text-stone-500">
+        <p data-intro-target="running" className="shrink-0 text-xs text-stone-500">
           Running{running !== null ? <span className="tabular-nums"> ({formatCount(running)})</span> : null}
         </p>
         <Link
           href="/done"
           data-intro-target="done"
           aria-current={pathname === "/done" ? "page" : undefined}
-          className={`rounded-md text-xs text-stone-500 ${pathname === "/done" ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""}`}
+          className={`shrink-0 rounded-md text-xs text-stone-500 ${pathname === "/done" ? "ring-2 ring-stone-900 ring-offset-2 ring-offset-[#f6f3ee]" : ""}`}
         >
           Done{decided !== null ? <span key={`done-${tick}`} className={`inline-block origin-center tabular-nums ${countClass("done")}`}> ({formatCount(decided)})</span> : null}
         </Link>
@@ -152,7 +152,7 @@ export function FleetStrip() {
           aria-label="Presets"
           aria-expanded={presets}
           onClick={() => setPresets(true)}
-          className="self-center cursor-pointer"
+          className="shrink-0 self-center cursor-pointer"
         >
           <AgentAvatar name="Presets" size={28} />
         </button>

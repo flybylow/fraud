@@ -185,8 +185,11 @@ export const realCases: RealCase[] = [
   },
 ];
 
-/** Agent 01. The proposal is written when this case is opened. */
-export const liveReadId = realCases[0].id;
+/** Open cases except Agent 02. That one stays prepared, so there is a wrong answer to catch. */
+export function isLiveRead(id: string) {
+  const item = realCases.find((entry) => entry.id === id);
+  return Boolean(item && !item.wrong);
+}
 
 export const settledCases: RealCase[] = settledSpecs.map(({ raw, pattern, headline, proposed, wrong }) => ({
   id: raw.id,
@@ -303,6 +306,27 @@ export function conductorGroups() {
 
 export function currenciesIn(trace: Hop[]) {
   return new Set(trace.map((hop) => hop.payment_currency)).size;
+}
+
+export function readingBrief(item: RealCase) {
+  const found = patternFound(item.pattern);
+  const account = accountBrief(item);
+  const currencies = currenciesIn(item.trace);
+  const payments = item.trace
+    .map((hop, index) => {
+      return `${index + 1}. ${hop.timestamp}: ${hop.from.entity_name} at ${hop.from.bank_name} paid ${hop.amount_paid} ${hop.payment_currency} to ${hop.to.entity_name} at ${hop.to.bank_name}.`;
+    })
+    .join("\n");
+  return [
+    item.headline,
+    `Detected a ${found.name.toLowerCase()}. ${found.seen}.`,
+    `${account.name} at ${account.bank}. ${account.movement}`,
+    `${item.trace.length} payments. ${currencies} ${currencies === 1 ? "currency" : "currencies"}.`,
+    `${item.backgroundCount} other payments in these days.`,
+    `From ${item.window.start} to ${item.window.end}.`,
+    "Every payment on the graph, in time order:",
+    payments,
+  ].join("\n");
 }
 
 type DecisionAction = "approve" | "redirect" | "dismiss" | "file" | "clear";

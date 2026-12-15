@@ -152,5 +152,1447 @@
       "is_laundering": true,
       "role": "trace"
     }
+  ],
+  "background": [
+    {
+      "timestamp": "2022/09/06 13:33",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "818.01",
+      "receiving_currency": "Euro",
+      "amount_paid": "818.01",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 13:59",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "1027.95",
+      "receiving_currency": "Euro",
+      "amount_paid": "1027.95",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 16:36",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "46839.72",
+      "receiving_currency": "Euro",
+      "amount_paid": "46839.72",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 16:55",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "32348.46",
+      "receiving_currency": "Euro",
+      "amount_paid": "32348.46",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/06 16:56",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "2411.21",
+      "receiving_currency": "Euro",
+      "amount_paid": "2411.21",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 02:01",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "32348.46",
+      "receiving_currency": "Euro",
+      "amount_paid": "32348.46",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 02:08",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "2411.21",
+      "receiving_currency": "Euro",
+      "amount_paid": "2411.21",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 02:19",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "46839.72",
+      "receiving_currency": "Euro",
+      "amount_paid": "46839.72",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 05:03",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "818.01",
+      "receiving_currency": "Euro",
+      "amount_paid": "818.01",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 05:07",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "1027.95",
+      "receiving_currency": "Euro",
+      "amount_paid": "1027.95",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 07:10",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "1506.45",
+      "receiving_currency": "Euro",
+      "amount_paid": "1506.45",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 07:20",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "602.56",
+      "receiving_currency": "Euro",
+      "amount_paid": "602.56",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 09:16",
+      "from": {
+        "account": "80F3ACA20",
+        "entity_id": "800CB6EC0",
+        "entity_name": "Corporation #2053",
+        "bank_id": "36121",
+        "bank_name": "The Pine Federal Bank"
+      },
+      "to": {
+        "account": "80F3ACA20",
+        "entity_id": "800CB6EC0",
+        "entity_name": "Corporation #2053",
+        "bank_id": "36121",
+        "bank_name": "The Pine Federal Bank"
+      },
+      "amount_received": "15432.70",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "11697.64",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 09:44",
+      "from": {
+        "account": "8092657C0",
+        "entity_id": "800C6DAF0",
+        "entity_name": "Partnership #36005",
+        "bank_id": "122055",
+        "bank_name": "Canada Bank #24"
+      },
+      "to": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "amount_received": "161.95",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "161.95",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 09:49",
+      "from": {
+        "account": "8092657C0",
+        "entity_id": "800C6DAF0",
+        "entity_name": "Partnership #36005",
+        "bank_id": "122055",
+        "bank_name": "Canada Bank #24"
+      },
+      "to": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "amount_received": "265.49",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "265.49",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 15:11",
+      "from": {
+        "account": "100428858",
+        "entity_id": "800C80230",
+        "entity_name": "Partnership #19472",
+        "bank_id": "70",
+        "bank_name": "Oasis Thrift"
+      },
+      "to": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "amount_received": "206.81",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "206.81",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 15:24",
+      "from": {
+        "account": "100428858",
+        "entity_id": "800C80230",
+        "entity_name": "Partnership #19472",
+        "bank_id": "70",
+        "bank_name": "Oasis Thrift"
+      },
+      "to": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "amount_received": "594.56",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "594.56",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 21:29",
+      "from": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "to": {
+        "account": "809AAD870",
+        "entity_id": "800CB4240",
+        "entity_name": "Corporation #21505",
+        "bank_id": "126191",
+        "bank_name": "Canada Bank #47"
+      },
+      "amount_received": "13926230.01",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "13926230.01",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/07 22:00",
+      "from": {
+        "account": "8063DFCD0",
+        "entity_id": "800901EF0",
+        "entity_name": "Sole Proprietorship #4553",
+        "bank_id": "3229",
+        "bank_name": "Arbor Savings Bank"
+      },
+      "to": {
+        "account": "8063DFCD0",
+        "entity_id": "800901EF0",
+        "entity_name": "Sole Proprietorship #4553",
+        "bank_id": "3229",
+        "bank_name": "Arbor Savings Bank"
+      },
+      "amount_received": "2440.70",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "1850.00",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 02:00",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "1027.95",
+      "receiving_currency": "Euro",
+      "amount_paid": "1027.95",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 02:19",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "818.01",
+      "receiving_currency": "Euro",
+      "amount_paid": "818.01",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 03:33",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "2411.21",
+      "receiving_currency": "Euro",
+      "amount_paid": "2411.21",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 03:44",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "46839.72",
+      "receiving_currency": "Euro",
+      "amount_paid": "46839.72",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 03:49",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "32348.46",
+      "receiving_currency": "Euro",
+      "amount_paid": "32348.46",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 11:02",
+      "from": {
+        "account": "8092657C0",
+        "entity_id": "800C6DAF0",
+        "entity_name": "Partnership #36005",
+        "bank_id": "122055",
+        "bank_name": "Canada Bank #24"
+      },
+      "to": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "amount_received": "161.95",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "161.95",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 11:05",
+      "from": {
+        "account": "8092657C0",
+        "entity_id": "800C6DAF0",
+        "entity_name": "Partnership #36005",
+        "bank_id": "122055",
+        "bank_name": "Canada Bank #24"
+      },
+      "to": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "amount_received": "265.49",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "265.49",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 13:03",
+      "from": {
+        "account": "80FBC0EE0",
+        "entity_id": "8006B5B20",
+        "entity_name": "Partnership #42726",
+        "bank_id": "221032",
+        "bank_name": "France Bank #520"
+      },
+      "to": {
+        "account": "80FBC0EE0",
+        "entity_id": "8006B5B20",
+        "entity_name": "Partnership #42726",
+        "bank_id": "221032",
+        "bank_name": "France Bank #520"
+      },
+      "amount_received": "980933.38",
+      "receiving_currency": "Rupee",
+      "amount_paid": "11398.19",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 13:03",
+      "from": {
+        "account": "80FBC0EE0",
+        "entity_id": "8006B5B20",
+        "entity_name": "Partnership #42726",
+        "bank_id": "221032",
+        "bank_name": "France Bank #520"
+      },
+      "to": {
+        "account": "804BDD750",
+        "entity_id": "800B3DEF0",
+        "entity_name": "Corporation #47082",
+        "bank_id": "212818",
+        "bank_name": "India Bank #30"
+      },
+      "amount_received": "3392.22",
+      "receiving_currency": "Rupee",
+      "amount_paid": "3392.22",
+      "payment_currency": "Rupee",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 15:08",
+      "from": {
+        "account": "8063DFCD0",
+        "entity_id": "800901EF0",
+        "entity_name": "Sole Proprietorship #4553",
+        "bank_id": "3229",
+        "bank_name": "Arbor Savings Bank"
+      },
+      "to": {
+        "account": "80640FE10",
+        "entity_id": "800D64720",
+        "entity_name": "Partnership #20497",
+        "bank_id": "7042",
+        "bank_name": "Sappo Federal Bank"
+      },
+      "amount_received": "862.52",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "862.52",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 17:30",
+      "from": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "to": {
+        "account": "809AAD870",
+        "entity_id": "800CB4240",
+        "entity_name": "Corporation #21505",
+        "bank_id": "126191",
+        "bank_name": "Canada Bank #47"
+      },
+      "amount_received": "13926230.01",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "13926230.01",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 18:19",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "602.56",
+      "receiving_currency": "Euro",
+      "amount_paid": "602.56",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 18:21",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "1506.45",
+      "receiving_currency": "Euro",
+      "amount_paid": "1506.45",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 22:16",
+      "from": {
+        "account": "100428858",
+        "entity_id": "800C80230",
+        "entity_name": "Partnership #19472",
+        "bank_id": "70",
+        "bank_name": "Oasis Thrift"
+      },
+      "to": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "amount_received": "206.81",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "206.81",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/08 22:17",
+      "from": {
+        "account": "100428858",
+        "entity_id": "800C80230",
+        "entity_name": "Partnership #19472",
+        "bank_id": "70",
+        "bank_name": "Oasis Thrift"
+      },
+      "to": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "amount_received": "594.56",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "594.56",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 05:52",
+      "from": {
+        "account": "80F3AC9D0",
+        "entity_id": "80046FEB0",
+        "entity_name": "Sole Proprietorship #54228",
+        "bank_id": "116845",
+        "bank_name": "National Bank of Chicago"
+      },
+      "to": {
+        "account": "80F3ACA20",
+        "entity_id": "800CB6EC0",
+        "entity_name": "Corporation #2053",
+        "bank_id": "36121",
+        "bank_name": "The Pine Federal Bank"
+      },
+      "amount_received": "3919.00",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "3919.00",
+      "payment_currency": "US Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 06:23",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BADF930",
+        "entity_id": "80062B100",
+        "entity_name": "Partnership #50633",
+        "bank_id": "12",
+        "bank_name": "National Bank of the East"
+      },
+      "amount_received": "17589.94",
+      "receiving_currency": "Euro",
+      "amount_paid": "17589.94",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 06:26",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BADF930",
+        "entity_id": "80062B100",
+        "entity_name": "Partnership #50633",
+        "bank_id": "12",
+        "bank_name": "National Bank of the East"
+      },
+      "amount_received": "2314.59",
+      "receiving_currency": "Euro",
+      "amount_paid": "2314.59",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 06:28",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BADF930",
+        "entity_id": "80062B100",
+        "entity_name": "Partnership #50633",
+        "bank_id": "12",
+        "bank_name": "National Bank of the East"
+      },
+      "amount_received": "4810.26",
+      "receiving_currency": "Euro",
+      "amount_paid": "4810.26",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 06:43",
+      "from": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "to": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "amount_received": "1534.26",
+      "receiving_currency": "Euro",
+      "amount_paid": "2371.87",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 07:55",
+      "from": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "to": {
+        "account": "809AAD870",
+        "entity_id": "800CB4240",
+        "entity_name": "Corporation #21505",
+        "bank_id": "126191",
+        "bank_name": "Canada Bank #47"
+      },
+      "amount_received": "13926230.01",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "13926230.01",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 10:05",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "46839.72",
+      "receiving_currency": "Euro",
+      "amount_paid": "46839.72",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 10:09",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "32348.46",
+      "receiving_currency": "Euro",
+      "amount_paid": "32348.46",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 10:26",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "2411.21",
+      "receiving_currency": "Euro",
+      "amount_paid": "2411.21",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 11:20",
+      "from": {
+        "account": "100428858",
+        "entity_id": "800C80230",
+        "entity_name": "Partnership #19472",
+        "bank_id": "70",
+        "bank_name": "Oasis Thrift"
+      },
+      "to": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "amount_received": "206.81",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "206.81",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 11:27",
+      "from": {
+        "account": "100428858",
+        "entity_id": "800C80230",
+        "entity_name": "Partnership #19472",
+        "bank_id": "70",
+        "bank_name": "Oasis Thrift"
+      },
+      "to": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "amount_received": "594.56",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "594.56",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 12:00",
+      "from": {
+        "account": "8092657C0",
+        "entity_id": "800C6DAF0",
+        "entity_name": "Partnership #36005",
+        "bank_id": "122055",
+        "bank_name": "Canada Bank #24"
+      },
+      "to": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "amount_received": "161.95",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "161.95",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 12:12",
+      "from": {
+        "account": "8092657C0",
+        "entity_id": "800C6DAF0",
+        "entity_name": "Partnership #36005",
+        "bank_id": "122055",
+        "bank_name": "Canada Bank #24"
+      },
+      "to": {
+        "account": "80982E450",
+        "entity_id": "800C9FA20",
+        "entity_name": "Sole Proprietorship #10270",
+        "bank_id": "125575",
+        "bank_name": "Canada Bank #42"
+      },
+      "amount_received": "265.49",
+      "receiving_currency": "Canadian Dollar",
+      "amount_paid": "265.49",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 12:33",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "602.56",
+      "receiving_currency": "Euro",
+      "amount_paid": "602.56",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 12:43",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "1506.45",
+      "receiving_currency": "Euro",
+      "amount_paid": "1506.45",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 13:48",
+      "from": {
+        "account": "804E82AB0",
+        "entity_id": "800961030",
+        "entity_name": "Sole Proprietorship #47794",
+        "bank_id": "313473",
+        "bank_name": "Slovakia Bank #5923"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "40.26",
+      "receiving_currency": "Euro",
+      "amount_paid": "40.26",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 15:05",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "818.01",
+      "receiving_currency": "Euro",
+      "amount_paid": "818.01",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 15:07",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "807880710",
+        "entity_id": "80069ED80",
+        "entity_name": "Corporation #23819",
+        "bank_id": "21745",
+        "bank_name": "Austria Bank #2"
+      },
+      "amount_received": "1027.95",
+      "receiving_currency": "Euro",
+      "amount_paid": "1027.95",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 19:55",
+      "from": {
+        "account": "801B57E30",
+        "entity_id": "800770290",
+        "entity_name": "Partnership #40957",
+        "bank_id": "24482",
+        "bank_name": "France Bank #103"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "5052.47",
+      "receiving_currency": "Euro",
+      "amount_paid": "5052.47",
+      "payment_currency": "Euro",
+      "payment_format": "Cash",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/09 19:58",
+      "from": {
+        "account": "801B57E30",
+        "entity_id": "800770290",
+        "entity_name": "Partnership #40957",
+        "bank_id": "24482",
+        "bank_name": "France Bank #103"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "1003.98",
+      "receiving_currency": "Euro",
+      "amount_paid": "1003.98",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/10 00:13",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "602.56",
+      "receiving_currency": "Euro",
+      "amount_paid": "602.56",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/10 00:24",
+      "from": {
+        "account": "803126F70",
+        "entity_id": "800820E50",
+        "entity_name": "Corporation #20654",
+        "bank_id": "28183",
+        "bank_name": "Slovakia Bank #547"
+      },
+      "to": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "amount_received": "1506.45",
+      "receiving_currency": "Euro",
+      "amount_paid": "1506.45",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/10 02:04",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "32348.46",
+      "receiving_currency": "Euro",
+      "amount_paid": "32348.46",
+      "payment_currency": "Euro",
+      "payment_format": "Cheque",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/10 02:12",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "2411.21",
+      "receiving_currency": "Euro",
+      "amount_paid": "2411.21",
+      "payment_currency": "Euro",
+      "payment_format": "Credit Card",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/10 02:16",
+      "from": {
+        "account": "804E82A60",
+        "entity_id": "8006E32B0",
+        "entity_name": "Corporation #46352",
+        "bank_id": "12561",
+        "bank_name": "Spain Bank #37"
+      },
+      "to": {
+        "account": "80BB6B6A0",
+        "entity_id": "8008CC870",
+        "entity_name": "Partnership #52326",
+        "bank_id": "117907",
+        "bank_name": "France Bank #63"
+      },
+      "amount_received": "46839.72",
+      "receiving_currency": "Euro",
+      "amount_paid": "46839.72",
+      "payment_currency": "Euro",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    },
+    {
+      "timestamp": "2022/09/10 06:42",
+      "from": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "to": {
+        "account": "8095D1790",
+        "entity_id": "800C92120",
+        "entity_name": "Partnership #7164",
+        "bank_id": "225454",
+        "bank_name": "Canada Bank #44"
+      },
+      "amount_received": "11526.27",
+      "receiving_currency": "US Dollar",
+      "amount_paid": "15206.61",
+      "payment_currency": "Canadian Dollar",
+      "payment_format": "ACH",
+      "is_laundering": false,
+      "role": "background"
+    }
   ]
 }

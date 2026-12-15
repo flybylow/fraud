@@ -65,7 +65,7 @@ The cycle leaves Corporation #31445 at India Bank #26 and returns to that same c
 
 ## JSON and RDF
 
-The case JSON is what the app and the agents read. The Turtle is the explanation graph, and only for the trace. Do not convert the 5 million rows.
+The case JSON is what the app and the live reading use. The Turtle is on disk for the original cycle and fan-out hops, and the app does not query it. Why that file stays interesting, and how it would be used, is in [2026-12-15-rdf.md](2026-12-15-rdf.md). Do not convert the 5 million rows.
 
 SPARQL can return the same trace Neo4j would show here. Each hop is a `aml:Transfer` with from, to, amount, currency, and time. `ORDER BY ?time` is the path. A property path (`aml:sentTo+`) answers "does this return to the start?" and it does for the cycle, and does not for the fan-out. Property paths do not hand back the intermediate steps the way Cypher's path object does. These traces are 5 and 9 hops, so ordering the transfers is the path. Visualization reads those edges. It does not need Neo4j.
 
@@ -83,4 +83,4 @@ Timed 2026-12-14 on `traces.ttl` (249 triples) with `@comunica/query-sparql-file
 | Oxigraph load of the same file | 7 ms |
 | Oxigraph warm cycle / ASK | 0.4 ms / 0.03 ms |
 
-The slowness is the engine starting, once per process. After that, a case trace is a couple of milliseconds. Keep one `QueryEngine` alive. Do not construct one per click, and do not point Comunica at the 5 million-row file. The replay clock reads the case JSON. SPARQL runs when a case is opened or when the pattern closes. Oxigraph is faster per query and unnecessary at this size.
+The slowness is the engine starting, once per process. After that, a case trace is a couple of milliseconds. Keep one `QueryEngine` alive. Do not construct one per click, and do not point Comunica at the 5 million-row file. The replay clock reads the case JSON. In this trial, SPARQL was the query for an opened case or a closed pattern. The app does not run it. Oxigraph is faster per query and unnecessary at this size.
