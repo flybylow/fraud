@@ -84,34 +84,50 @@ function returnPath(sx: number, sy: number, tx: number, ty: number, above: boole
   ].join(" ");
 }
 
-function EdgeCaption({ x, y, text, start = false }: { x: number; y: number; text: string; start?: boolean }) {
-  const { getViewport } = useReactFlow();
-  const zoom = getViewport().zoom || 1;
-  const place = start ? "translate(0, -100%)" : "translate(-50%, -100%)";
+function EdgeCaption({
+  x,
+  y,
+  text,
+  span,
+  nx = 0,
+  ny = -1,
+}: {
+  x: number;
+  y: number;
+  text: string;
+  span: number;
+  nx?: number;
+  ny?: number;
+}) {
+  const zoom = useReactFlow().getViewport().zoom || 1;
+  const [amount, when] = text.split("\n");
+  const chars = Math.max(amount.length, (when ?? "").length, 1);
+  const room = Math.max(span, 1) * zoom;
+  const visual = Math.min(9, (room * 0.88) / (chars * 0.56));
+  const nudge = (visual * 0.85) / zoom;
   return (
     <EdgeLabelRenderer>
       <div
         style={{
-          transform: `translate(${x}px, ${y}px) ${place} translateY(${-8 / zoom}px)`,
-          fontSize: 11 / zoom,
-          zIndex: 10,
+          transform: `translate(-50%, -50%) translate(${x + nx * nudge}px, ${y + ny * nudge}px)`,
+          fontSize: visual / zoom,
         }}
-        className="nodrag nopan pointer-events-none absolute rounded bg-white px-1 py-0.5 text-[11px] leading-none font-medium whitespace-nowrap text-[#9a3412] shadow-sm"
+        className="nodrag nopan pointer-events-none absolute text-center leading-none whitespace-nowrap text-[#9a3412]"
       >
-        {text}
+        <div className="font-medium">{amount}</div>
+        {when ? <div className="mt-px">{when}</div> : null}
       </div>
     </EdgeLabelRenderer>
   );
 }
 
 function PaymentEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, label }: EdgeProps) {
-  const { getViewport } = useReactFlow();
-  const zoom = getViewport().zoom || 1;
-  const [path] = getBezierPath({ sourceX, sourceY, targetX, targetY });
+  const [path, labelX, labelY] = getBezierPath({ sourceX, sourceY, targetX, targetY });
+  const span = Math.hypot(targetX - sourceX, targetY - sourceY);
   return (
     <>
       <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />
-      {label ? <EdgeCaption x={sourceX + 12 / zoom} y={sourceY} text={String(label)} start /> : null}
+      {label ? <EdgeCaption x={labelX} y={labelY} text={String(label)} span={span} /> : null}
     </>
   );
 }
@@ -125,7 +141,14 @@ function ReturnEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, 
   return (
     <>
       <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />
-      {label ? <EdgeCaption x={(sourceX + targetX) / 2} y={rail} text={String(label)} /> : null}
+      {label ? (
+        <EdgeCaption
+          x={(sourceX + targetX) / 2}
+          y={rail}
+          text={String(label)}
+          span={Math.hypot(targetX - sourceX, targetY - sourceY)}
+        />
+      ) : null}
     </>
   );
 }
@@ -169,13 +192,21 @@ function RingEdge({ id, sourceX, sourceY, targetX, targetY, style, markerEnd, da
   const ox = mx - cx;
   const oy = my - cy;
   const len = Math.hypot(ox, oy) || 1;
-  const bow = 64;
+  const bow = 48;
   const path = `M ${sourceX} ${sourceY} Q ${mx + (ox / len) * bow} ${my + (oy / len) * bow} ${targetX} ${targetY}`;
+  const span = Math.hypot(targetX - sourceX, targetY - sourceY);
   return (
     <>
       <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} />
       {label ? (
-        <EdgeCaption x={mx + (ox / len) * bow * 0.5} y={my + (oy / len) * bow * 0.5} text={String(label)} />
+        <EdgeCaption
+          x={mx + (ox / len) * bow * 0.5}
+          y={my + (oy / len) * bow * 0.5}
+          text={String(label)}
+          span={span}
+          nx={ox / len}
+          ny={oy / len}
+        />
       ) : null}
     </>
   );
@@ -466,6 +497,40 @@ export function TraceGraph({
     );
   }
 
+  if (full && place.size > 0) {
+    const points = [...place.values()];
+    const minX = Math.min(...points.map((point) => point.x));
+    const maxX = Math.max(...points.map((point) => point.x));
+    const minY = Math.min(...points.map((point) => point.y));
+    const maxY = Math.max(...points.map((point) => point.y));
+    const margin = 140;
+    const pad = { bank: "", entity: "", seen: false, marked: false };
+    nodes.push(
+      {
+        id: "pad-label-nw",
+        type: "pad",
+        position: { x: minX - margin, y: minY - margin },
+        data: pad,
+        width: 1,
+        height: 1,
+        draggable: false,
+        selectable: false,
+        connectable: false,
+      },
+      {
+        id: "pad-label-se",
+        type: "pad",
+        position: { x: maxX + NODE_W + margin, y: maxY + NODE_H + margin },
+        data: pad,
+        width: 1,
+        height: 1,
+        draggable: false,
+        selectable: false,
+        connectable: false,
+      },
+    );
+  }
+
   let topLane = 0;
   let bottomLane = 0;
   const cyclePoints = pattern === "CYCLE" ? [...place.values()] : [];
@@ -519,7 +584,7 @@ export function TraceGraph({
         edgeTypes={edgeTypes}
         fitView
         fitViewOptions={{ padding: "8%" }}
-        minZoom={0.2}
+        minZoom={0.05}
         proOptions={{ hideAttribution: true }}
         nodesDraggable={false}
         nodesConnectable={false}

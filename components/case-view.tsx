@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { AgentAvatar } from "@/components/agent-avatar";
 import { TraceGraph } from "@/components/trace-graph";
 import { useSupervision, type AuditAction } from "@/components/supervision";
-import { accountBrief, currenciesIn, decisionLine, decisionOutcome, isLiveRead, patternFound, readingBrief, selectionMade, settledMark, type RealCase } from "@/lib/cases";
+import { accountBrief, currenciesIn, decisionLine, decisionOutcome, isLiveRead, patternFound, selectionMade, settledMark, type RealCase } from "@/lib/cases";
 import { arrivedAgents, namedAgent } from "@/lib/fleet";
 import { loadReading, type LiveReading } from "@/lib/live-reading";
 
@@ -64,6 +64,38 @@ function Reason({ text }: { text: string }) {
           {open ? "Less" : "More"}
         </button>
       ) : null}
+    </div>
+  );
+}
+
+function SentNote({ item }: { item: RealCase }) {
+  const found = patternFound(item.pattern);
+  const account = accountBrief(item);
+  const currencies = currenciesIn(item.trace);
+  const facts = [
+    `Detected a ${found.name.toLowerCase()}. ${found.seen}.`,
+    `${account.name} at ${account.bank}. ${account.movement}`,
+    `${item.trace.length} payments. ${currencies} ${currencies === 1 ? "currency" : "currencies"}.`,
+    `${item.backgroundCount} other payments in these days.`,
+    `From ${item.window.start} to ${item.window.end}.`,
+  ];
+  return (
+    <div className="min-h-0 overflow-auto pr-1 text-sm leading-5 text-stone-900">
+      <h3 className="font-medium">{item.headline}</h3>
+      <ul className="mt-2 list-disc space-y-1 pl-4">
+        {facts.map((fact) => (
+          <li key={fact}>{fact}</li>
+        ))}
+      </ul>
+      <h3 className="mt-4 font-medium">Every payment on the graph, in time</h3>
+      <ol className="mt-2 list-decimal space-y-1 pl-4">
+        {item.trace.map((hop, index) => (
+          <li key={`${hop.timestamp}-${index}`}>
+            {hop.timestamp}: {hop.from.entity_name} at {hop.from.bank_name} paid {hop.amount_paid} {hop.payment_currency} to{" "}
+            {hop.to.entity_name} at {hop.to.bank_name}.
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -369,16 +401,7 @@ export function CaseView({ item }: { item: RealCase }) {
               full
               className="min-h-0"
             />
-            <div className="min-h-0 overflow-auto pr-1 text-sm leading-5 text-[#9a3412]">
-              {readingBrief(item)
-                .split("\n")
-                .filter((line) => line.length > 0)
-                .map((line, index) => (
-                  <p key={index} className={index === 0 ? "font-medium" : "mt-2"}>
-                    {line}
-                  </p>
-                ))}
-            </div>
+            <SentNote item={item} />
           </div>
         ) : (
           <TraceGraph

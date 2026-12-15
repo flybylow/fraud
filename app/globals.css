@@ -187,3 +187,7 @@ body {
 .note-out {
   animation: note-out 0.6s ease forwards;
 }
+
+nextjs-portal {
+  display: none;
+}
