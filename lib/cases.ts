@@ -262,7 +262,7 @@ export function accountBrief(item: RealCase) {
             : item.pattern === "STACK"
               ? "The money left this account and moved on."
               : `Money came in from ${others} accounts, then went back out.`;
-  return { name: party.entity_name, bank: party.bank_name, movement };
+  return { name: party.entity_name, bank: party.bank_name, movement, account: party.account };
 }
 
 const SHAPE_NAME: Record<RealCase["pattern"], string> = {

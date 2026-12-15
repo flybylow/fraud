@@ -1,0 +1,15 @@
+---
+description: No em dashes in user-facing copy
+alwaysApply: true
+---
+
+# No em dashes in UI copy
+
+Never use an em dash (`—`) or en dash as a clause break in user-facing strings.
+
+Use a comma, period, or rewrite as two sentences instead.
+
+Bad: `Some agent proposals are wrong — people can correct them.`
+Good: `Some agent proposals are wrong, people can correct them.`
+
+Comments and docs may use dashes for technical asides; product UI must not.

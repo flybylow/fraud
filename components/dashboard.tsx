@@ -8,7 +8,7 @@ import { conductorGroups, decisionGrade, realCase, realCases, type Pattern } fro
 import { arrivedAgents, FLEET_TOTAL, fleetSnapshot, formatCount, inspectable } from "@/lib/fleet";
 import { restartBeginning, useSupervision, type AuditAction } from "@/components/supervision";
 
-const PREMISE = "You supervise a fleet of agents. Some of the agent proposals are wrong. Catch them.";
+const PREMISE = "Some agent proposals are wrong. People can correct them.";
 
 function PremiseInfo({ className }: { className?: string }) {
   return (
@@ -19,7 +19,7 @@ function PremiseInfo({ className }: { className?: string }) {
 }
 
 function decisionMark(item: { proposed: "file SAR" | "clear" }, action: AuditAction | undefined) {
-  if (!action) return { label: "Needs inspection", urgent: true };
+  if (!action) return { label: "Review", urgent: true };
   if (action === "redirect") return { label: "Returned", urgent: false };
   if (action === "dismiss") return { label: "Set aside", urgent: false };
   if (action === "clear" || (action === "approve" && item.proposed === "clear")) return { label: "Cleared", urgent: false };
@@ -135,9 +135,13 @@ export function Dashboard() {
     return (
       <div className={`desk-opening ${playing ? "pointer-events-none" : ""}`} style={{ opacity: openingFade }}>
         <AgentAvatar name="Guide" guide size={64} />
-        <h1>Agents are ready to analyze:</h1>
+        <h1>You supervise agents that detect fraud</h1>
+        <p className="desk-lead">
+          A fleet works the payments on its own.
+          <br />
+          Some agent proposals are wrong, people can correct them.
+        </p>
         <p className="desk-records">{formatCount(FLEET_TOTAL)} records.</p>
-        <p className="desk-lead">Potential fraudsters will be shown here.</p>
         <button
           type="button"
           onClick={(event) => {
@@ -148,9 +152,6 @@ export function Dashboard() {
         >
           Start analyzing
         </button>
-        <div className={`mt-6 ${playing ? "opacity-0" : ""}`}>
-          <PremiseInfo />
-        </div>
       </div>
     );
   }
@@ -158,27 +159,25 @@ export function Dashboard() {
   return (
     <div className="desk-page">
       <div className="desk-task">
-        <div className="desk-headline-row">
-          <h1 className="desk-headline">You supervise a fleet of agents that detect fraudulent transactions</h1>
-          <PremiseInfo />
-        </div>
-        <div className="desk-task-actions">
+        <div className="desk-task-main">
+          <div className="desk-headline-row">
+            <h1 className="desk-headline">Inspect</h1>
+            <PremiseInfo className="desk-info-tip" />
+          </div>
+          <p className="desk-page-lead">Cases waiting for your decision.</p>
           {ready && progress < 1 ? (
             <button type="button" onClick={() => (playing ? pause() : start())} className="desk-pause">
               {playing ? "Pause" : "Start analyzing"}
             </button>
           ) : null}
-          <button type="button" onClick={() => restartBeginning()} className="desk-restart">
-            Restart analyze
-          </button>
         </div>
+        <button type="button" onClick={() => restartBeginning()} className="desk-restart">
+          Restart analyze
+        </button>
       </div>
 
       <div className="desk-desk">
-        <section aria-label="Agents to inspect">
-          {rows === null || (rows.length === 0 && progress < 1) ? null : rows.length > 0 || open?.length === 0 ? (
-            <p className="desk-eyebrow">Agents to inspect</p>
-          ) : null}
+        <section aria-label="Inspect">
           {rows === null || rows.length === 0 ? null : (
             <div className="desk-grid">
               <div className="desk-grid-head" aria-hidden>
@@ -207,7 +206,7 @@ export function Dashboard() {
                               title={review.headline}
                               className="desk-member desk-member-link"
                             >
-                              <PatternToken pattern={agent.pattern} size="sm" />
+                              <PatternToken pattern={agent.pattern} />
                               <p className="desk-agent-text">{review.headline}</p>
                               <StatusMark label={mark.label} urgent={mark.urgent} />
                             </Link>
@@ -225,7 +224,7 @@ export function Dashboard() {
                     pattern={row.agent.pattern}
                     headline={review.headline}
                     href={`/case/${row.agent.id}`}
-                    mark="Needs inspection"
+                    mark="Review"
                     urgent
                   />
                 );

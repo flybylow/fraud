@@ -1,0 +1,4 @@
+{
+  "proposed": "file SAR",
+  "reason": "Gather-scatter pattern with rapid inbound-outbound transfers suggests potential layering or value movement obfuscation."
+}

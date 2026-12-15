@@ -42,7 +42,7 @@ export function InfoTip({
         aria-expanded={open}
         aria-controls={tipId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-grid size-[1.1em] cursor-pointer place-items-center text-stone-400 transition-colors hover:text-stone-600"
+        className="desk-tip-trigger inline-grid size-[1.1em] cursor-pointer place-items-center"
       >
         <Info className="h-[0.85em] w-[0.85em]" strokeWidth={1.75} aria-hidden />
       </button>
@@ -50,7 +50,7 @@ export function InfoTip({
         <p
           id={tipId}
           role="tooltip"
-          className={`absolute top-full z-20 mt-2 w-64 rounded-md border border-stone-300 bg-white px-3 py-2 text-left font-serif text-sm leading-snug text-stone-900 normal-case shadow-[0_8px_20px_rgba(28,25,23,0.12)] ${tipClassName ?? "left-0"}`}
+          className={`desk-tip absolute top-full z-20 mt-2 w-64 ${tipClassName ?? "left-0"}`}
         >
           {children}
         </p>

@@ -1,6 +1,6 @@
 # Fraudster
 
-You supervise a fleet of agents. Some of the agent proposals are wrong. Catch them.
+Some agent proposals are wrong. People can correct them.
 
 ```bash
 npm run dev

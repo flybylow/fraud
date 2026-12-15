@@ -4,9 +4,7 @@ import { useEffect, useState } from "react";
 import { money } from "@/lib/money";
 import type { Hop, Pattern } from "@/lib/cases";
 import {
-  Background,
   BaseEdge,
-  Controls,
   Handle,
   MarkerType,
   Position,
@@ -20,6 +18,7 @@ import {
   type NodeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import { GraphZoom } from "@/components/graph-zoom";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -29,36 +28,47 @@ function hopLabel(hop: Hop) {
   return `${money(hop.amount_paid, hop.payment_currency)}\n${MONTHS[Number(month) - 1]} ${Number(day)}, ${time}`;
 }
 const NODE_W = 248;
-const NODE_H = 72;
-const GAP = 40;
+const NODE_H = 60;
+const GAP = 20;
 
-type PartyData = { bank: string; entity: string; amount?: string; seen: boolean; marked: boolean; full?: boolean };
+/** Tall fan columns: pack tighter as the stack grows so fitView can keep type readable. */
+function stackStep(count: number, spread = false) {
+  const n = Math.max(1, count);
+  if (n >= 9) return NODE_H + (spread ? 10 : 8);
+  if (n >= 6) return NODE_H + (spread ? 16 : 12);
+  if (n >= 4) return NODE_H + (spread ? 28 : 16);
+  return NODE_H + (spread ? 40 : GAP);
+}
+
+const EDGE_INK = "color-mix(in srgb, var(--br-ink) 35%, transparent)";
+const EDGE_DIM = "var(--br-hairline)";
+const EDGE_HOT = "var(--br-accent)";
+
+type PartyData = {
+  bank: string;
+  entity: string;
+  amount?: string;
+  seen: boolean;
+  marked: boolean;
+  subject?: boolean;
+  full?: boolean;
+};
 
 function PartyNode({ data }: NodeProps<Node<PartyData>>) {
   return (
     <div
       title={data.full ? `${data.bank}. ${data.entity}` : data.entity}
       style={{ width: NODE_W, height: NODE_H }}
-      className={`group flex flex-col justify-center rounded-md border px-3 shadow-sm ${
-        data.marked
-          ? "border-[#f97316] bg-white text-stone-900"
-          : data.seen
-            ? "border-stone-800 bg-white text-stone-900"
-            : "border-stone-300 bg-stone-100 text-stone-400"
-      }`}
+      className={`desk-party-node group ${data.seen ? "" : "is-dim"} ${data.subject ? "is-subject" : ""}`}
     >
       <Handle id="in-top" type="target" position={Position.Top} className="opacity-0" />
       <Handle id="out-top" type="source" position={Position.Top} className="opacity-0" />
       <Handle id="in" type="target" position={Position.Left} className="opacity-0" />
       <Handle id="out-left" type="source" position={Position.Left} className="opacity-0" />
-      <div className={`truncate leading-tight font-medium ${data.full ? "text-base" : "text-[13px]"}`}>
-        {data.bank}
-      </div>
-      {data.full ? <div className="mt-1 truncate text-[11px] leading-tight text-stone-500">{data.entity}</div> : null}
-      {!data.full && data.amount ? <div className="mt-1 truncate text-[12px] leading-tight text-[#f97316]">{data.amount}</div> : null}
-      {!data.full ? (
-        <div className="mt-1 truncate text-[11px] leading-tight opacity-0 group-hover:opacity-100">{data.entity}</div>
-      ) : null}
+      {data.subject ? <span className="desk-subject-pill">Subject</span> : null}
+      <div className="desk-party-title truncate">{data.bank}</div>
+      <div className={`desk-party-sub truncate ${data.full ? "" : "opacity-0 group-hover:opacity-100"}`}>{data.entity}</div>
+      {!data.full && data.amount ? <div className="desk-party-sub truncate" style={{ color: "var(--br-accent)" }}>{data.amount}</div> : null}
       <Handle id="out" type="source" position={Position.Right} className="opacity-0" />
       <Handle id="in-right" type="target" position={Position.Right} className="opacity-0" />
       <Handle id="in-bottom" type="target" position={Position.Bottom} className="opacity-0" />
@@ -89,38 +99,29 @@ function EdgeCaption({
   x,
   y,
   text,
-  span,
-  nx = 0,
-  ny = -1,
 }: {
   x: number;
   y: number;
   text: string;
-  span: number;
+  span?: number;
   nx?: number;
   ny?: number;
 }) {
-  const zoom = useReactFlow().getViewport().zoom || 1;
   const [amount, when] = text.split("\n");
-  const chars = Math.max(amount.length, (when ?? "").length, 1);
-  const room = Math.max(span, 1) * zoom;
-  const visual = Math.min(6, (room * 0.6) / (chars * 0.72));
-  const nudge = (visual * 1.15) / zoom;
-  const pad = 2 / zoom;
-  const gap = 3 / zoom;
+  // Same flow space as node type — never counter-zoom (that made chips larger than cards when fitView zoomed out).
   return (
     <EdgeLabelRenderer>
       <div
         style={{
-          transform: `translate(${x + nx * (nudge + gap)}px, ${y + ny * (nudge + gap)}px) translate(-50%, -100%)`,
-          fontSize: visual / zoom,
-          padding: `${pad}px ${pad * 1.5}px`,
+          transform: `translate(${x}px, ${y}px) translate(-50%, -50%)`,
+          fontSize: 10,
+          padding: "2px 5px",
           zIndex: 10,
         }}
-        className="nodrag nopan pointer-events-none absolute rounded-sm bg-white text-center leading-tight whitespace-nowrap text-[#f97316] shadow-sm"
+        className="desk-edge-chip nodrag nopan pointer-events-none absolute"
       >
-        <div className="font-medium">{amount}</div>
-        {when ? <div className="mt-px opacity-90">{when}</div> : null}
+        <div style={{ fontSize: "inherit", fontWeight: 500, lineHeight: 1.15 }}>{amount}</div>
+        {when ? <div className="when" style={{ fontSize: 9, lineHeight: 1.15 }}>{when}</div> : null}
       </div>
     </EdgeLabelRenderer>
   );
@@ -229,7 +230,7 @@ function KeepFitted({
   useEffect(() => {
     if (!container) return;
     const run = () => {
-      void fitView({ padding: "8%", duration: 0 });
+      void fitView({ padding: 0.04, duration: 0 });
     };
     const frame = requestAnimationFrame(run);
     const later = window.setTimeout(run, 60);
@@ -265,9 +266,9 @@ function placeGather(hops: Hop[]) {
     }
   }
   const place = new Map<string, { x: number; y: number }>();
-  const step = NODE_H + GAP;
+  const step = stackStep(others.length);
   others.forEach((account, index) => place.set(account, { x: 0, y: index * step }));
-  if (hub) place.set(hub, { x: NODE_W + 280, y: (Math.max(0, others.length - 1) * step) / 2 });
+  if (hub) place.set(hub, { x: NODE_W + 200, y: (Math.max(0, others.length - 1) * step) / 2 });
   return place;
 }
 
@@ -299,11 +300,11 @@ function placeScatter(hops: Hop[]) {
     }
   }
   const place = new Map<string, { x: number; y: number }>();
-  const step = NODE_H + GAP;
+  const step = stackStep(middles.length);
   const span = Math.max(0, middles.length - 1) * step;
   if (source) place.set(source, { x: 0, y: span / 2 });
-  middles.forEach((account, index) => place.set(account, { x: NODE_W + 200, y: index * step }));
-  if (sink) place.set(sink, { x: (NODE_W + 200) * 2, y: span / 2 });
+  middles.forEach((account, index) => place.set(account, { x: NODE_W + 160, y: index * step }));
+  if (sink) place.set(sink, { x: (NODE_W + 160) * 2, y: span / 2 });
   return place;
 }
 
@@ -363,33 +364,33 @@ function placeStack(hops: Hop[]) {
     return time(a) < time(b) ? -1 : 1;
   });
   const place = new Map<string, { x: number; y: number }>();
-  const step = NODE_H + GAP;
+  const step = stackStep(chains.length);
   chains.forEach((order, row) => {
     order.forEach((account, column) => {
-      place.set(account, { x: column * (NODE_W + 200), y: row * step });
+      place.set(account, { x: column * (NODE_W + 160), y: row * step });
     });
   });
   return place;
 }
 
 function positions(pattern: Pattern, hops: Hop[], spread = false) {
-  const gap = spread ? 96 : GAP;
-  const reach = spread ? 420 : 200;
+  // Full stays a bit roomier horizontally; vertical fans pack by count so fitView does not crush type.
+  const reach = spread ? 240 : 168;
   const place = new Map<string, { x: number; y: number }>();
   if (pattern === "CYCLE") {
     const order = hops.map((hop) => hop.from);
     const count = order.length;
-    let scale = spread ? 1.6 : 1;
+    let scale = spread ? 1.35 : 1;
     let points = order.map(() => ({ x: 0, y: 0 }));
     for (let attempt = 0; attempt < 18; attempt += 1) {
       const rx = (NODE_W + GAP) * scale;
-      const ry = (NODE_H + GAP) * 1.35 * scale;
+      const ry = (NODE_H + GAP) * 1.25 * scale;
       points = order.map((_, index) => {
         const angle = -Math.PI / 2 + (index / count) * Math.PI * 2;
         return { x: Math.cos(angle) * rx, y: Math.sin(angle) * ry };
       });
       if (points.every((point, index) => boxesClear(point, points[(index + 1) % count]))) break;
-      scale *= 1.15;
+      scale *= 1.12;
     }
     order.forEach((party, index) => place.set(party.account, points[index]));
     return place;
@@ -397,7 +398,7 @@ function positions(pattern: Pattern, hops: Hop[], spread = false) {
 
   if (pattern === "FAN-IN") {
     const target = hops[0].to;
-    const step = NODE_H + gap;
+    const step = stackStep(hops.length, spread);
     place.set(target.account, { x: NODE_W + reach, y: ((hops.length - 1) * step) / 2 });
     hops.forEach((hop, index) => {
       place.set(hop.from.account, { x: 0, y: index * step });
@@ -409,8 +410,9 @@ function positions(pattern: Pattern, hops: Hop[], spread = false) {
   if (pattern === "SCATTER-GATHER") return placeScatter(hops);
   if (pattern === "STACK") return placeStack(hops);
 
+  // FAN-OUT and other one-to-many stacks
   const origin = hops[0].from;
-  const step = NODE_H + gap;
+  const step = stackStep(hops.length, spread);
   place.set(origin.account, { x: 0, y: ((hops.length - 1) * step) / 2 });
   hops.forEach((hop, index) => {
     place.set(hop.to.account, { x: NODE_W + reach, y: index * step });
@@ -426,6 +428,7 @@ export function TraceGraph({
   emphasizeLatest = true,
   highlight = false,
   full = false,
+  subject,
 }: {
   pattern: Pattern;
   hops: Hop[];
@@ -434,6 +437,7 @@ export function TraceGraph({
   emphasizeLatest?: boolean;
   highlight?: boolean;
   full?: boolean;
+  subject?: string;
 }) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const place = positions(pattern, hops, full);
@@ -462,6 +466,7 @@ export function TraceGraph({
       amount: full ? undefined : arrived.get(account),
       seen: seen.has(account),
       marked: highlight && seen.has(account),
+      subject: subject === account,
       full,
     },
     draggable: false,
@@ -508,7 +513,7 @@ export function TraceGraph({
     const maxX = Math.max(...points.map((point) => point.x));
     const minY = Math.min(...points.map((point) => point.y));
     const maxY = Math.max(...points.map((point) => point.y));
-    const margin = 48;
+    const margin = 28;
     const pad = { bank: "", entity: "", seen: false, marked: false };
     nodes.push(
       {
@@ -557,7 +562,7 @@ export function TraceGraph({
     const lane = back ? (above ? topLane++ : bottomLane++) : 0;
     const exit = cycleCenter && from && to ? sideFacing(from, to, cycleCenter.cx, cycleCenter.cy) : null;
     const entry = cycleCenter && from && to ? sideFacing(to, from, cycleCenter.cx, cycleCenter.cy) : null;
-    const stroke = marked || latest ? "#f97316" : visible ? "#44403c" : "#d6d3d1";
+    const stroke = marked || latest ? EDGE_HOT : visible ? EDGE_INK : EDGE_DIM;
     return {
       id: `${hop.from.account}-${hop.to.account}-${index}`,
       source: hop.from.account,
@@ -567,11 +572,11 @@ export function TraceGraph({
       type: ring ? "ring" : back ? "return" : full ? "payment" : "default",
       label: full ? hopLabel(hop) : undefined,
       data: ring && cycleCenter ? cycleCenter : back ? { above, lane } : undefined,
-      markerEnd: { type: MarkerType.ArrowClosed, color: stroke, width: 16, height: 16 },
+      markerEnd: { type: MarkerType.ArrowClosed, color: stroke, width: 14, height: 14 },
       animated: latest,
       style: {
         stroke,
-        strokeWidth: marked || latest ? 2.5 : 1.5,
+        strokeWidth: marked || latest ? 2 : 1,
       },
       zIndex: 1,
     };
@@ -580,7 +585,7 @@ export function TraceGraph({
   return (
     <div
       ref={setContainer}
-      className={`overflow-hidden rounded-lg border border-stone-300 bg-[#f6f3ee] ${className ?? "h-[720px]"}`}
+      className={`desk-graph-shell ${className ?? "h-[72vh] min-h-[560px]"}`}
     >
       <ReactFlow
         nodes={nodes}
@@ -588,26 +593,18 @@ export function TraceGraph({
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         fitView
-        fitViewOptions={{ padding: "4%" }}
-        minZoom={0.05}
+        fitViewOptions={{ padding: 0.04 }}
+        minZoom={0.12}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}
         panOnDrag
         zoomOnScroll
         proOptions={{ hideAttribution: true }}
-        style={{ background: "#f6f3ee" }}
+        style={{ background: "transparent" }}
       >
         <KeepFitted container={container} revision={shown} />
-        <Background color="#e7e5e4" gap={18} />
-        <Controls
-          position="bottom-right"
-          showZoom
-          showFitView={false}
-          showInteractive={false}
-          aria-label="Graph zoom"
-          className="fraudster-zoom"
-        />
+        <GraphZoom />
       </ReactFlow>
     </div>
   );

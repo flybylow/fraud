@@ -118,7 +118,7 @@ function FocusCard({ call }: { call: Call }) {
   return (
     <div className="flex w-[7.5rem] flex-col items-center gap-1 text-center">
       <AgentAvatar name={call.name} pattern={call.pattern} size={22} />
-      <p className="text-[11px] leading-snug text-stone-600">{call.tag}</p>
+      <p className="desk-running-tag">{call.tag}</p>
     </div>
   );
 }
@@ -333,18 +333,12 @@ export function RunningCloud() {
   }, []);
 
   return (
-    <div className="relative h-full min-h-0 overflow-hidden">
+    <div className="desk-running">
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0" aria-hidden />
       <AgentFocus reduced={reduced} focus={focus} />
-      <div className="relative z-20 flex h-full items-center justify-center px-6">
-        <div
-          className="max-w-sm px-6 py-5 text-center"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(246,243,238,0.97) 0%, rgba(246,243,238,0.9) 48%, rgba(246,243,238,0.55) 72%, rgba(246,243,238,0) 100%)",
-          }}
-        >
-          <h1 className="font-serif text-3xl leading-tight tracking-tight text-stone-900">
+      <div className="desk-running-center">
+        <div className="desk-running-copy">
+          <h1>
             Running agents:{" "}
             {running === null ? (
               "—"
@@ -362,22 +356,9 @@ export function RunningCloud() {
               </span>
             )}
           </h1>
-          <p className="mt-3 text-sm leading-5 text-stone-500">
+          <p>
             They keep working on their own. If an agent thinks the activity is fraudulent, the case shows up on the{" "}
-            <Link
-              href="/"
-              className="pointer-events-auto text-stone-900 underline decoration-stone-300 underline-offset-2 hover:decoration-stone-500"
-            >
-              dashboard
-            </Link>
-            . Otherwise it is archived in{" "}
-            <Link
-              href="/done"
-              className="pointer-events-auto text-stone-900 underline decoration-stone-300 underline-offset-2 hover:decoration-stone-500"
-            >
-              Done
-            </Link>
-            .
+            <Link href="/">dashboard</Link>. Otherwise it is archived in <Link href="/done">Done</Link>.
           </p>
         </div>
       </div>

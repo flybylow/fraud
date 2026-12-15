@@ -27,6 +27,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, theme);
+    document.body.dataset.theme = theme;
+    document.body.style.backgroundColor = theme === "dark" ? "#1f1e1b" : "#faf9f5";
+    document.body.style.color = theme === "dark" ? "#f5f3ee" : "#141413";
   }, [theme]);
 
   return (
@@ -52,7 +55,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      className={`desk-theme ${className ?? ""}`}
+      className={`desk-theme${className ? ` ${className}` : ""}`}
       aria-label={theme === "light" ? "Switch to dark" : "Switch to light"}
       onClick={toggle}
     >

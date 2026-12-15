@@ -126,7 +126,7 @@ function StatusMark({ status }: { status: Status }) {
     return (
       <span className="branding-status">
         <span className="branding-dot" />
-        Needs inspection
+        Review
       </span>
     );
   }
@@ -180,7 +180,7 @@ export function BrandingSandbox() {
         <div className="branding-task">
           <div className="branding-headline-row">
             <h1 className="branding-headline">
-              You supervise a fleet of agents that detect fraudulent transactions
+              You supervise agents that detect fraud
             </h1>
             <button type="button" className="branding-info" aria-label="About this desk">
               <Info size={11} strokeWidth={1.75} aria-hidden />

@@ -3,8 +3,12 @@ export type LiveReading = {
   reason: string;
 };
 
-const saved = new Map<string, LiveReading>();
-const inflight = new Map<string, Promise<LiveReading>>();
+export type ReadSource = "live" | "cache" | "prepared";
+
+export type LoadedReading = LiveReading & { source: ReadSource };
+
+const saved = new Map<string, LoadedReading>();
+const inflight = new Map<string, Promise<LoadedReading>>();
 
 export function cachedReading(id: string) {
   return saved.get(id);
@@ -15,22 +19,33 @@ export function forgetReading(id: string) {
   inflight.delete(id);
 }
 
-export function loadReading(id: string) {
-  const hit = saved.get(id);
-  if (hit) return Promise.resolve(hit);
-  const pending = inflight.get(id);
-  if (pending) return pending;
+export function loadReading(id: string, refresh = false) {
+  if (!refresh) {
+    const hit = saved.get(id);
+    if (hit) return Promise.resolve(hit);
+    const pending = inflight.get(id);
+    if (pending) return pending;
+  } else {
+    saved.delete(id);
+    inflight.delete(id);
+  }
+
   const request = fetch("/api/read", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ id }),
+    body: JSON.stringify({ id, refresh }),
   })
     .then(async (response) => {
       if (!response.ok) throw new Error("The reading did not come back.");
-      const body = (await response.json()) as Partial<LiveReading>;
+      const body = (await response.json()) as Partial<LiveReading> & { source?: string };
       if (body.proposed !== "file SAR" && body.proposed !== "clear") throw new Error("The reading did not come back.");
       if (!body.reason?.trim()) throw new Error("The reading did not come back.");
-      const reading = { proposed: body.proposed, reason: body.reason.trim() };
+      const source: ReadSource = body.source === "cache" ? "cache" : "live";
+      const reading: LoadedReading = {
+        proposed: body.proposed,
+        reason: body.reason.trim(),
+        source,
+      };
       saved.set(id, reading);
       return reading;
     })

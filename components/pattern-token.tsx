@@ -1,6 +1,6 @@
 import type { Pattern } from "@/lib/cases";
 
-function PatternIcon({ pattern }: { pattern: Pattern }) {
+export function PatternIcon({ pattern }: { pattern: Pattern }) {
   if (pattern === "CYCLE") {
     return (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden>

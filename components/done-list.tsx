@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AgentAvatar } from "@/components/agent-avatar";
+import { PatternToken } from "@/components/pattern-token";
 import { useSupervision, type AuditAction } from "@/components/supervision";
 import { decisionGrade, decisionLine, realCase, settledMark, type RealCase } from "@/lib/cases";
 import { fleetSnapshot, formatCount, inspectable, settledAgents } from "@/lib/fleet";
@@ -66,9 +66,25 @@ export function DoneList() {
   const listed = [...sampleRows, ...rows];
 
   return (
-    <div className="h-full overflow-auto px-5 py-6">
-      <h2 className="text-[11px] tracking-[0.16em] text-stone-500 uppercase">Done</h2>
-      <div className="mt-3 flex gap-2">
+    <div className="desk-page">
+      <div className="desk-task">
+        <div className="desk-task-main">
+          <h1 className="desk-headline">Done</h1>
+          <p className="desk-page-lead">Agents that already had a review.</p>
+        </div>
+      </div>
+      <div className="desk-done-filters" role="group" aria-label="Filter">
+        <span className="desk-done-filter-icon" aria-hidden>
+          <svg viewBox="0 0 16 16" width="12" height="12">
+            <path
+              d="M2.5 3.5h11M4.5 8h7M6.5 12.5h3"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+            />
+          </svg>
+        </span>
         {FILTERS.map((item) => (
           <button
             key={item}
@@ -78,15 +94,13 @@ export function DoneList() {
               const value = item === "All" ? "" : item === "SAR filed" ? "sar" : item.toLowerCase();
               router.replace(value ? `/done?filter=${value}` : "/done");
             }}
-            className={`rounded-full px-2.5 py-1 text-xs ${
-              filter === item ? "bg-[#f97316] text-stone-50" : "text-stone-500 hover:text-stone-900"
-            }`}
+            className={`desk-done-filter${filter === item ? " is-active" : ""}`}
           >
             {item}
           </button>
         ))}
       </div>
-      <div className="mt-3 grid grid-cols-[8.5rem_10rem_minmax(14rem,1fr)_5.5rem_4.5rem_4.5rem] items-end justify-items-start gap-x-4 border border-transparent px-3 text-left text-[11px] tracking-[0.14em] text-stone-400 uppercase">
+      <div className="desk-done-head">
         <span>Agent</span>
         <span>Decision</span>
         <span>Explanation</span>
@@ -95,46 +109,47 @@ export function DoneList() {
         <span>Undo</span>
       </div>
       {ready && listed.length === 0 ? (
-        <p className="mt-3 text-sm text-stone-500">{yours.length === 0 && samples.length === 0 ? "Nothing settled yet." : "Nothing in this filter."}</p>
+        <p className="desk-done-note">
+          {yours.length === 0 && samples.length === 0 ? "Nothing settled yet." : "Nothing in this filter."}
+        </p>
       ) : null}
-      <ul className="mt-2 flex flex-col gap-2">
-        {listed.map(({ agent, review, filed, status, own }) => (
-          <li
-            key={agent.id}
-            className="relative grid grid-cols-[8.5rem_10rem_minmax(14rem,1fr)_5.5rem_4.5rem_4.5rem] items-center justify-items-start gap-x-4 rounded-md border border-stone-200 px-3 py-2 text-left hover:border-stone-400"
-          >
-            <Link href={`/case/${agent.id}`} className="absolute inset-0 rounded-md" aria-label={`${agent.name}. ${review.headline}`} />
-            <span className="pointer-events-none flex min-w-0 items-center gap-2">
-              <AgentAvatar name={agent.name} pattern={agent.pattern} size={22} />
-              <span className="truncate text-[11px] tracking-[0.14em] text-stone-500 uppercase">{agent.name}</span>
-            </span>
-            <span className="pointer-events-none truncate text-sm text-stone-700">
-              {decisionLine(review, own ? acted[agent.id] : settledMark(agent.id))}
-            </span>
-            <span className="pointer-events-none min-w-0 truncate text-sm text-stone-900">
-              {(own ? log.find((entry) => entry.caseId === agent.id)?.note : undefined) || review.headline}
-            </span>
-            <span className="pointer-events-none text-sm text-stone-600">{filed}</span>
-            <span className="pointer-events-none text-sm text-stone-600">{status ?? "—"}</span>
-            {own ? (
-              <button
-                type="button"
-                onClick={() => {
-                  withdraw(agent.id);
-                  notify("Moved back to Inspect.");
-                }}
-                className="relative z-10 text-xs text-stone-500 hover:text-stone-900"
-              >
-                Undo
-              </button>
-            ) : (
-              <span />
-            )}
-          </li>
-        ))}
-      </ul>
+      {listed.length > 0 ? (
+        <ul className="desk-done-list">
+          {listed.map(({ agent, review, filed, status, own }) => (
+            <li key={agent.id} className="desk-done-row">
+              <Link href={`/case/${agent.id}`} aria-label={`${agent.name}. ${review.headline}`} />
+              <span className="desk-done-agent">
+                <PatternToken pattern={agent.pattern} size="sm" />
+                <span className="truncate">{agent.name}</span>
+              </span>
+              <span className="desk-done-cell truncate">
+                {decisionLine(review, own ? acted[agent.id] : settledMark(agent.id))}
+              </span>
+              <span className="desk-done-cell is-strong truncate">
+                {(own ? log.find((entry) => entry.caseId === agent.id)?.note : undefined) || review.headline}
+              </span>
+              <span className="desk-done-cell">{filed}</span>
+              <span className="desk-done-cell">{status ?? "—"}</span>
+              {own ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    withdraw(agent.id);
+                    notify("Moved back to Inspect.");
+                  }}
+                  className="desk-done-undo"
+                >
+                  Undo
+                </button>
+              ) : (
+                <span />
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {settled !== null && settled > 0 ? (
-        <p className="mt-6 text-sm text-stone-500">{formatCount(settled)} more settled on their own.</p>
+        <p className="desk-done-note">{formatCount(settled)} more settled on their own.</p>
       ) : null}
     </div>
   );

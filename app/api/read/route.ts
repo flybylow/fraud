@@ -1,24 +1,51 @@
 import { isLiveRead, readingBrief, realCase, type RealCase } from "@/lib/cases";
 import type { LiveReading } from "@/lib/live-reading";
+import { loadStoredReading, saveStoredReading } from "@/lib/reading-store";
 
-const cache = new Map<string, Promise<LiveReading>>();
+export type ReadSource = "live" | "cache";
+
+type ReadPayload = LiveReading & { source: ReadSource };
+
+const liveCache = new Map<string, Promise<LiveReading>>();
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const id = typeof body?.id === "string" ? body.id : "";
+  const refresh = body?.refresh === true;
   if (!isLiveRead(id)) return Response.json({ error: "This case is not read live." }, { status: 404 });
   const item = realCase(id);
   if (!item) return Response.json({ error: "This case is not read live." }, { status: 404 });
 
-  const key = `pattern:${id}`;
-  const hit = cache.get(key);
-  const pending = hit ?? readCase(item);
-  if (!hit) cache.set(key, pending);
+  if (refresh) liveCache.delete(id);
+
+  const hit = liveCache.get(id);
+  if (hit) {
+    try {
+      const reading = await hit;
+      return Response.json({ ...reading, source: "live" } satisfies ReadPayload, {
+        headers: { "x-read-cache": "hit", "x-read-source": "live" },
+      });
+    } catch {
+      liveCache.delete(id);
+    }
+  }
+
+  const pending = readCase(item);
+  liveCache.set(id, pending);
   try {
     const reading = await pending;
-    return Response.json(reading, { headers: { "x-read-cache": hit ? "hit" : "miss" } });
+    await saveStoredReading(id, reading);
+    return Response.json({ ...reading, source: "live" } satisfies ReadPayload, {
+      headers: { "x-read-cache": "miss", "x-read-source": "live" },
+    });
   } catch {
-    cache.delete(key);
+    liveCache.delete(id);
+    const stored = await loadStoredReading(id);
+    if (stored) {
+      return Response.json({ ...stored, source: "cache" } satisfies ReadPayload, {
+        headers: { "x-read-cache": "store", "x-read-source": "cache" },
+      });
+    }
     return Response.json({ error: "The reading did not come back." }, { status: 502 });
   }
 }

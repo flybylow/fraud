@@ -2,7 +2,7 @@
 
 import { Suspense, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { FleetStrip } from "@/components/fleet-strip";
+import { DeskTopNav } from "@/components/desk-top-nav";
 import { IntroSwarm } from "@/components/intro-swarm";
 import { Snackbar } from "@/components/snackbar";
 import { ThemeProvider } from "@/components/theme";
@@ -14,14 +14,16 @@ export function DeskShell({ children }: { children: ReactNode }) {
     return <div className="h-full min-h-0 overflow-auto">{children}</div>;
   }
 
+  const onCase = pathname.startsWith("/case/");
+
   return (
     <ThemeProvider>
       <IntroSwarm />
       <div className="desk-shell">
-        <Suspense fallback={<header className="desk-nav shrink-0" style={{ height: 64 }} />}>
-          <FleetStrip />
+        <Suspense fallback={<div className="desk-nav-bar" aria-hidden><header className="desk-nav" /></div>}>
+          <DeskTopNav />
         </Suspense>
-        <div className="desk-main">{children}</div>
+        <div className={`desk-main${onCase ? " is-case" : ""}`}>{children}</div>
         <Snackbar />
       </div>
     </ThemeProvider>
