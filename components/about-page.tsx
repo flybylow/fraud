@@ -131,9 +131,13 @@ export function AboutPage() {
             </p>
           </Reveal>
           <Reveal>
-            <a href={LIVE} className="desk-about-hero-url" target="_blank" rel="noreferrer">
-              fraudster.vercel.app
-            </a>
+            <p className="desk-about-hero-url">
+              <a href={LIVE} target="_blank" rel="noreferrer">
+                fraudster.vercel.app
+              </a>
+              <span className="desk-about-hero-by"> by </span>
+              <a href="#who">Ward De Muynck</a>
+            </p>
           </Reveal>
         </div>
       </section>
@@ -566,7 +570,7 @@ return preparedReading(caseRecord);`}</pre>
         </Reveal>
       </section>
 
-      <section className="desk-about-section desk-about-section-band is-dots">
+      <section id="who" className="desk-about-section desk-about-section-band is-dots">
         <Reveal>
           <p className="desk-eyebrow">Who built this</p>
         </Reveal>
