@@ -1,10 +1,12 @@
 # Fraudster
 
+Fraudster is a portfolio prototype: an exception desk for anti-money-laundering. A fleet of AI agents works the payments; you only see the cases that still need a person.
+
 **Live:** [https://fraudster.vercel.app](https://fraudster.vercel.app)  
 **Case study:** [https://fraudster.vercel.app/about](https://fraudster.vercel.app/about)  
 **Contact:** [https://fraudster.vercel.app/contact](https://fraudster.vercel.app/contact)
 
-You do not review every payment. You supervise a fleet by exception: most agents finish on their own, a few bring a case to Inspect, and you decide Clear, Report it, or Return to the agent. The graph is the evidence for that one finding.
+Most agents finish on their own. A few bring a case to Inspect. You decide Clear, Report it, or Return to the agent. The payment graph is the evidence for that one finding.
 
 ## Screenshots
 
