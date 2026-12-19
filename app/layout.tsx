@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { DeskShell } from "@/components/desk-shell";
 import { SupervisionProvider } from "@/components/supervision";
 import "./globals.css";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SupervisionProvider>
           <DeskShell>{children}</DeskShell>
         </SupervisionProvider>
+        <Analytics />
       </body>
     </html>
   );
